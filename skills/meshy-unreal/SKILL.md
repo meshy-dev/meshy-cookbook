@@ -49,8 +49,8 @@ paid stage:
 | Stage | Skill |
 |---|---|
 | Concept or reference image: text-to-image, image-to-image, multi-view, A-pose character | `meshy-image-prompt` |
-| Text-to-3D preview | `meshy-text-to-3d-prompt` |
-| Texture on refine or Image-to-3D, or `--text-style-prompt` on retexture | `meshy-texture-prompt` |
+| Text-to-3D model description (`--prompt`) | `meshy-text-to-3d-prompt` |
+| Texture prompt (`--texture-prompt`) on Text-to-3D, Image-to-3D or Retexture | `meshy-texture-prompt` |
 | One part of an existing Meshy model changed in the web app's Edit tool (no CLI command) | `meshy-edit-prompt` |
 
 They write prompts and settings and never call Meshy. Take the prompt text from them, and their
@@ -80,6 +80,14 @@ the confirmed `.uproject` directory; `JOB_DIR` is `WORKSPACE/MeshyAssets/<asset>
 Use the user's intended Content Browser destination. Keep durable sources, previews and the
 revision ledger under `MeshyAssets/`; never substitute `./meshy_output` for this project root.
 
+Two CLI rules also override the shared references:
+
+- Every `rigging create` names `--skeleton-template meshyrig`, including the recipes in
+  [animation](references/animation.md) and a rig from `--model-url`. Without it Rigging uses
+  `mixamo`; [game assets](references/game-assets.md) says why this skill keeps `meshyrig`.
+- Record a create's task ID from `result.submission.task_id`, not `result.task.id`, which can be
+  missing.
+
 ## Execute, inspect, integrate
 
 1. **Plan only what is needed.** For a simple local material or transform edit, inspect the
@@ -91,6 +99,9 @@ revision ledger under `MeshyAssets/`; never substitute `./meshy_output` for this
 2. **Quote only paid work.** Use the planner or current price list as
    [delivery](references/delivery.md) describes. Existing authorization covers the agreed batch
    and stages. Ask again only for a new cost outside it; local edits don't require a paid quote.
+   An unanswered quote is not approval: delivery's defaults for *When nobody can answer* apply
+   only inside stages and a credit allowance the user already authorized. Without that, report
+   the quote and do only local work.
 3. **Generate or reuse.** Save task IDs immediately, then wait on those IDs. Observe account
    concurrency limits for batches. On uncertain submission reconcile before retrying; on a
    failed, blocked or canceled stage record that state and continue independent authorized work.
