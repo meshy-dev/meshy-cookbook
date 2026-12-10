@@ -32,7 +32,7 @@ model_policy: The prompt names every model. Text to Image runs gpt-image-2, and 
   to 3D runs meshy-7.1 geometry with meshy-7 PBR textures at 4K from the image's task
   ID.
 agent:
-  runtime: Node.js 22.12+, Meshy CLI 0.8.5+, a paid Meshy plan (Pro or above), Unreal
+  runtime: Node.js 22.12+, Meshy CLI 1.0+, a paid Meshy plan (Pro or above), Unreal
     Engine 5.8, and a coding agent with terminal access
   files:
   - agent/README.md
