@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- **`meshy-unreal`**: the skill now drives Meshy CLI 1.x (from 1.0.1), which calls API v2, in place of CLI 0.8. `setup.md`, `pipelines.md`, `delivery.md`, `troubleshooting.md` and `animation.md` are resynced from `meshy-3d-agent`'s `meshy-3d-generation` references as of 2026-12-10, and `visual-hosts.md`, which `delivery.md` now links to, is copied with them; `CONTRIBUTING.md` lists the six copies. `SKILL.md` and the quickstart name CLI 1.x installed with npm (`npm install -g meshy-cli@1`) instead of Node.js 22.12 and CLI 0.8.
+- **`meshy-unreal`**: `game-assets.md` uses the 1.x commands. A create returns once Meshy accepts the task and `meshy tasks wait` waits on it (no `--async`, no per-product `wait`); switches such as `--enable-pbr` take no value; `--no-update-check` is dropped. Text to a prop is one `text-to-3d create` with `--ai-model meshy-t2.5`, `--target-polycount` and `--texture-model meshy-7` instead of a preview and a refine, and Image to 3D picks Smart Topology with `--ai-model` alone. The character concept and the tileable surface image send `--background opaque`, since API v2 returns a transparent cutout by default. Rigging names `--skeleton-template meshyrig`, the skeleton the recorded Unreal runs used, because API v2 defaults to `mixamo`, and the rig's files are saved with `meshy download --all`, which names the clips `walking.fbx` and `running.fbx`. Cost examples are rechecked against the price list on 2026-12-10, and the model guide link points to the API v2 page.
+- **`meshy-unreal`**: MeshyTools version 6 changes only tool descriptions, which now name the 1.x clip files (`walking.fbx`, `/Game/Meshy/Mechanic/walking`); `meshy-tools.json` carries its new checksum. `meshy-toolset.md` says that neither `-o` nor `meshy download` writes over another task's files, and the ledger example in `asset-list.md` drops `model_type`.
+
 ## [0.3.0] - 2026-12-02
 
 ### Changed

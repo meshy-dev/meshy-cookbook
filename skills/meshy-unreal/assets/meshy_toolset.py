@@ -12,7 +12,7 @@ import unreal
 import toolset_registry
 from toolset_registry.registration import Registration
 
-MESHY_TOOLSET_VERSION = "5"
+MESHY_TOOLSET_VERSION = "6"
 _PIPELINE_DIR = "/Game/Meshy/_Pipelines"
 _MANNEQUIN = "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple"
 _eal = unreal.EditorAssetLibrary
@@ -284,8 +284,8 @@ class MeshyTools(unreal.ToolsetDefinition):
     def import_character(source_file: str, folder_path: str, asset_name: str,
                          replace_existing: bool = False) -> str:
         """Imports a rigged Meshy character (rigged_character.fbx) as a skeletal mesh with its
-        skeleton, physics asset, material and textures. Use the FBX, not the GLB: the GLB
-        arrives 100 times too small with the default import.
+        skeleton, physics asset, material and textures. Use the FBX, the tested path: a rigged
+        GLB from Meshy CLI 0.8 arrived 100 times too small with the default import.
 
         Args:
             source_file: Absolute path to the rigged FBX on disk.
@@ -315,8 +315,8 @@ class MeshyTools(unreal.ToolsetDefinition):
     @toolset_registry.tool_call
     @staticmethod
     def import_animation(source_file: str, folder_path: str, skeleton_path: str) -> str:
-        """Imports only the animation from a Meshy clip file (walking_fbx.fbx, running_fbx.fbx,
-        or an animate task's FBX) onto a skeleton that already exists, without a second mesh
+        """Imports only the animation from a Meshy clip file (walking.fbx, running.fbx, or an
+        animations task's FBX) onto a skeleton that already exists, without a second mesh
         or skeleton. Same as Import Only Animations with Skeleton set in the import dialog.
 
         Args:
@@ -533,7 +533,7 @@ class MeshyTools(unreal.ToolsetDefinition):
             face_yaw_deg: World yaw the face should point along (0 is +X). spot_near_player_start
                 returns the yaw that faces the PlayerStart.
             floor_hint_z_cm: Approximate target floor elevation; verify what the trace hits.
-            animation_path: Animation to loop, e.g. /Game/Meshy/Mechanic/walking_fbx, or an empty string for none.
+            animation_path: Animation to loop, e.g. /Game/Meshy/Mechanic/walking, or an empty string for none.
             mesh_forward_yaw_deg: Direction the mesh faces in its own space. Leave at 90 for Meshy.
 
         Returns:

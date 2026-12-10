@@ -10,7 +10,7 @@ metadata:
 # Meshy for Unreal
 
 Targets Unreal Engine 5.9 Preview (5.8 compatibility) through Unreal MCP. Paid Meshy operations
-need Node.js 22.12+, Meshy CLI 0.8.x from 0.8.5, and an eligible Meshy account. Local import and
+need Meshy CLI 1.x from 1.0.1 (installed with npm) and an eligible Meshy account. Local import and
 placement need no login. Bundled helpers use Python 3.11+ with its standard library, including
 Unreal's embedded Python.
 

@@ -31,7 +31,7 @@ Create a specification JSON file under `MeshyAssets/` like this (replace example
   "intent": "Create a wall-mounted light from the supplied concept",
   "prompt": "Exact submitted description including the style clause at this time",
   "inputs": [{"path": "MeshyAssets/references/light.png", "sha256": "ACTUAL_FILE_HASH", "source": "user-supplied concept"}],
-  "settings": {"model_type": "smart-topology", "ai_model": "meshy-t2.5", "texture_model": "meshy-n1", "target_polycount": 5000},
+  "settings": {"ai_model": "meshy-t2.5", "texture_model": "meshy-n1", "target_polycount": 5000},
   "target": {"platform": "desktop", "use": "decoration"},
   "placement": {"mode": "surface", "destination": "/Game/Environment/Lights"},
   "approved_credits": 15,
@@ -87,7 +87,7 @@ record that was originally proposed. Record rejected/abandoned variants without 
 ## Files and reimport
 
 Use `MeshyAssets/<asset>/<revision>/<stage>/` for sources and previews: for example
-`refine/crate.glb`, then `resize/crate.glb`. Different tasks must not download to the same file,
+`model/crate.glb`, then `resize/crate.glb`. Different tasks must not download to the same file,
 even within one revision: the CLI refuses that overwrite. Keep earlier stage files. Follow [the staging and reimport procedure](meshy-toolset.md)
 for replacing Unreal content while keeping the old working source. If the server's task assets
 expire, chain from retained local files where supported rather than regenerating the model.
