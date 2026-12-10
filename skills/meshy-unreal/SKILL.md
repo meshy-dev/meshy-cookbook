@@ -82,11 +82,14 @@ revision ledger under `MeshyAssets/`; never substitute `./meshy_output` for this
 
 These rules also override the shared references:
 
-- In DeepSeek Harness, check the plugin's CLI with `"$DSH_MESHY_NODE" "$DSH_MESHY_CLI" --version`
-  when [setup](references/setup.md) section 1 selects it, before any other Meshy command. A 0.x
-  version cannot run the 1.x commands these references use, the free sign-in check, task reads,
-  waits and downloads included: say the plugin's CLI is too old and run no Meshy command through
-  it. Import and placement of files already on disk still work.
+- In DeepSeek Harness, check the plugin's CLI version when [setup](references/setup.md) section 1
+  selects it, before any other Meshy command, in the shell's own form:
+  `"$DSH_MESHY_NODE" "$DSH_MESHY_CLI" --version` (PowerShell:
+  `& $env:DSH_MESHY_NODE $env:DSH_MESHY_CLI --version`). Only 1.0.1 or a later 1.x continues. Any
+  other version cannot be relied on to run the commands these references use, the free sign-in
+  check, task reads, waits and downloads included: say which version the plugin has and that
+  this skill needs 1.0.1 or a later 1.x, and run no Meshy command through it. Import and
+  placement of files already on disk still work.
 - Unless the user names another skeleton, every `rigging create` names
   `--skeleton-template meshyrig`, including the recipes in [animation](references/animation.md)
   and a rig from `--model-url`. Without the flag Rigging uses `mixamo`;
