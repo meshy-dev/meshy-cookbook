@@ -39,7 +39,7 @@ To get there, you'll:
 
 These are recorded sample costs and timings, not guarantees. Your generated result will vary. [Check current API pricing](https://docs.meshy.ai/en/api/pricing) before you run it.
 
-> **Why the Meshy CLI and not the Meshy MCP server?** Meshy offers both, and you can make the same assets either way. We use the CLI here for two reasons: you sign in with your browser instead of creating an API key, and `-o` saves the file straight into your Unreal project. It also keeps your agent's setup simple: one MCP server for Unreal, and Meshy as a command the agent runs. The trade-off is that your agent needs terminal access, which Claude Code, Cursor and Codex all have. Already running the Meshy MCP server? See [Already using the Meshy MCP server?](#already-using-the-meshy-mcp-server).
+> **Why the Meshy CLI and not the Meshy MCP server?** Meshy offers both, and you can make the same kind of asset either way. We use the CLI here for two reasons: you sign in with your browser instead of creating an API key, and `-o` saves the file straight into your Unreal project. It also keeps your agent's setup simple: one MCP server for Unreal, and Meshy as a command the agent runs. The trade-off is that your agent needs terminal access, which Claude Code, Cursor and Codex all have. Already running the Meshy MCP server? See [Already using the Meshy MCP server?](#already-using-the-meshy-mcp-server).
 
 ## Before you start
 
@@ -56,7 +56,7 @@ Already comfortable on the command line? Jump to [Run it](#run-it) for the comma
 
 ### Already using the Meshy MCP server?
 
-If your agent already has the [Meshy MCP server](https://www.meshy.ai/mcp), it can make the image and the model with that instead of the CLI. Name the same models and texture settings as the prompts here, and the result and the cost are the same. Ask for them in your own words, then continue from [Step 6](#step-6-bring-the-file-into-unreal). Two things differ:
+If your agent already has the [local Meshy MCP server](https://docs.meshy.ai/en/api/local-mcp), it can make the image and the model with that instead of the CLI. Ask for a GLB with the same models and texture settings as the prompts here, and have the agent confirm the price before it creates anything. Ask for them in your own words, then continue from [Step 6](#step-6-bring-the-file-into-unreal). Two things differ:
 
 - The MCP server signs in with an API key in `MESHY_API_KEY`, which needs a Pro plan or above. Keep the key in your agent's settings, never in chat.
 - Its downloads go where the agent saves them, often `meshy_output/`. Ask it to save the GLB in your project's `MeshyAssets` folder. Download links expire, so save the file you want to keep.
@@ -195,7 +195,7 @@ Each asset is a new run of about 39 credits, and a second try at the image alone
 - **The agent sees no Unreal tools:** restart the editor if you haven't since enabling the plugins, and check that the server is running. Start the agent from the folder where `GenerateClientConfig` wrote its file. In Claude Code, `/mcp` lists its MCP servers and shows which ones failed to connect; `unreal-mcp` shows three tools, and the toolsets sit behind them.
 - **The agent can't quote the image's cost:** the CLI's dry run doesn't price text-to-image, so the agent needs Meshy's [pricing page](https://docs.meshy.ai/en/api/pricing). Let it fetch the page, or check it yourself: one image with `gpt-image-2` was 9 credits.
 - **Node.js is older than 22.12:** the Meshy CLI won't install or run. Install the current LTS release from [nodejs.org](https://nodejs.org), open a new terminal, and paste the Step 1 prompt again.
-- **The CLI isn't signed in:** ask the agent to run `meshy balance get`, which fails when the sign-in no longer works; `meshy auth status` only reads the stored login. To sign in again, ask the agent to sign you in: it runs `meshy auth login` and shows you a link and a short code, as in Step 1. Never paste an API key into the chat.
+- **The CLI isn't signed in:** ask the agent to run `meshy balance get`, which fails when the sign-in no longer works; `meshy auth status` only reads the stored login. If the error says the sign-in was refused, ask the agent to sign you in again with the command the error gives: it shows you a link and a short code, as in Step 1. Any other error, such as a network failure, is not a sign-in problem. Never paste an API key into the chat.
 - **Meshy refuses the task with HTTP 402 or exit code 9:** the account is on the Free plan or has run out of credits. Check your plan and balance in your Meshy account. Nothing was charged.
 - **The agent's shell timed out during generation:** the task is still running on Meshy's servers. Ask the agent to wait on the same task ID again, and not to create a new one. If it lost the ID, `meshy tasks list --type text-to-image` and `meshy tasks list --type image-to-3d` show your recent tasks. A second create is a second charge.
 - **Windows paths:** projects in `Documents\Unreal Projects` have a space in the path, so every path the agent passes has to be in quotes. Paths relative to the project folder, such as `MeshyAssets/charging-dock.glb`, work in PowerShell, Command Prompt and Git Bash alike.
@@ -259,7 +259,7 @@ Ask the agent for any of these, and ask it to quote the new cost from [API prici
 | The image prompt | The charging dock | Every new prompt is a new asset at the same cost |
 | `--background` (text-to-image) | `opaque` | Keeps the plain white background the prompt asks for. API v2 removes it unless you ask for `opaque`; the CLI 0.8 kept it |
 | `--ai-model` (text-to-image) | `gpt-image-2`, 9 credits | `nano-banana-2-lite` costs 3 credits an image, for drafts before you settle on a look |
-| `--ai-model meshy-t2 --target-polycount 10000 --texture-model meshy-n1 --texture-resolution 2k`, without `--enable-pbr` (image-to-3d) | `meshy-7.1` geometry with `meshy-7` PBR textures, 30 credits | Our agent suggested this for a game prop when the prompt didn't name a model: about 10,000 clean triangles and a 2K base color texture with no PBR maps, for 15 credits. We didn't run it. Suits props you place many times |
+| `--ai-model meshy-t2 --target-polycount 10000 --texture-model meshy-n1 --texture-resolution 2k`, without `--enable-pbr` (image-to-3d) | `meshy-7.1` geometry with `meshy-7` PBR textures, 30 credits | Our agent suggested this for a game prop when the prompt didn't name a model: about 10,000 clean triangles and a 2K base color texture with no PBR maps, for 15 credits. We didn't run it for the November sample. Suits props you place many times |
 | `--texture-resolution` (image-to-3d) | `4k` | `2k` makes a much smaller file; most of the 38.9 MB is texture |
 | `--enable-pbr` (image-to-3d) | `true` | The normal and metallic-roughness maps Unreal's material reads. `false` keeps only the base color |
 | `--target-formats` (image-to-3d) | `glb` | Unreal imports GLB. Add `fbx` or `usdz` for other tools; extra formats cost nothing |
