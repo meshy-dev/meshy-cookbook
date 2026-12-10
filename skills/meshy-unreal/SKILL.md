@@ -83,11 +83,14 @@ revision ledger under `MeshyAssets/`; never substitute `./meshy_output` for this
 These rules also override the shared references:
 
 - In DeepSeek Harness, check the plugin's CLI with `"$DSH_MESHY_NODE" "$DSH_MESHY_CLI" --version`
-  before any paid step. A 0.x version cannot run these 1.x recipes: stop before the first paid
-  step and say the plugin's CLI is too old. Local import and placement still work.
-- Every `rigging create` names `--skeleton-template meshyrig`, including the recipes in
-  [animation](references/animation.md) and a rig from `--model-url`. Without it Rigging uses
-  `mixamo`; [game assets](references/game-assets.md) says why this skill keeps `meshyrig`.
+  when [setup](references/setup.md) section 1 selects it, before any other Meshy command. A 0.x
+  version cannot run the 1.x commands these references use, the free sign-in check, task reads,
+  waits and downloads included: say the plugin's CLI is too old and run no Meshy command through
+  it. Import and placement of files already on disk still work.
+- Unless the user names another skeleton, every `rigging create` names
+  `--skeleton-template meshyrig`, including the recipes in [animation](references/animation.md)
+  and a rig from `--model-url`. Without the flag Rigging uses `mixamo`;
+  [game assets](references/game-assets.md) says why this skill defaults to `meshyrig`.
 - Record a create's task ID from `result.submission.task_id`, not `result.task.id`, which can be
   missing.
 - Finishing for Unreal is local first. Pipelines' *Ready for where it goes* and delivery's *Cost*
@@ -109,7 +112,8 @@ These rules also override the shared references:
    and stages. Ask again only for a new cost outside it; local edits don't require a paid quote.
    An unanswered quote is not approval: delivery's defaults for *When nobody can answer* apply
    only inside stages and a credit allowance the user already authorized. Without that, report
-   the quote and do only local work.
+   the quote and start no unauthorized paid stage; free reads, waits and downloads of existing
+   tasks and local import, placement and edits continue.
 3. **Generate or reuse.** Save task IDs immediately, then wait on those IDs. Observe account
    concurrency limits for batches. On uncertain submission reconcile before retrying; on a
    failed, blocked or canceled stage record that state and continue independent authorized work.
