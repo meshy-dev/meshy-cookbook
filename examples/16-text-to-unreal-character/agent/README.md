@@ -10,7 +10,7 @@ Unreal MCP is optional: one prompt uses it to place the character in your level.
 
 ## Install the Meshy CLI and the skills
 
-Needs npm (it comes with Node.js) and a paid Meshy plan (Pro or above). Paste this into your agent:
+Needs Node.js 22.20 or newer, for npm and the skills installer, and a paid Meshy plan (Pro or above). Paste this into your agent:
 
 ```text
 Help me install Meshy CLI and the meshy-3d-agent skills: https://raw.githubusercontent.com/meshy-dev/meshy-3d-agent/main/INSTALL.md. Then run meshy balance get and tell me my credit balance. Do not generate anything yet.
@@ -33,5 +33,7 @@ The prompts have the agent run these, from your Unreal project folder. Each `cre
     meshy image-to-3d create --input-task-id <image task ID> --ai-model meshy-t2.5 --target-polycount 30000 --texture-model meshy-7 --enable-pbr --texture-resolution 2k --pose-mode a-pose --wait
     meshy rigging create --input-task-id <model task ID> --height-meters 1.8 --wait
     meshy download <rig task ID> --all -o MeshyAssets/mechanic/
+
+For another image, run the first command again with a new folder, such as `MeshyAssets/mechanic/concept-2/`, since the CLI won't overwrite the first image, and give the second command the task ID of the image you keep.
 
 They cost 9, 15 and 5 credits. Their dry runs don't price them.

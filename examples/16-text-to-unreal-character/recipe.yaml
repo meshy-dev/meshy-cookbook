@@ -38,7 +38,7 @@ model_policy: Every stage pins its model. The text-to-image stage uses gpt-image
   (Smart Topology) and texture_model meshy-7; the rigging endpoint has no model
   selection.
 agent:
-  runtime: npm (Node.js), Meshy CLI 1.0+, a paid Meshy plan (Pro or above), Unreal
+  runtime: Node.js 22.20+ (npm and the skills installer), Meshy CLI 1.0+, a paid Meshy plan (Pro or above), Unreal
     Engine 5.8, a coding agent with terminal access, and Unreal MCP for the optional
     placement
   files:
