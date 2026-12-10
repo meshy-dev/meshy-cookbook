@@ -13,24 +13,25 @@ Unreal MCP is optional: one prompt uses it to place the character in your level.
 Needs Node.js 22.12 or newer and a paid Meshy plan (Pro or above). Paste this into your agent:
 
 ```text
-Help me install Meshy CLI and the meshy-3d-agent skills: https://raw.githubusercontent.com/meshy-dev/meshy-3d-agent/main/INSTALL.md. Then run meshy balance and tell me my credit balance. Do not generate anything yet.
+Help me install Meshy CLI and the meshy-3d-agent skills: https://raw.githubusercontent.com/meshy-dev/meshy-3d-agent/main/INSTALL.md. Then run meshy balance get and tell me my credit balance. Do not generate anything yet.
 ```
 
 Or run the same steps yourself:
 
-    npm install -g meshy-cli@0.8
+    npm install -g meshy-cli
     meshy auth login
     npx -y skills add meshy-dev/meshy-3d-agent --skill meshy-3d-generation --skill meshy-3d-printing -g -y
-    meshy balance
+    meshy balance get
 
-Outside an agent, add `-a claude-code`, or your agent's name, to the `npx -y skills add` line so the skills install for that agent. `meshy auth login` opens your browser to sign in. On a machine without a browser, use `meshy auth login --device` and open the link it prints. No API key is involved.
+Outside an agent, add `-a claude-code`, or your agent's name, to the `npx -y skills add` line so the skills install for that agent. `meshy auth login` prints a link and a short code, and opens the link in your browser when it runs in a terminal. On a machine without a browser, open the link on any device and enter the code. No API key is involved.
 
 ## The three Meshy commands
 
-The prompts have the agent run these, from your Unreal project folder. Each `create` prints the task ID that the next command takes.
+The prompts have the agent run these, from your Unreal project folder. Each `create` prints the task ID that the next command takes, and `meshy download` saves every file of the rig task.
 
-    meshy text-to-image create --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 --prompt "<description>" -o MeshyAssets/mechanic/concept/
-    meshy image-to-3d create --input-task-id <image task ID> --model-type smart-topology --ai-model meshy-t2.5 --target-polycount 30000 --texture-model meshy-7 --enable-pbr true --texture-resolution 2k --pose-mode a-pose
-    meshy rigging create --input-task-id <model task ID> --height-meters 1.8 -o MeshyAssets/mechanic/ --all-assets
+    meshy text-to-image create --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 --background opaque --prompt "<description>" --wait -o MeshyAssets/mechanic/concept/
+    meshy image-to-3d create --input-task-id <image task ID> --ai-model meshy-t2.5 --target-polycount 30000 --texture-model meshy-7 --enable-pbr --texture-resolution 2k --pose-mode a-pose --wait
+    meshy rigging create --input-task-id <model task ID> --height-meters 1.8 --wait
+    meshy download <rig task ID> --all -o MeshyAssets/mechanic/
 
-They cost 9, 15 and 5 credits. None of them has a dry run.
+They cost 9, 15 and 5 credits. Their dry runs don't price them.

@@ -16,17 +16,17 @@ You only need the client files if the editor cannot write them for you. The cons
 Needs Node.js 22.12 or newer and a paid Meshy plan (Pro or above). Paste this into your agent:
 
 ```text
-Help me install Meshy CLI and the meshy-3d-agent skills: https://raw.githubusercontent.com/meshy-dev/meshy-3d-agent/main/INSTALL.md. Then run meshy balance and tell me my credit balance. Do not generate anything yet.
+Help me install Meshy CLI and the meshy-3d-agent skills: https://raw.githubusercontent.com/meshy-dev/meshy-3d-agent/main/INSTALL.md. Then run meshy balance get and tell me my credit balance. Do not generate anything yet.
 ```
 
 Or run the same steps yourself:
 
-    npm install -g meshy-cli@0.8
+    npm install -g meshy-cli
     meshy auth login
     npx -y skills add meshy-dev/meshy-3d-agent --skill meshy-3d-generation --skill meshy-3d-printing -g -y
-    meshy balance
+    meshy balance get
 
-Outside an agent, add `-a claude-code`, or your agent's name, to the `npx -y skills add` line so the skills install for that agent. `meshy auth login` opens your browser to sign in. On a machine without a browser, use `meshy auth login --device` and open the link it prints. No API key is involved.
+Outside an agent, add `-a claude-code`, or your agent's name, to the `npx -y skills add` line so the skills install for that agent. `meshy auth login` prints a link and a short code, and opens the link in your browser when it runs in a terminal. On a machine without a browser, open the link on any device and enter the code. No API key is involved.
 
 ## 2. Turn on Unreal MCP in Unreal Engine 5.8
 

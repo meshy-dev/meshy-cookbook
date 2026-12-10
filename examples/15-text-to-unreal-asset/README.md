@@ -39,7 +39,7 @@ To get there, you'll:
 
 These are recorded sample costs and timings, not guarantees. Your generated result will vary. [Check current API pricing](https://docs.meshy.ai/en/api/pricing) before you run it.
 
-> **Why the Meshy CLI and not the Meshy MCP server?** Meshy offers both, and they call the same API, so you can make the same assets either way. We use the CLI here for two reasons: you sign in with your browser instead of creating an API key, and `-o` saves the file straight into your Unreal project. It also keeps your agent's setup simple: one MCP server for Unreal, and Meshy as a command the agent runs. The trade-off is that your agent needs terminal access, which Claude Code, Cursor and Codex all have. Already running the Meshy MCP server? See [Already using the Meshy MCP server?](#already-using-the-meshy-mcp-server).
+> **Why the Meshy CLI and not the Meshy MCP server?** Meshy offers both, and you can make the same kind of asset either way. We use the CLI here for two reasons: you sign in with your browser instead of creating an API key, and `-o` saves the file straight into your Unreal project. It also keeps your agent's setup simple: one MCP server for Unreal, and Meshy as a command the agent runs. The trade-off is that your agent needs terminal access, which Claude Code, Cursor and Codex all have. Already running the Meshy MCP server? See [Already using the Meshy MCP server?](#already-using-the-meshy-mcp-server).
 
 ## Before you start
 
@@ -56,7 +56,7 @@ Already comfortable on the command line? Jump to [Run it](#run-it) for the comma
 
 ### Already using the Meshy MCP server?
 
-If your agent already has the [Meshy MCP server](https://www.meshy.ai/mcp), it can make the image and the model with that instead of the CLI. Both call the same API, so the result and the cost are the same. Ask for them in your own words, then continue from [Step 6](#step-6-bring-the-file-into-unreal). Two things differ:
+If your agent already has the [local Meshy MCP server](https://docs.meshy.ai/en/api/local-mcp), it can make the image and the model with that instead of the CLI. Ask for a GLB with the same models and texture settings as the prompts here, and have the agent confirm the price before it creates anything. Ask for them in your own words, then continue from [Step 6](#step-6-bring-the-file-into-unreal). Two things differ:
 
 - The MCP server signs in with an API key in `MESHY_API_KEY`, which needs a Pro plan or above. Keep the key in your agent's settings, never in chat.
 - Its downloads go where the agent saves them, often `meshy_output/`. Ask it to save the GLB in your project's `MeshyAssets` folder. Download links expire, so save the file you want to keep.
@@ -68,10 +68,10 @@ Your agent then runs two MCP servers, Meshy's and Unreal's. On Claude Code for W
 Open your agent in your Unreal project's folder, the one that holds the `.uproject` file, and paste this prompt. It points the agent at the install guide in the [meshy-3d-agent repository](https://github.com/meshy-dev/meshy-3d-agent), and spends no credits.
 
 ```text open-in-agent
-Help me install Meshy CLI and the meshy-3d-agent skills: https://raw.githubusercontent.com/meshy-dev/meshy-3d-agent/main/INSTALL.md. Then run meshy balance and tell me my credit balance. Do not generate anything yet.
+Help me install Meshy CLI and the meshy-3d-agent skills: https://raw.githubusercontent.com/meshy-dev/meshy-3d-agent/main/INSTALL.md. Then run meshy balance get and tell me my credit balance. Do not generate anything yet.
 ```
 
-The agent checks Node.js, installs the Meshy CLI 0.8 with npm, installs the `meshy-3d-generation` and `meshy-3d-printing` skills, and starts the sign-in. It shows you a link and a short code: open the link, sign in to your Meshy account, enter the code and approve. You never copy an API key, and nothing secret goes into the chat.
+The agent checks Node.js, installs the Meshy CLI 1.0 with npm, installs the `meshy-3d-generation` and `meshy-3d-printing` skills, and starts the sign-in. It shows you a link and a short code: open the link, sign in to your Meshy account, enter the code and approve. You never copy an API key, and nothing secret goes into the chat.
 
 This step is done when the agent reports your credit balance. The agent may ask you to start a new session so it loads the new skills; Step 2 ends with that restart.
 
@@ -119,14 +119,14 @@ For this walkthrough, keep the included prompt. [Try your own idea](#try-your-ow
 Paste this prompt. The agent stops three times for you: to approve the image's cost, to approve the image, and to approve the model's cost.
 
 ```text
-Use the Meshy CLI to make an asset for my Unreal project in two stages. First make a concept image with text-to-image, using gpt-image-2, from this prompt word for word: "A chunky robot charging dock, the respawn checkpoint of a stylized platformer game, full object, three-quarter front view, centered with space around it, a round orange charging pad to stand on with yellow and black hazard stripes around its edge, a short rounded orange tower at the back with a battery meter of five thick green bars on its front, a scuffed steel base with four big bolts, stylized game art style, soft even studio lighting, plain white background, single object, no props, no text". Tell me the cost and wait for my OK. When the image is ready, show it to me and wait for my OK. Then turn that image into a textured 3D model with image-to-3d from the image task's ID, using meshy-7.1 geometry and meshy-7 PBR textures at 4K. Tell me that cost and wait for my OK. Submit each task with --async and wait on it until it finishes. If a wait is cut off, wait again on the same task ID and never create a task twice. Save the GLB as MeshyAssets/charging-dock.glb in this project folder. Then import it with Unreal MCP into /Game/Meshy/ChargingDock and place it in the open level about three meters in front of the PlayerStart, with its whole base on flat floor. If none of your Unreal MCP tools can import a file, tell me, wait while I drag the GLB into that Content Browser folder, and then place it.
+Use the Meshy CLI to make an asset for my Unreal project in two stages. First make a concept image with text-to-image, using gpt-image-2 and --background opaque, from this prompt word for word: "A chunky robot charging dock, the respawn checkpoint of a stylized platformer game, full object, three-quarter front view, centered with space around it, a round orange charging pad to stand on with yellow and black hazard stripes around its edge, a short rounded orange tower at the back with a battery meter of five thick green bars on its front, a scuffed steel base with four big bolts, stylized game art style, soft even studio lighting, plain white background, single object, no props, no text". Tell me the cost and wait for my OK. When the image is ready, show it to me and wait for my OK. Then turn that image into a textured 3D model with image-to-3d from the image task's ID, using meshy-7.1 geometry and meshy-7 PBR textures at 4K. Tell me that cost and wait for my OK. Submit each task once with its create command and wait on its task ID with meshy tasks wait until it finishes. If a wait is cut off, wait again on the same task ID and never create a task twice. Save the GLB as MeshyAssets/charging-dock.glb in this project folder. Then import it with Unreal MCP into /Game/Meshy/ChargingDock and place it in the open level about three meters in front of the PlayerStart, with its whole base on flat floor. If none of your Unreal MCP tools can import a file, tell me, wait while I drag the GLB into that Content Browser folder, and then place it.
 ```
 
 The CLI's dry run doesn't price images, so the agent reads the cost from Meshy's pricing page and may ask permission to fetch it: 9 credits for one image with `gpt-image-2`. Nothing is charged until you say OK.
 
 The image took about 30 seconds in our runs. The agent downloads it, tells you where it saved it, and checks it against the prompt. Open it and look before you approve the next stage. If it isn't right, ask for another image, which costs another 9 credits, rather than paying for a 3D model you'd throw away.
 
-The prompt asks for `--async` and `wait` because many agents stop a shell command after a couple of minutes. If a wait is cut off, the task keeps running on Meshy's servers and the agent waits on the same task ID again. Creating the task again would charge for a second one.
+The prompt has the agent create each task and then wait on it with `meshy tasks wait`, because many agents stop a shell command after a couple of minutes, and a create returns as soon as Meshy accepts the task. If a wait is cut off, the task keeps running on Meshy's servers and the agent waits on the same task ID again. Creating the task again would charge for a second one.
 
 ## Step 5: Turn the image into a 3D model
 
@@ -184,7 +184,7 @@ The agent doesn't save the level. When the dock is where you want it, choose **F
 Write an image prompt that follows [Step 3](#step-3-see-how-the-image-prompt-is-built): the object and its job in your game; "full object, three-quarter front view, centered with space around it"; each part with a shape and a color; and the closing "soft even studio lighting, plain white background, single object, no props, no text". Leave out writing, glow and thin parts. Then paste this prompt with your image prompt and a short name for the file:
 
 ```text
-Use the Meshy CLI to make an asset for my Unreal project in two stages, the same way as before. First make a concept image with text-to-image, using gpt-image-2, from this prompt word for word: "<your image prompt>". Tell me the cost and wait for my OK, then show me the image and wait for my OK. Then turn that image into a textured 3D model with image-to-3d from the image task's ID, using meshy-7.1 geometry and meshy-7 PBR textures at 4K. Tell me that cost and wait for my OK. Submit each task with --async, wait on the same task ID until it finishes, and save the GLB as MeshyAssets/<name>.glb. Wait while I drag it into the Content Browser folder /Game/Meshy/<Name>, then place it in the level where I tell you, with its whole base on flat floor.
+Use the Meshy CLI to make an asset for my Unreal project in two stages, the same way as before. First make a concept image with text-to-image, using gpt-image-2 and --background opaque, from this prompt word for word: "<your image prompt>". Tell me the cost and wait for my OK, then show me the image and wait for my OK. Then turn that image into a textured 3D model with image-to-3d from the image task's ID, using meshy-7.1 geometry and meshy-7 PBR textures at 4K. Tell me that cost and wait for my OK. Submit each task once, wait on its task ID with meshy tasks wait until it finishes, and save the GLB as MeshyAssets/<name>.glb. Wait while I drag it into the Content Browser folder /Game/Meshy/<Name>, then place it in the level where I tell you, with its whole base on flat floor.
 ```
 
 Each asset is a new run of about 39 credits, and a second try at the image alone costs 9. To place several copies of one asset, ask the agent to duplicate the actor in the level; copies cost nothing.
@@ -195,9 +195,9 @@ Each asset is a new run of about 39 credits, and a second try at the image alone
 - **The agent sees no Unreal tools:** restart the editor if you haven't since enabling the plugins, and check that the server is running. Start the agent from the folder where `GenerateClientConfig` wrote its file. In Claude Code, `/mcp` lists its MCP servers and shows which ones failed to connect; `unreal-mcp` shows three tools, and the toolsets sit behind them.
 - **The agent can't quote the image's cost:** the CLI's dry run doesn't price text-to-image, so the agent needs Meshy's [pricing page](https://docs.meshy.ai/en/api/pricing). Let it fetch the page, or check it yourself: one image with `gpt-image-2` was 9 credits.
 - **Node.js is older than 22.12:** the Meshy CLI won't install or run. Install the current LTS release from [nodejs.org](https://nodejs.org), open a new terminal, and paste the Step 1 prompt again.
-- **The CLI isn't signed in:** ask the agent to run `meshy auth status`. To sign in again, ask the agent to sign you in: it runs `meshy auth login --device` and shows you a link and a short code, as in Step 1. Never paste an API key into the chat.
+- **The CLI isn't signed in:** ask the agent to run `meshy balance get`, which fails when the sign-in no longer works; `meshy auth status` only reads the stored login. If the error says no credentials are stored or the sign-in was refused, ask the agent to sign you in with the command the error gives: it shows you a link and a short code, as in Step 1. Any other error, such as a network failure, is not a sign-in problem. Never paste an API key into the chat.
 - **Meshy refuses the task with HTTP 402 or exit code 9:** the account is on the Free plan or has run out of credits. Check your plan and balance in your Meshy account. Nothing was charged.
-- **The agent's shell timed out during generation:** the task is still running on Meshy's servers. Ask the agent to wait on the same task ID again, and not to create a new one. If it lost the ID, `meshy text-to-image list` and `meshy image-to-3d list` show your recent tasks. A second create is a second charge.
+- **The agent's shell timed out during generation:** the task is still running on Meshy's servers. Ask the agent to wait on the same task ID again, and not to create a new one. If it lost the ID, `meshy tasks list --type text-to-image` and `meshy tasks list --type image-to-3d` show your recent tasks. A second create is a second charge.
 - **Windows paths:** projects in `Documents\Unreal Projects` have a space in the path, so every path the agent passes has to be in quotes. Paths relative to the project folder, such as `MeshyAssets/charging-dock.glb`, work in PowerShell, Command Prompt and Git Bash alike.
 - **The character walks through the dock:** the import options had collision turned off. Open the static mesh, then choose **Collision > Add Box Simplified Collision** in the Static Mesh Editor and save.
 - **On a Mac, the editor quits at start with a Metal Toolchain error:** recent Xcode versions download the Metal Toolchain separately. Run `xcodebuild -downloadComponent MetalToolchain` in a terminal, then open the editor again.
@@ -205,15 +205,15 @@ Each asset is a new run of about 39 credits, and a second try at the image alone
 
 ## Technical details
 
-**Meshy CLI commands:** `meshy text-to-image create --ai-model gpt-image-2 --prompt <prompt> --async` → `meshy text-to-image wait` → `meshy image-to-3d create --input-task-id <image task id> --texture-model meshy-7 --enable-pbr true --texture-resolution 4k --target-formats glb --async` → `meshy image-to-3d wait` → `meshy image-to-3d get <id> -o MeshyAssets/charging-dock.glb`\
-**Endpoints:** `POST /openapi/v1/text-to-image` → `POST /openapi/v1/image-to-3d` with the image's `input_task_id` → `GET /openapi/v1/image-to-3d/:id`\
-**API version:** The Meshy CLI calls API v1 today. A version that uses API v2 is coming soon, and this recipe moves to it then.\
+**Meshy CLI commands:** `meshy text-to-image create --ai-model gpt-image-2 --background opaque --prompt <prompt>` → `meshy tasks wait <image task id>` → `meshy image-to-3d create --input-task-id <image task id> --ai-model meshy-7.1 --texture-model meshy-7 --enable-pbr --texture-resolution 4k --target-formats glb` → `meshy tasks wait <model task id>` → `meshy tasks get <model task id> -o MeshyAssets/charging-dock.glb`\
+**Endpoints:** `POST /openapi/v2/text-to-image` → `POST /openapi/v2/image-to-3d` with the image's `input_task_id` → `GET /openapi/v2/tasks/:id`\
+**API version:** The Meshy CLI 1.0 calls API v2. The commands here moved to it on December 10, 2026; the run measurements below are from the earlier CLI 0.8 runs.\
 **Unreal side:** Unreal MCP (Experimental) in Unreal Engine 5.8 at `http://127.0.0.1:8000/mcp`, over HTTP. The agent places the asset with `SceneTools.add_to_scene_from_asset`; the GLB is imported by hand with Interchange's default options.\
-**Requires:** Node.js 22.12+ · Meshy CLI 0.8.5+ · the meshy-3d-agent skills · a paid Meshy plan · Unreal Engine 5.8 · a coding agent with terminal access\
+**Requires:** Node.js 22.12+ · Meshy CLI 1.0+ · the meshy-3d-agent skills · a paid Meshy plan · Unreal Engine 5.8 · a coding agent with terminal access\
 **Files:** [Prompts](agent/prompts.md) · [Setup commands and MCP client configurations](agent/README.md)\
 **Last verified run measurements:** November 9, 2026: Meshy, and Unreal Engine 5.8.2 on macOS · [Sample result](sample-result.json)
 
-The recipe calls Meshy only through the CLI, which signs in with your Meshy account through the browser and keeps the session on your computer. No API key goes into the project. Text to Image draws the concept image; Image to 3D builds and textures the model from that image's task ID, so the image never has to be uploaded and the two always run in that order. Image to 3D with Meshy 7.1 geometry uses Meshy 7 as its texture model by default, and the prompt names both so the run doesn't depend on that default. Unreal MCP accepts connections only from your own computer and has no sign-in of its own.
+The recipe calls Meshy only through the CLI, which signs in with your Meshy account through the browser and keeps the session on your computer. No API key goes into the project. Text to Image draws the concept image; Image to 3D builds and textures the model from that image's task ID, so the image never has to be uploaded and the two always run in that order. Image to 3D has no default texture model, and its default geometry model is the latest one, so the prompt names both. Unreal MCP accepts connections only from your own computer and has no sign-in of its own.
 
 ## Run it
 
@@ -221,19 +221,19 @@ Complete [Before you start](#before-you-start). Review the estimated budget abov
 
 Install the CLI and sign in once:
 
-    npm install -g meshy-cli@0.8
+    npm install -g meshy-cli
     meshy auth login
-    meshy balance
+    meshy balance get
 
-Then, from your Unreal project folder, make the concept image. The command waits for the task, saves `image_0.png` in the folder you name, and prints the task ID:
+Then, from your Unreal project folder, make the concept image. With `--wait`, the command waits for the task, saves `image_0.png` in the folder you name, and prints the task ID:
 
-    meshy text-to-image create --ai-model gpt-image-2 --prompt "A chunky robot charging dock, the respawn checkpoint of a stylized platformer game, full object, three-quarter front view, centered with space around it, a round orange charging pad to stand on with yellow and black hazard stripes around its edge, a short rounded orange tower at the back with a battery meter of five thick green bars on its front, a scuffed steel base with four big bolts, stylized game art style, soft even studio lighting, plain white background, single object, no props, no text" -o MeshyAssets/charging-dock-concept/
+    meshy text-to-image create --ai-model gpt-image-2 --background opaque --prompt "A chunky robot charging dock, the respawn checkpoint of a stylized platformer game, full object, three-quarter front view, centered with space around it, a round orange charging pad to stand on with yellow and black hazard stripes around its edge, a short rounded orange tower at the back with a battery meter of five thick green bars on its front, a scuffed steel base with four big bolts, stylized game art style, soft even studio lighting, plain white background, single object, no props, no text" --wait -o MeshyAssets/charging-dock-concept/
 
 Look at the image. If it's right, turn it into the model with that task ID:
 
-    meshy image-to-3d create --input-task-id <image task id> --texture-model meshy-7 --enable-pbr true --texture-resolution 4k -o MeshyAssets/charging-dock.glb
+    meshy image-to-3d create --input-task-id <image task id> --ai-model meshy-7.1 --texture-model meshy-7 --enable-pbr --texture-resolution 4k --wait -o MeshyAssets/charging-dock.glb
 
-A terminal doesn't stop long commands, so these plain commands work here. Each waits up to 600 seconds; a task that takes longer keeps running, and `meshy image-to-3d wait <task id>` picks it up. The `meta.json` that `-o` saves next to a folder's files holds download links, so keep it out of Git and don't share it.
+A terminal doesn't stop long commands, so `--wait` works here. Each waits up to 600 seconds; a task that takes longer keeps running, and `meshy tasks wait <task id>` with the same `-o` picks it up. The `meta.json` that `-o` saves next to a folder's files holds download links, so keep it out of Git and don't share it.
 
 Then do Step 6 by hand: drag the GLB into the Content Browser, and drag the new static mesh from the Content Browser into the level.
 
@@ -252,13 +252,14 @@ The image task took 27 seconds and the model task 75 seconds; the GLB was on dis
 
 ## Parameters worth changing
 
-Ask the agent for any of these, and ask it to quote the new cost from [API pricing](https://docs.meshy.ai/en/api/pricing) before it creates anything. [Text to Image API reference](https://docs.meshy.ai/en/api/text-to-image) · [Image to 3D API reference](https://docs.meshy.ai/en/api/image-to-3d).
+Ask the agent for any of these, and ask it to quote the new cost from [API pricing](https://docs.meshy.ai/en/api/pricing) before it creates anything. [Text to Image API reference](https://docs.meshy.ai/en/api/v2/text-to-image) · [Image to 3D API reference](https://docs.meshy.ai/en/api/v2/image-to-3d).
 
 | Setting | We use | Why |
 |---|---|---|
 | The image prompt | The charging dock | Every new prompt is a new asset at the same cost |
+| `--background` (text-to-image) | `opaque` | Keeps the plain white background the prompt asks for. API v2 removes it unless you ask for `opaque`; the CLI 0.8 kept it |
 | `--ai-model` (text-to-image) | `gpt-image-2`, 9 credits | `nano-banana-2-lite` costs 3 credits an image, for drafts before you settle on a look |
-| `--model-type smart-topology --ai-model meshy-t2 --texture-model meshy-n1` (image-to-3d) | Not set: a Meshy 7.1 mesh with Meshy 7 PBR textures, 30 credits | Our agent suggested this for a game prop when the prompt didn't name a model: about 10,000 clean triangles and a 2K base color texture with no PBR maps, for 15 credits. We didn't run it. Suits props you place many times |
+| `--ai-model meshy-t2 --target-polycount 10000 --texture-model meshy-n1 --texture-resolution 2k`, without `--enable-pbr` (image-to-3d) | `meshy-7.1` geometry with `meshy-7` PBR textures, 30 credits | Our agent suggested this for a game prop when the prompt didn't name a model: about 10,000 clean triangles and a 2K base color texture with no PBR maps, for 15 credits. We didn't run it for the November sample. Suits props you place many times |
 | `--texture-resolution` (image-to-3d) | `4k` | `2k` makes a much smaller file; most of the 38.9 MB is texture |
 | `--enable-pbr` (image-to-3d) | `true` | The normal and metallic-roughness maps Unreal's material reads. `false` keeps only the base color |
 | `--target-formats` (image-to-3d) | `glb` | Unreal imports GLB. Add `fbx` or `usdz` for other tools; extra formats cost nothing |
