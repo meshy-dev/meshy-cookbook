@@ -10,7 +10,7 @@ Unreal MCP is optional: one prompt uses it to place the character in your level.
 
 ## Install the Meshy CLI and the skills
 
-Needs Node.js 22.12 or newer and a paid Meshy plan (Pro or above). Paste this into your agent:
+Needs npm (it comes with Node.js) and a paid Meshy plan (Pro or above). Paste this into your agent:
 
 ```text
 Help me install Meshy CLI and the meshy-3d-agent skills: https://raw.githubusercontent.com/meshy-dev/meshy-3d-agent/main/INSTALL.md. Then run meshy balance get and tell me my credit balance. Do not generate anything yet.

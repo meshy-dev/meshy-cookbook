@@ -47,7 +47,7 @@ You need four things. None of them involves writing code.
 
 1. **A paid Meshy plan, Pro or above.** A Free account can sign in to the CLI, but Meshy refuses every task it creates with HTTP 402 `plan_upgrade_required`, and the CLI stops with exit code 9. [Check your plan and credit balance](https://www.meshy.ai/settings/subscription). The default run spends about 39 credits.
 2. **A coding agent with terminal access**, such as Claude Code, Cursor or Codex.
-3. **Node.js 22.12 or newer.** The Meshy CLI runs on it. If `node --version` prints an older version or nothing, install the current LTS release from [nodejs.org](https://nodejs.org) first. The agent installs everything else.
+3. **Node.js, for npm.** The agent installs the Meshy CLI with npm, which comes with Node.js; from 1.0 the CLI itself is a native program. If `npm --version` prints nothing, install the current LTS release from [nodejs.org](https://nodejs.org) first. The agent installs everything else.
 4. **Unreal Engine 5.8 with a project open.** The steps use a new project from the [Third Person template](https://dev.epicgames.com/documentation/en-us/unreal-engine/third-person-template-in-unreal-engine), which ships with the engine. The same steps work in any existing project.
 
 You don't need to download the cookbook. Every command, prompt and client configuration is on this page, and the [agent folder](agent/README.md) holds copies you can save.
@@ -71,7 +71,7 @@ Open your agent in your Unreal project's folder, the one that holds the `.uproje
 Help me install Meshy CLI and the meshy-3d-agent skills: https://raw.githubusercontent.com/meshy-dev/meshy-3d-agent/main/INSTALL.md. Then run meshy balance get and tell me my credit balance. Do not generate anything yet.
 ```
 
-The agent checks Node.js, installs the Meshy CLI 1.0 with npm, installs the `meshy-3d-generation` and `meshy-3d-printing` skills, and starts the sign-in. It shows you a link and a short code: open the link, sign in to your Meshy account, enter the code and approve. You never copy an API key, and nothing secret goes into the chat.
+The agent checks npm, installs the Meshy CLI 1.0 with it, installs the `meshy-3d-generation` and `meshy-3d-printing` skills, and starts the sign-in. It shows you a link and a short code: open the link, sign in to your Meshy account, enter the code and approve. You never copy an API key, and nothing secret goes into the chat.
 
 This step is done when the agent reports your credit balance. The agent may ask you to start a new session so it loads the new skills; Step 2 ends with that restart.
 
@@ -124,7 +124,7 @@ Use the Meshy CLI to make an asset for my Unreal project in two stages. First ma
 
 The CLI's dry run doesn't price images, so the agent reads the cost from Meshy's pricing page and may ask permission to fetch it: 9 credits for one image with `gpt-image-2`. Nothing is charged until you say OK.
 
-The image took about 30 seconds in our runs. The agent downloads it, tells you where it saved it, and checks it against the prompt. Open it and look before you approve the next stage. If it isn't right, ask for another image, which costs another 9 credits, rather than paying for a 3D model you'd throw away.
+The image took about 30 seconds in our runs. The agent downloads it, tells you where it saved it, and checks it against the prompt. Open it and look before you approve the next stage. If it isn't right, ask for another image, which costs another 9 credits, rather than paying for a 3D model you'd throw away. Ask the agent to save it to a new folder, such as `MeshyAssets/charging-dock-concept-2/`, since the CLI won't overwrite the first image, and to make the model from the new image's task ID.
 
 The prompt has the agent create each task and then wait on it with `meshy tasks wait`, because many agents stop a shell command after a couple of minutes, and a create returns as soon as Meshy accepts the task. If a wait is cut off, the task keeps running on Meshy's servers and the agent waits on the same task ID again. Creating the task again would charge for a second one.
 
@@ -194,7 +194,7 @@ Each asset is a new run of about 39 credits, and a second try at the image alone
 - **Port 8000 is already in use:** another program has the port, and the editor's Output Log shows the error under `LogModelContextProtocol`. Change **Server Port Number** in **Edit > Editor Preferences > General > Model Context Protocol**, or start the server with `ModelContextProtocol.StartServer 8010`. Then run `GenerateClientConfig` again and restart the agent, so it uses the new port.
 - **The agent sees no Unreal tools:** restart the editor if you haven't since enabling the plugins, and check that the server is running. Start the agent from the folder where `GenerateClientConfig` wrote its file. In Claude Code, `/mcp` lists its MCP servers and shows which ones failed to connect; `unreal-mcp` shows three tools, and the toolsets sit behind them.
 - **The agent can't quote the image's cost:** the CLI's dry run doesn't price text-to-image, so the agent needs Meshy's [pricing page](https://docs.meshy.ai/en/api/pricing). Let it fetch the page, or check it yourself: one image with `gpt-image-2` was 9 credits.
-- **Node.js is older than 22.12:** the Meshy CLI won't install or run. Install the current LTS release from [nodejs.org](https://nodejs.org), open a new terminal, and paste the Step 1 prompt again.
+- **npm is missing:** the agent can't install the Meshy CLI. Install the current LTS release of Node.js from [nodejs.org](https://nodejs.org), open a new terminal, and paste the Step 1 prompt again.
 - **The CLI isn't signed in:** ask the agent to run `meshy balance get`, which fails when the sign-in no longer works; `meshy auth status` only reads the stored login. If the error says no credentials are stored or the sign-in was refused, ask the agent to sign you in with the command the error gives: it shows you a link and a short code, as in Step 1. Any other error, such as a network failure, is not a sign-in problem. Never paste an API key into the chat.
 - **Meshy refuses the task with HTTP 402 or exit code 9:** the account is on the Free plan or has run out of credits. Check your plan and balance in your Meshy account. Nothing was charged.
 - **The agent's shell timed out during generation:** the task is still running on Meshy's servers. Ask the agent to wait on the same task ID again, and not to create a new one. If it lost the ID, `meshy tasks list --type text-to-image` and `meshy tasks list --type image-to-3d` show your recent tasks. A second create is a second charge.
@@ -209,7 +209,7 @@ Each asset is a new run of about 39 credits, and a second try at the image alone
 **Endpoints:** `POST /openapi/v2/text-to-image` → `POST /openapi/v2/image-to-3d` with the image's `input_task_id` → `GET /openapi/v2/tasks/:id`\
 **API version:** The Meshy CLI 1.0 calls API v2. The commands here moved to it on December 10, 2026; the run measurements below are from the earlier CLI 0.8 runs.\
 **Unreal side:** Unreal MCP (Experimental) in Unreal Engine 5.8 at `http://127.0.0.1:8000/mcp`, over HTTP. The agent places the asset with `SceneTools.add_to_scene_from_asset`; the GLB is imported by hand with Interchange's default options.\
-**Requires:** Node.js 22.12+ · Meshy CLI 1.0+ · the meshy-3d-agent skills · a paid Meshy plan · Unreal Engine 5.8 · a coding agent with terminal access\
+**Requires:** npm (Node.js) · Meshy CLI 1.0+ · the meshy-3d-agent skills · a paid Meshy plan · Unreal Engine 5.8 · a coding agent with terminal access\
 **Files:** [Prompts](agent/prompts.md) · [Setup commands and MCP client configurations](agent/README.md)\
 **Last verified run measurements:** November 9, 2026: Meshy, and Unreal Engine 5.8.2 on macOS · [Sample result](sample-result.json)
 

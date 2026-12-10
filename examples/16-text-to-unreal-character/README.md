@@ -45,7 +45,7 @@ You need four things. None of them involves writing code.
 
 1. **A paid Meshy plan, Pro or above.** A Free account can sign in to the CLI, but Meshy refuses every task it creates with HTTP 402 `plan_upgrade_required`, and the CLI stops with exit code 9. [Check your plan and credit balance](https://www.meshy.ai/settings/subscription). The default run spends about 29 credits.
 2. **A coding agent with terminal access**, such as Claude Code, Cursor or Codex.
-3. **Node.js 22.12 or newer.** The Meshy CLI runs on it. If `node --version` prints an older version or nothing, install the current LTS release from [nodejs.org](https://nodejs.org) first. The agent installs everything else.
+3. **Node.js, for npm.** The agent installs the Meshy CLI with npm, which comes with Node.js; from 1.0 the CLI itself is a native program. If `npm --version` prints nothing, install the current LTS release from [nodejs.org](https://nodejs.org) first. The agent installs everything else.
 4. **Unreal Engine 5.8 with a project open.** The steps use a new project from the [Third Person template](https://dev.epicgames.com/documentation/en-us/unreal-engine/third-person-template-in-unreal-engine), which ships with the engine and includes the mannequin used in Step 7. Any project with the mannequin works the same way.
 
 Unreal MCP, the editor plugin that lets an agent work in the open editor, is optional here. The agent uses it for one thing, placing the character in your level at the end of Step 6; set it up as [cookbook 15's Step 2](../15-text-to-unreal-asset/#step-2-turn-on-unreal-mcp) describes. You import the files yourself either way. You don't need to download the cookbook. Every command and prompt is on this page, and the [agent folder](agent/README.md) holds copies you can save.
@@ -62,7 +62,7 @@ Open your agent in your Unreal project's folder, the one that holds the `.uproje
 Help me install Meshy CLI and the meshy-3d-agent skills: https://raw.githubusercontent.com/meshy-dev/meshy-3d-agent/main/INSTALL.md. Then run meshy balance get and tell me my credit balance. Do not generate anything yet.
 ```
 
-The agent checks Node.js, installs the Meshy CLI 1.0 with npm, installs the `meshy-3d-generation` and `meshy-3d-printing` skills, and starts the sign-in. It shows you a link and a short code: open the link, sign in to your Meshy account, enter the code and approve. You never copy an API key, and nothing secret goes into the chat.
+The agent checks npm, installs the Meshy CLI 1.0 with it, installs the `meshy-3d-generation` and `meshy-3d-printing` skills, and starts the sign-in. It shows you a link and a short code: open the link, sign in to your Meshy account, enter the code and approve. You never copy an API key, and nothing secret goes into the chat.
 
 This step is done when the agent reports your credit balance. If the agent asks you to start a new session so it loads the new skills, do that before Step 3.
 
@@ -100,7 +100,7 @@ Check the image before you go on. A new image costs 9 credits; a new model costs
 - hold the arms away from the body, with both hands clear of the hips;
 - face the front, on a plain background, with nothing in the hands.
 
-If anything is off, ask the agent to make another image with the same command. Each image is a new task at 9 credits.
+If anything is off, ask the agent to make another image with the same command, saved to a new folder such as `MeshyAssets/mechanic/concept-2/`, since the CLI won't overwrite the first image. Each image is a new task at 9 credits; Step 4 then uses the task ID of the image you chose.
 
 ## Step 4: Make the model and rig it
 
@@ -217,7 +217,7 @@ Rigging works on humanoid characters: two arms, two legs and a head. Animals, ve
 **Endpoints:** `POST /openapi/v2/text-to-image`, then `POST /openapi/v2/image-to-3d`, then `POST /openapi/v2/rigging`, each read with `GET /openapi/v2/tasks/:id`\
 **API version:** The Meshy CLI 1.0 calls API v2. The commands here moved to it on December 10, 2026; the run measurements below are from the earlier CLI 0.8 runs.\
 **Unreal side:** Unreal Engine 5.8's Interchange import with its default options for the character, and **Import Only Animations** with **Skeleton** set for the walk and run; the IK Retargeter with an automatically generated retargeter for the mannequin animations. Optionally, Unreal MCP (Experimental) places the character with its scene and actor tools and checks the placement with line traces.\
-**Requires:** Node.js 22.12+ · Meshy CLI 1.0+ · the meshy-3d-agent skills · a paid Meshy plan · Unreal Engine 5.8 · a coding agent with terminal access · Unreal MCP for the optional placement\
+**Requires:** npm (Node.js) · Meshy CLI 1.0+ · the meshy-3d-agent skills · a paid Meshy plan · Unreal Engine 5.8 · a coding agent with terminal access · Unreal MCP for the optional placement\
 **Files:** [Prompts](agent/prompts.md) · [Setup commands](agent/README.md)\
 **Last verified run measurements:** November 8, 2026: Meshy, and Unreal Engine 5.8.2 on macOS · [Sample result](sample-result.json)
 
