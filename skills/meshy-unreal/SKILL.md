@@ -96,6 +96,13 @@ These rules also override the shared references:
   [game assets](references/game-assets.md) says why this skill defaults to `meshyrig`.
 - Record a create's task ID from `result.submission.task_id`, not `result.task.id`, which can be
   missing.
+- A concept image or set of views waits for the user's approval before the 3D stage, even when
+  that stage's cost is approved; skip the review only when the user said not to stop for it. An
+  unanswered review is not approval, so pipelines' *Start from an image* does not go on to the 3D
+  create here. The image and other independent work are still delivered.
+- Retexture sends `--uv-mode preserve`, which keeps the source UVs as the CLI 0.8 recipe did.
+  Use `auto` or `regenerate` only when the user asks for new UVs or allows them. A `preserve`
+  task that fails with `model_insufficient_uv` is refunded: report it and offer `auto`.
 - Finishing for Unreal is local first. Pipelines' *Ready for where it goes* and delivery's *Cost*
   count a Resize, Convert or Remesh for the destination as part of the request; here they are
   not. Size, pivot and placement are Unreal edits ([game assets](references/game-assets.md),

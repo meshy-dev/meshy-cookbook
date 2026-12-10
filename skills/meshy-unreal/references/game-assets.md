@@ -95,8 +95,10 @@ meshy image-to-3d create --image-url "IMAGE_PATH" --ai-model meshy-t2.5 --target
 meshy tasks wait MODEL_ID --timeout 600 -o "JOB_DIR/model/NAME.glb" --workspace "WORKSPACE" --format json
 ```
 
-For many props use T2 when its shape/detail tradeoff fits. For PBR, replace N1 with Meshy 7 and
-add supported PBR/resolution flags. Freeze the actual choice in the stage request.
+For many props use T2 when its shape/detail tradeoff fits, still with `--target-polycount`:
+without it API v2 makes 4,000 triangles, where the CLI 0.8 sent 10,000, and the T2 template in
+[pipelines](pipelines.md) leaves it out. With no budget chosen, send 10,000. For PBR, replace N1
+with Meshy 7 and add supported PBR/resolution flags. Freeze the actual choice in the stage request.
 
 Only if a new character concept is needed and authorized. With `meshy-image-prompt` installed,
 take the prompt and image settings from its rig-ready character section; otherwise use this
