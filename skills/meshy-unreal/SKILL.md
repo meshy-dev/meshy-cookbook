@@ -101,7 +101,8 @@ These rules also override the shared references:
   review only when the user said not to stop for it. An unanswered review is not approval, so
   pipelines' *Start from an image* does not go on to the 3D create here. The image and other
   independent work are still delivered. An image the user supplied or already chose needs no
-  second review: it goes to Image-to-3D once that stage is authorized.
+  second review; once its cost is authorized it takes the route that fits it in
+  [pipelines](references/pipelines.md).
 - Retexture sends `--uv-mode preserve`, which keeps the source UVs as the CLI 0.8 recipe did.
   Use `auto` or `regenerate` only when the user asks for new UVs or allows them. A `preserve`
   task that fails with `model_insufficient_uv` is refunded: report it and offer `auto`.
