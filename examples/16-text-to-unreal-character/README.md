@@ -54,7 +54,7 @@ Already comfortable on the command line? Jump to [Run it](#run-it) for the comma
 
 ## Step 1: Install the Meshy CLI and the skills
 
-Already set up for [cookbook 15](../15-text-to-unreal-asset/)? Skip to Step 2.
+Already set up for [cookbook 15](../15-text-to-unreal-asset/) with the Meshy CLI 1.0 or later (`meshy --version` prints 1.x)? Skip to Step 2. If it prints 0.x, paste the Step 1 prompt: it upgrades the CLI and the skills.
 
 Open your agent in your Unreal project's folder, the one that holds the `.uproject` file, and paste this prompt. It points the agent at the install guide in the [meshy-3d-agent repository](https://github.com/meshy-dev/meshy-3d-agent), and spends no credits.
 
@@ -89,7 +89,7 @@ For this walkthrough, keep the included description. [Try your own idea](#try-yo
 Paste this prompt:
 
 ```text
-Use the Meshy CLI to make a character concept image for my Unreal project. Run meshy text-to-image create with --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 and this prompt, word for word: "A sturdy scrapyard mechanic, short cropped hair, welding goggles pushed up on the forehead, sleeveless orange work vest over a grey shirt, fingerless gloves, tool belt with small pouches, cargo trousers tucked into heavy boots, full body, front view, centered with space around it, stylized game-art proportions, soft even studio lighting, plain white background, single character, no props, no text". It costs 9 credits: tell me that and wait for my OK. Then submit it once and wait on its task ID with meshy tasks wait until it finishes. If a wait is cut off, wait again on the same task ID and never create the task twice. Save the image into MeshyAssets/mechanic/concept/ with -o, show it to me, and tell me its task ID. Do not make the 3D model yet.
+Use the Meshy CLI to make a character concept image for my Unreal project. Run meshy text-to-image create with --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 --background opaque and this prompt, word for word: "A sturdy scrapyard mechanic, short cropped hair, welding goggles pushed up on the forehead, sleeveless orange work vest over a grey shirt, fingerless gloves, tool belt with small pouches, cargo trousers tucked into heavy boots, full body, front view, centered with space around it, stylized game-art proportions, soft even studio lighting, plain white background, single character, no props, no text". It costs 9 credits: tell me that and wait for my OK. Then submit it once and wait on its task ID with meshy tasks wait until it finishes. If a wait is cut off, wait again on the same task ID and never create the task twice. Save the image into MeshyAssets/mechanic/concept/ with -o, show it to me, and tell me its task ID. Do not make the 3D model yet.
 ```
 
 The CLI's dry run doesn't price an image, so the agent quotes the price from the prompt and waits for your OK. In our agent run, the image was on disk 34 seconds after the approval; Meshy took 17 seconds of that. The prompt has the agent create the task and then wait on it with `meshy tasks wait`, because many agents stop a shell command after a couple of minutes; if a wait is cut off, the task keeps running on Meshy's servers, and creating it again would charge for a second one.
@@ -189,7 +189,7 @@ To make the character playable, use your retargeted animations in the template's
 Write a description that follows [Step 2](#step-2-see-how-the-character-description-is-built): who the character is, what they wear with a color or material for each item, and the same closing words for the picture. Paste it into this prompt, with a short name for the folder:
 
 ```text
-Use the Meshy CLI to make a character concept image for my Unreal project. Run meshy text-to-image create with --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 and this prompt, word for word: "<your description>, full body, front view, centered with space around it, soft even studio lighting, plain white background, single character, no props, no text". It costs 9 credits: tell me that and wait for my OK. Then make it the same way as before, save it into MeshyAssets/<name>/concept/, show it to me, and tell me its task ID. Do not make the 3D model yet.
+Use the Meshy CLI to make a character concept image for my Unreal project. Run meshy text-to-image create with --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 --background opaque and this prompt, word for word: "<your description>, full body, front view, centered with space around it, soft even studio lighting, plain white background, single character, no props, no text". It costs 9 credits: tell me that and wait for my OK. Then make it the same way as before, save it into MeshyAssets/<name>/concept/, show it to me, and tell me its task ID. Do not make the 3D model yet.
 ```
 
 When the image passes the checks in Step 3, paste the Step 4 prompt with your folder name in place of `mechanic`. Change `--height-meters` to your character's height, and lower `--target-polycount` for characters you place many times: 5,000 to 15,000 triangles is a common range for enemies and NPCs. Each character is a new run of about 29 credits.
@@ -199,7 +199,7 @@ Rigging works on humanoid characters: two arms, two legs and a head. Animals, ve
 ## If something goes wrong
 
 - **Meshy refuses the task with HTTP 402 or exit code 9:** the account is on the Free plan or has run out of credits. Check your plan and balance in your Meshy account. Nothing was charged.
-- **The CLI isn't signed in:** ask the agent to run `meshy auth status`. To sign in again, ask the agent to sign you in: it runs `meshy auth login` and shows you a link and a short code, as in Step 1. Never paste an API key into the chat.
+- **The CLI isn't signed in:** ask the agent to run `meshy balance get`, which fails when the sign-in no longer works; `meshy auth status` only reads the stored login. To sign in again, ask the agent to sign you in: it runs `meshy auth login` and shows you a link and a short code, as in Step 1. Never paste an API key into the chat.
 - **The agent's shell timed out during generation:** the task is still running on Meshy's servers. Ask the agent to wait on the same task ID again, and not to create a new one. If it lost the ID, `meshy tasks list --type image-to-3d` and `meshy tasks list --type rig` show your recent tasks. A second create is a second charge.
 - **Meshy refuses the rigging request or the rig is wrong:** rigging needs a clear humanoid in an A-pose; an arm touching the body or a long coat over the legs gets in the way. Make a new image with the arms clear of the body, then a new model. In our tests, a refused request (`422 Pose estimation failed`, on a wolf) cost nothing.
 - **The arms or hands are fused to the body in the model:** the image had them too close. Make a new image; check it against Step 3 before making the model.
@@ -213,7 +213,7 @@ Rigging works on humanoid characters: two arms, two legs and a head. Animals, ve
 
 ## Technical details
 
-**Meshy CLI commands:** `meshy text-to-image create --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 --prompt <description>` → `meshy tasks wait <image task> -o MeshyAssets/mechanic/concept/` → `meshy image-to-3d create --input-task-id <image task> --ai-model meshy-t2.5 --target-polycount 30000 --texture-model meshy-7 --enable-pbr --texture-resolution 2k --pose-mode a-pose` → `meshy tasks wait <model task>` → `meshy rigging create --input-task-id <model task> --height-meters 1.8` → `meshy tasks wait <rig task>` → `meshy download <rig task> --all -o MeshyAssets/mechanic/`\
+**Meshy CLI commands:** `meshy text-to-image create --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 --background opaque --prompt <description>` → `meshy tasks wait <image task> -o MeshyAssets/mechanic/concept/` → `meshy image-to-3d create --input-task-id <image task> --ai-model meshy-t2.5 --target-polycount 30000 --texture-model meshy-7 --enable-pbr --texture-resolution 2k --pose-mode a-pose` → `meshy tasks wait <model task>` → `meshy rigging create --input-task-id <model task> --height-meters 1.8` → `meshy tasks wait <rig task>` → `meshy download <rig task> --all -o MeshyAssets/mechanic/`\
 **Endpoints:** `POST /openapi/v2/text-to-image`, then `POST /openapi/v2/image-to-3d`, then `POST /openapi/v2/rigging`, each read with `GET /openapi/v2/tasks/:id`\
 **API version:** The Meshy CLI 1.0 calls API v2. The commands here moved to it on December 10, 2026; the run measurements below are from the earlier CLI 0.8 runs.\
 **Unreal side:** Unreal Engine 5.8's Interchange import with its default options for the character, and **Import Only Animations** with **Skeleton** set for the walk and run; the IK Retargeter with an automatically generated retargeter for the mannequin animations. Optionally, Unreal MCP (Experimental) places the character with its scene and actor tools and checks the placement with line traces.\
@@ -235,7 +235,7 @@ Install the CLI and sign in once:
 
 Then, from your Unreal project folder, make the image (9 credits), the model (15) and the rig (5). Each `create` prints the task ID that the next command takes; `meshy make` has no options for these settings, so the three steps run separately, and their dry runs don't price them.
 
-    meshy text-to-image create --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 --prompt "A sturdy scrapyard mechanic, short cropped hair, welding goggles pushed up on the forehead, sleeveless orange work vest over a grey shirt, fingerless gloves, tool belt with small pouches, cargo trousers tucked into heavy boots, full body, front view, centered with space around it, stylized game-art proportions, soft even studio lighting, plain white background, single character, no props, no text" --wait -o MeshyAssets/mechanic/concept/
+    meshy text-to-image create --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 --background opaque --prompt "A sturdy scrapyard mechanic, short cropped hair, welding goggles pushed up on the forehead, sleeveless orange work vest over a grey shirt, fingerless gloves, tool belt with small pouches, cargo trousers tucked into heavy boots, full body, front view, centered with space around it, stylized game-art proportions, soft even studio lighting, plain white background, single character, no props, no text" --wait -o MeshyAssets/mechanic/concept/
     meshy image-to-3d create --input-task-id <image task ID> --ai-model meshy-t2.5 --target-polycount 30000 --texture-model meshy-7 --enable-pbr --texture-resolution 2k --pose-mode a-pose --wait
     meshy rigging create --input-task-id <model task ID> --height-meters 1.8 --wait
     meshy download <rig task ID> --all -o MeshyAssets/mechanic/
@@ -258,11 +258,11 @@ These are measurements of the sample run pictured at the top of the page. That r
 
 The image task took 20 seconds, the model task 55 seconds and the rigging task 14 seconds, and they cost 9, 15 and 5 credits, read from each task's `consumed_credits`. The unrigged model had 31,472 triangles for the 30,000 target, in 20 separate parts, with no non-manifold edges, and four 2,048 px texture maps: base color, metallic, roughness and normal.
 
-A second run sent the Step 3 and Step 4 prompts, as written here, to Claude Code. The agent quoted 9 and then 20 credits and waited for each approval, created each task once, and was charged 9, 15 and 5 credits. Its image passed the Step 3 checks on the first try. Meshy took 17, 65 and 15 seconds; the image was on disk 34 seconds after the first approval and the rigged files 108 seconds after the second. Its `rigged_character.glb` had 30,315 triangles, the same 24-joint skeleton and the same three textures.
+A second run sent the Step 3 and Step 4 prompts, as written then for the CLI 0.8, to Claude Code. The agent quoted 9 and then 20 credits and waited for each approval, created each task once, and was charged 9, 15 and 5 credits. Its image passed the Step 3 checks on the first try. Meshy took 17, 65 and 15 seconds; the image was on disk 34 seconds after the first approval and the rigged files 108 seconds after the second. Its `rigged_character.glb` had 30,315 triangles, the same 24-joint skeleton and the same three textures.
 
 Both runs' FBX files were imported into Unreal Engine 5.8.2 on macOS with the default options. Each `rigged_character.fbx` became one skeletal mesh, 180 cm tall, with a 25-bone skeleton, a physics asset, one material and four textures. The walk and run imported onto its skeleton as animations of 1.03 and 0.63 seconds. An automatically generated IK Retargeter matched 11 chains to the mannequin's and retargeted `MF_Unarmed_Jog_Fwd` as a 1.77-second animation.
 
-The Step 6 placement prompt, sent as written to Claude Code with Unreal MCP in the same project, placed the character at (200, 0, 210) cm, 2 m in front of the PlayerStart with its feet on the floor at 210 cm, turned 90 degrees to face it, and looping `walking_fbx`. It changed no assets and saved nothing.
+The Step 6 placement prompt, sent as written then (it named the CLI 0.8 clip, `walking_fbx`) to Claude Code with Unreal MCP in the same project, placed the character at (200, 0, 210) cm, 2 m in front of the PlayerStart with its feet on the floor at 210 cm, turned 90 degrees to face it, and looping `walking_fbx`. It changed no assets and saved nothing.
 
 ## Parameters worth changing
 
@@ -273,6 +273,7 @@ To change any of these, ask the agent for it. The CLI's dry run doesn't price th
 | The description | The scrapyard mechanic | Every new description is a new character at the same cost |
 | `--pose-mode` (image) | `a-pose` | Arms away from the body, for the rig. `t-pose` also works |
 | `--aspect-ratio` (image) | `3:4` | A tall frame fits a standing figure with space around it |
+| `--background` (image) | `opaque` | Keeps the plain white background the prompt asks for. API v2 removes it unless you ask for `opaque`; the CLI 0.8 kept it |
 | `--target-polycount` | `30000` | The triangle budget. `meshy-t2.5` accepts 100 to 30,000. 5,000 to 15,000 suits enemies and NPCs |
 | `--ai-model` (model) | `meshy-t2.5` | `meshy-t2` accepts up to 15,000 triangles |
 | `--texture-model` | `meshy-7` | Paints PBR maps. `meshy-n1` paints only a base color, at 2K, and makes smaller files |

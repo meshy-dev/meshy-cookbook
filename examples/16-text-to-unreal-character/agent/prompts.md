@@ -11,7 +11,7 @@ Help me install Meshy CLI and the meshy-3d-agent skills: https://raw.githubuserc
 ## Make the concept image (Step 3, 9 credits)
 
 ```text
-Use the Meshy CLI to make a character concept image for my Unreal project. Run meshy text-to-image create with --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 and this prompt, word for word: "A sturdy scrapyard mechanic, short cropped hair, welding goggles pushed up on the forehead, sleeveless orange work vest over a grey shirt, fingerless gloves, tool belt with small pouches, cargo trousers tucked into heavy boots, full body, front view, centered with space around it, stylized game-art proportions, soft even studio lighting, plain white background, single character, no props, no text". It costs 9 credits: tell me that and wait for my OK. Then submit it once and wait on its task ID with meshy tasks wait until it finishes. If a wait is cut off, wait again on the same task ID and never create the task twice. Save the image into MeshyAssets/mechanic/concept/ with -o, show it to me, and tell me its task ID. Do not make the 3D model yet.
+Use the Meshy CLI to make a character concept image for my Unreal project. Run meshy text-to-image create with --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 --background opaque and this prompt, word for word: "A sturdy scrapyard mechanic, short cropped hair, welding goggles pushed up on the forehead, sleeveless orange work vest over a grey shirt, fingerless gloves, tool belt with small pouches, cargo trousers tucked into heavy boots, full body, front view, centered with space around it, stylized game-art proportions, soft even studio lighting, plain white background, single character, no props, no text". It costs 9 credits: tell me that and wait for my OK. Then submit it once and wait on its task ID with meshy tasks wait until it finishes. If a wait is cut off, wait again on the same task ID and never create the task twice. Save the image into MeshyAssets/mechanic/concept/ with -o, show it to me, and tell me its task ID. Do not make the 3D model yet.
 ```
 
 ## Make the model and rig it (Step 4, 20 credits)
@@ -31,7 +31,7 @@ Use Unreal MCP to place my character in the open level. Add /Game/Meshy/Mechanic
 ## Make your own character's image (9 credits)
 
 ```text
-Use the Meshy CLI to make a character concept image for my Unreal project. Run meshy text-to-image create with --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 and this prompt, word for word: "<your description>, full body, front view, centered with space around it, soft even studio lighting, plain white background, single character, no props, no text". It costs 9 credits: tell me that and wait for my OK. Then make it the same way as before, save it into MeshyAssets/<name>/concept/, show it to me, and tell me its task ID. Do not make the 3D model yet.
+Use the Meshy CLI to make a character concept image for my Unreal project. Run meshy text-to-image create with --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 --background opaque and this prompt, word for word: "<your description>, full body, front view, centered with space around it, soft even studio lighting, plain white background, single character, no props, no text". It costs 9 credits: tell me that and wait for my OK. Then make it the same way as before, save it into MeshyAssets/<name>/concept/, show it to me, and tell me its task ID. Do not make the 3D model yet.
 ```
 
 Then paste the Step 4 prompt with `<name>` in place of `mechanic`.

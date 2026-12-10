@@ -29,7 +29,7 @@ Outside an agent, add `-a claude-code`, or your agent's name, to the `npx -y ski
 
 The prompts have the agent run these, from your Unreal project folder. Each `create` prints the task ID that the next command takes, and `meshy download` saves every file of the rig task.
 
-    meshy text-to-image create --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 --prompt "<description>" --wait -o MeshyAssets/mechanic/concept/
+    meshy text-to-image create --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 --background opaque --prompt "<description>" --wait -o MeshyAssets/mechanic/concept/
     meshy image-to-3d create --input-task-id <image task ID> --ai-model meshy-t2.5 --target-polycount 30000 --texture-model meshy-7 --enable-pbr --texture-resolution 2k --pose-mode a-pose --wait
     meshy rigging create --input-task-id <model task ID> --height-meters 1.8 --wait
     meshy download <rig task ID> --all -o MeshyAssets/mechanic/
