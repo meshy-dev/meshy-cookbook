@@ -18,7 +18,7 @@ Meshy makes him in three tasks, one after the other:
 
 1. **A concept image in an A-pose** (Text to Image, 9 credits). Meshy's rigging needs the arms held away from the body, and the pose has to come from the image: the 3D step builds what the picture shows.
 2. **A model at your triangle budget** (Image to 3D with Smart Topology, 15 credits). Smart Topology builds the mesh at the number of triangles you ask for, here 30,000, a common budget for a main character. The texture model paints it with 2K PBR maps: a base color, a normal map for small surface detail, and maps of which parts are metal and how rough each surface is.
-3. **A skeleton with walk and run clips** (Rigging, 5 credits). Meshy fits a 24-bone humanoid skeleton to the model, scales it to 1.8 m, and includes a walk and a run.
+3. **A skeleton with walk and run clips** (Rigging, 5 credits). Meshy fits a humanoid skeleton without finger bones to the model, scales it to 1.8 m, and includes a walk and a run.
 
 Your coding agent runs the three Meshy commands and reports back in plain language. It learns the Meshy CLI from the meshy-3d-agent skills, a set of instructions you install once. The Unreal steps are a few drags and clicks in the editor.
 
@@ -124,7 +124,7 @@ When the agent lists the folder, you have:
 | `rigged_character.fbx` | The character: mesh, textures and skeleton. Step 5 imports it |
 | `walking.fbx`, `running.fbx` | The character with the walk or the run. Step 6 takes the animation from each |
 | `rigged_character.glb`, `walking.glb`, `running.glb` | The same three as GLB files, for tools other than Unreal |
-| `walking_armature.glb`, `running_armature.glb` | The walk and the run on the skeleton, with a 288-triangle stand-in body in place of the character's mesh and no textures |
+| `walking_armature.glb`, `running_armature.glb` | The walk and the run on the skeleton, with a small stand-in body in place of the character's mesh and no textures |
 | `meta.json` | The task's details. It holds download links that work until they expire, so don't share it, and if your project is in Git, add `MeshyAssets/**/meta.json` to `.gitignore` |
 
 ## Step 5: Bring the character into Unreal
@@ -136,9 +136,9 @@ When the agent lists the folder, you have:
 The import creates the skeletal mesh `rigged_character`, Unreal's asset for a model that animates, plus its skeleton, a physics asset, one material and four textures. It also creates `rigged_character_Anim`, a one-frame animation of the rest pose, which you can delete. Check two things:
 
 - **The height.** Drag the skeletal mesh into the level next to the mannequin. Ours measured 180 cm tall with its feet at the origin; the template's mannequin measures 180.5 cm.
-- **The skeleton.** Double-click `rigged_character_Skeleton`. It has 25 bones: Meshy's 24, from `Hips` to the toes, under a root bone named `Armature`. There are no finger bones.
+- **The skeleton.** Double-click `rigged_character_Skeleton`. It runs from the hips through the spine to the head, hands and toes, with no finger bones. The CLI 1.0 rigs on API v2's default skeleton, which has Mixamo bone names and end bones on the head, hands and toes: its GLB has 28 joints, three of them in the spine. Our November character, rigged with the CLI 0.8, had 25 bones in Unreal: 24 from `Hips` to the toes under a root bone named `Armature`, with a single spine bone.
 
-**Why FBX and not GLB?** With Unreal's default glTF import, our `rigged_character.glb` came in as one skeletal mesh with a full PBR material, but 1.8 cm tall: the file keeps the mesh in centimeters under a skeleton scaled to 0.01, and the import applies that scale. The FBX came in at full height with the default options.
+**Why FBX and not GLB?** With Unreal's default glTF import, our November `rigged_character.glb` came in as one skeletal mesh with a full PBR material, but 1.8 cm tall: that file kept the mesh in centimeters under a skeleton scaled to 0.01, and the import applied that scale. The GLB from a CLI 1.0 rig keeps the mesh in meters with no such scale; we haven't imported one into Unreal. The FBX came in at full height with the default options.
 
 The FBX material is built differently from a GLB's. Unreal reads it as an older Phong-style material: the base color and normal textures are connected, the roughness texture goes into its Shininess input, and the metallic texture is imported but not connected.
 
@@ -150,7 +150,7 @@ The walk and run come as two more FBX files, each holding the character again pl
 2. In the import options, under **Common Skeletal Meshes and Animations**, turn on **Import Only Animations** and set **Skeleton** to `rigged_character_Skeleton`. Click **Import**.
 3. Double-click `walking` to play it on your character in the Animation Editor.
 
-The import creates two animations on your character's skeleton: `walking`, 1.03 seconds long, and `running`, 0.63 seconds. If the import creates a second skeleton or another skeletal mesh instead, delete what it made and import again with both options set.
+The import creates two animations on your character's skeleton: `walking`, about 1.03 seconds long, and `running`, about 0.63 seconds, the lengths of both the November clips and a CLI 1.0 run's. If the import creates a second skeleton or another skeletal mesh instead, delete what it made and import again with both options set.
 
 ### Place it in the level
 
@@ -160,7 +160,7 @@ With Unreal MCP running, as [cookbook 15's Step 2](../15-text-to-unreal-asset/#s
 Use Unreal MCP to place my character in the open level. Add /Game/Meshy/Mechanic/rigged_character about two meters in front of the PlayerStart, facing the PlayerStart, with its feet on the floor, and set it to play /Game/Meshy/Mechanic/walking on a loop. Check where its feet are and which way its face points, and fix the placement if they are off. Do not import, delete or change any assets, do not click any editor buttons, and do not save: I'll save the level myself.
 ```
 
-The agent adds the character to the level 2 m in front of the PlayerStart, sets it to loop `walking`, and turns it to face the PlayerStart. The character faces along its own Y axis, so it needs a quarter turn: in both of our runs the agent first stood it side-on, then measured with line traces, saw the mistake and turned it. It also traced the floor under the feet. All that checking took 4 minutes in one run and 17 in the other, because the agent measured with traces instead of looking at the viewport.
+The agent adds the character to the level 2 m in front of the PlayerStart, sets it to loop `walking`, and turns it to face the PlayerStart. Our November character faced along its own Y axis, so it needed a quarter turn: in both of our runs the agent first stood it side-on, then measured with line traces, saw the mistake and turned it. It also traced the floor under the feet. All that checking took 4 minutes in one run and 17 in the other, because the agent measured with traces instead of looking at the viewport.
 
 The prompt keeps the agent from saving or clicking editor buttons. In a run where we asked it to save, its tools couldn't write the new character into the level, which keeps each actor in a file of its own; it then clicked a save button in the editor, the save dialog opened, and the editor stopped answering the agent until the dialog was closed. When the character stands where you want it, choose **File > Save Current Level** yourself.
 
@@ -180,7 +180,7 @@ The Third Person template comes with dozens of mannequin animations: idles, jogs
 2. In its Details panel, set **Target Preview Mesh** to your `rigged_character`. Leave **Auto Generate Retargeter** on, so Unreal makes the IK Rig and IK Retargeter assets for this pair of skeletons.
 3. In the Asset Browser panel, select the animations to retarget (Shift-click or Ctrl-click to pick several), then click **Export Animations**, choose a folder such as `Meshy/Mechanic/Retargeted`, and click **Export**.
 
-Epic's [Auto Retargeting documentation](https://dev.epicgames.com/documentation/en-us/unreal-engine/auto-retargeting-in-unreal-engine) describes the window in full. Unreal matches the two skeletons by their parts. On ours it found 11 chains on the Meshy skeleton (the spine, neck, head, both shoulders, arms, legs and feet) and matched each one to the mannequin's. The retargeted jog was a 1.77-second animation on the Meshy skeleton. The Meshy skeleton has no finger bones, so finger motion from the mannequin is dropped, and its spine chain is a single bone, so the upper body bends less than the mannequin's.
+Epic's [Auto Retargeting documentation](https://dev.epicgames.com/documentation/en-us/unreal-engine/auto-retargeting-in-unreal-engine) describes the window in full. Unreal matches the two skeletons by their parts. On our November character it found 11 chains on the Meshy skeleton (the spine, neck, head, both shoulders, arms, legs and feet) and matched each one to the mannequin's. The retargeted jog was a 1.77-second animation on the Meshy skeleton. That skeleton had no finger bones, so finger motion from the mannequin was dropped, and its spine chain was a single bone, so the upper body bent less than the mannequin's. A CLI 1.0 rig has no finger bones either but has three spine bones; we haven't retargeted one yet.
 
 To make the character playable, use your retargeted animations in the template's character Blueprint and Animation Blueprint. Epic's [IK Rig retargeting documentation](https://dev.epicgames.com/documentation/en-us/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine) covers that setup.
 
@@ -199,11 +199,11 @@ Rigging works on humanoid characters: two arms, two legs and a head. Animals, ve
 ## If something goes wrong
 
 - **Meshy refuses the task with HTTP 402 or exit code 9:** the account is on the Free plan or has run out of credits. Check your plan and balance in your Meshy account. Nothing was charged.
-- **The CLI isn't signed in:** ask the agent to run `meshy balance get`, which fails when the sign-in no longer works; `meshy auth status` only reads the stored login. If the error says the sign-in was refused, ask the agent to sign you in again with the command the error gives: it shows you a link and a short code, as in Step 1. Any other error, such as a network failure, is not a sign-in problem. Never paste an API key into the chat.
+- **The CLI isn't signed in:** ask the agent to run `meshy balance get`, which fails when the sign-in no longer works; `meshy auth status` only reads the stored login. If the error says no credentials are stored or the sign-in was refused, ask the agent to sign you in with the command the error gives: it shows you a link and a short code, as in Step 1. Any other error, such as a network failure, is not a sign-in problem. Never paste an API key into the chat.
 - **The agent's shell timed out during generation:** the task is still running on Meshy's servers. Ask the agent to wait on the same task ID again, and not to create a new one. If it lost the ID, `meshy tasks list --type image-to-3d` and `meshy tasks list --type rig` show your recent tasks. A second create is a second charge.
 - **Meshy refuses the rigging request or the rig is wrong:** rigging needs a clear humanoid in an A-pose; an arm touching the body or a long coat over the legs gets in the way. Make a new image with the arms clear of the body, then a new model. In our tests, a refused request (`422 Pose estimation failed`, on a wolf) cost nothing.
 - **The arms or hands are fused to the body in the model:** the image had them too close. Make a new image; check it against Step 3 before making the model.
-- **The character is 1.8 cm tall in Unreal:** the GLB was imported. Delete it and import `rigged_character.fbx` instead.
+- **The character is 1.8 cm tall in Unreal:** a GLB from a CLI 0.8 run was imported. Delete it and import `rigged_character.fbx` instead.
 - **The walk import made a new skeleton:** **Import Only Animations** was off, or **Skeleton** was empty. Delete the new assets and import again as Step 6 describes.
 - **The placed character faces sideways or away:** ask the agent to turn it a quarter or half turn around its vertical axis until its face points at the PlayerStart.
 - **Unreal MCP stops answering the agent:** a dialog is open in the editor, such as a save dialog. Close it in the editor, then ask the agent to carry on.
@@ -266,7 +266,7 @@ The Step 6 placement prompt, sent as written then (it named the CLI 0.8 clip, `w
 
 ## Parameters worth changing
 
-To change any of these, ask the agent for it. The CLI's dry run doesn't price these commands, so when you change a setting, ask the agent to quote the cost from [API pricing](https://docs.meshy.ai/en/api/pricing) before it creates anything. API references: [Text to Image](https://docs.meshy.ai/en/api/text-to-image), [Image to 3D](https://docs.meshy.ai/en/api/image-to-3d), [Rigging](https://docs.meshy.ai/en/api/rigging).
+To change any of these, ask the agent for it. The CLI's dry run doesn't price these commands, so when you change a setting, ask the agent to quote the cost from [API pricing](https://docs.meshy.ai/en/api/pricing) before it creates anything. API references: [Text to Image](https://docs.meshy.ai/en/api/v2/text-to-image), [Image to 3D](https://docs.meshy.ai/en/api/v2/image-to-3d), [Rigging](https://docs.meshy.ai/en/api/v2/rigging).
 
 | Setting | We use | Why |
 |---|---|---|

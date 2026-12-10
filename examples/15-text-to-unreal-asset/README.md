@@ -195,7 +195,7 @@ Each asset is a new run of about 39 credits, and a second try at the image alone
 - **The agent sees no Unreal tools:** restart the editor if you haven't since enabling the plugins, and check that the server is running. Start the agent from the folder where `GenerateClientConfig` wrote its file. In Claude Code, `/mcp` lists its MCP servers and shows which ones failed to connect; `unreal-mcp` shows three tools, and the toolsets sit behind them.
 - **The agent can't quote the image's cost:** the CLI's dry run doesn't price text-to-image, so the agent needs Meshy's [pricing page](https://docs.meshy.ai/en/api/pricing). Let it fetch the page, or check it yourself: one image with `gpt-image-2` was 9 credits.
 - **Node.js is older than 22.12:** the Meshy CLI won't install or run. Install the current LTS release from [nodejs.org](https://nodejs.org), open a new terminal, and paste the Step 1 prompt again.
-- **The CLI isn't signed in:** ask the agent to run `meshy balance get`, which fails when the sign-in no longer works; `meshy auth status` only reads the stored login. If the error says the sign-in was refused, ask the agent to sign you in again with the command the error gives: it shows you a link and a short code, as in Step 1. Any other error, such as a network failure, is not a sign-in problem. Never paste an API key into the chat.
+- **The CLI isn't signed in:** ask the agent to run `meshy balance get`, which fails when the sign-in no longer works; `meshy auth status` only reads the stored login. If the error says no credentials are stored or the sign-in was refused, ask the agent to sign you in with the command the error gives: it shows you a link and a short code, as in Step 1. Any other error, such as a network failure, is not a sign-in problem. Never paste an API key into the chat.
 - **Meshy refuses the task with HTTP 402 or exit code 9:** the account is on the Free plan or has run out of credits. Check your plan and balance in your Meshy account. Nothing was charged.
 - **The agent's shell timed out during generation:** the task is still running on Meshy's servers. Ask the agent to wait on the same task ID again, and not to create a new one. If it lost the ID, `meshy tasks list --type text-to-image` and `meshy tasks list --type image-to-3d` show your recent tasks. A second create is a second charge.
 - **Windows paths:** projects in `Documents\Unreal Projects` have a space in the path, so every path the agent passes has to be in quotes. Paths relative to the project folder, such as `MeshyAssets/charging-dock.glb`, work in PowerShell, Command Prompt and Git Bash alike.
@@ -252,7 +252,7 @@ The image task took 27 seconds and the model task 75 seconds; the GLB was on dis
 
 ## Parameters worth changing
 
-Ask the agent for any of these, and ask it to quote the new cost from [API pricing](https://docs.meshy.ai/en/api/pricing) before it creates anything. [Text to Image API reference](https://docs.meshy.ai/en/api/text-to-image) · [Image to 3D API reference](https://docs.meshy.ai/en/api/image-to-3d).
+Ask the agent for any of these, and ask it to quote the new cost from [API pricing](https://docs.meshy.ai/en/api/pricing) before it creates anything. [Text to Image API reference](https://docs.meshy.ai/en/api/v2/text-to-image) · [Image to 3D API reference](https://docs.meshy.ai/en/api/v2/image-to-3d).
 
 | Setting | We use | Why |
 |---|---|---|

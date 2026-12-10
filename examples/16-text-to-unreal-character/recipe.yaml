@@ -34,8 +34,8 @@ endpoints:
 - image-to-3d
 - rigging
 model_policy: Every stage pins its model. The text-to-image stage uses gpt-image-2-5-flare
-  with pose_mode a-pose; the image-to-3d stage uses model_type smart-topology with
-  ai_model meshy-t2.5 and texture_model meshy-7; the rigging endpoint has no model
+  with pose_mode a-pose; the image-to-3d stage uses ai_model meshy-t2.5
+  (Smart Topology) and texture_model meshy-7; the rigging endpoint has no model
   selection.
 agent:
   runtime: Node.js 22.12+, Meshy CLI 1.0+, a paid Meshy plan (Pro or above), Unreal
