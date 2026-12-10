@@ -225,7 +225,7 @@ The recipe calls Meshy only through the CLI, which signs in with your Meshy acco
 
 ## Run it
 
-Complete [Before you start](#before-you-start). Review the estimated budget above before running.
+Complete [Before you start](#before-you-start); to run only these commands you need npm, and Node.js 22.20 or newer only for the skills installer. Review the estimated budget above before running.
 
 Install the CLI and sign in once:
 

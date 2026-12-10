@@ -194,7 +194,7 @@ Each asset is a new run of about 39 credits, and a second try at the image alone
 - **Port 8000 is already in use:** another program has the port, and the editor's Output Log shows the error under `LogModelContextProtocol`. Change **Server Port Number** in **Edit > Editor Preferences > General > Model Context Protocol**, or start the server with `ModelContextProtocol.StartServer 8010`. Then run `GenerateClientConfig` again and restart the agent, so it uses the new port.
 - **The agent sees no Unreal tools:** restart the editor if you haven't since enabling the plugins, and check that the server is running. Start the agent from the folder where `GenerateClientConfig` wrote its file. In Claude Code, `/mcp` lists its MCP servers and shows which ones failed to connect; `unreal-mcp` shows three tools, and the toolsets sit behind them.
 - **The agent can't quote the image's cost:** the CLI's dry run doesn't price text-to-image, so the agent needs Meshy's [pricing page](https://docs.meshy.ai/en/api/pricing). Let it fetch the page, or check it yourself: one image with `gpt-image-2` was 9 credits.
-- **npm is missing, or Node.js is older than 22.20:** the agent can't install the Meshy CLI or the skills. Install the current LTS release of Node.js from [nodejs.org](https://nodejs.org), open a new terminal, and paste the Step 1 prompt again.
+- **npm is missing, or Node.js is older than 22.20:** without npm the agent can't install the Meshy CLI, and below 22.20 the skills installer won't run. Install the current LTS release of Node.js from [nodejs.org](https://nodejs.org), open a new terminal, and paste the Step 1 prompt again.
 - **The CLI isn't signed in:** ask the agent to run `meshy balance get`, which fails when the sign-in no longer works; `meshy auth status` only reads the stored login. If the error says no credentials are stored or the sign-in was refused, ask the agent to sign you in with the command the error gives: it shows you a link and a short code, as in Step 1. Any other error, such as a network failure, is not a sign-in problem. Never paste an API key into the chat.
 - **Meshy refuses the task with HTTP 402 or exit code 9:** the account is on the Free plan or has run out of credits. Check your plan and balance in your Meshy account. Nothing was charged.
 - **The agent's shell timed out during generation:** the task is still running on Meshy's servers. Ask the agent to wait on the same task ID again, and not to create a new one. If it lost the ID, `meshy tasks list --type text-to-image` and `meshy tasks list --type image-to-3d` show your recent tasks. A second create is a second charge.
@@ -217,7 +217,7 @@ The recipe calls Meshy only through the CLI, which signs in with your Meshy acco
 
 ## Run it
 
-Complete [Before you start](#before-you-start). Review the estimated budget above before running.
+Complete [Before you start](#before-you-start); to run only these commands you need npm, and Node.js 22.20 or newer only for the skills installer. Review the estimated budget above before running.
 
 Install the CLI and sign in once:
 
