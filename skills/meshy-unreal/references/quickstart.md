@@ -33,7 +33,7 @@ platform coverage and remaining gaps, see [validation evidence](validation.md).
    and approve/trust that project's connection. Preserve other servers/configuration.
 5. Discover toolsets and schemas, confirm project identity, then install/check
    [MeshyTools](meshy-toolset.md) if needed. Tell the user briefly what project files it adds.
-6. For a paid Meshy operation only, check Node/CLI, sign in if needed and quote using the shared
+6. For a paid Meshy operation only, check the Meshy CLI, sign in if needed and quote using the shared
    [setup](setup.md) and [delivery](delivery.md). An already authenticated account is reused.
    For MegaJam eligibility/perks see [the dated jam reference](megajam.md).
 
@@ -44,7 +44,7 @@ platform coverage and remaining gaps, see [validation evidence](validation.md).
   folder, using `Set-Location -LiteralPath 'C:\Users\NAME\Documents\Unreal Projects\Game'`.
 - Follow steps 2–5 above. Generated agent config avoids guessing Windows-specific MCP syntax.
   A Codex project must be trusted before its project config is used.
-- If Meshy generation is needed, check `node --version`, then use `npm.cmd install -g meshy-cli@0.8`
+- If Meshy generation is needed, check `npm.cmd --version`, then use `npm.cmd install -g meshy-cli@1`
   and `meshy.cmd --version` when PowerShell's script policy prevents the `.ps1` wrapper. Do not
   change execution policy or use Administrator mode to fix a wrapper issue.
 - For bundled helpers use `py -3` when Python 3.11+ is installed. Otherwise run them through

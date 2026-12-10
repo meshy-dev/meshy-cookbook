@@ -4,6 +4,8 @@ MeshyTools is a versioned Python editor integration, not a Meshy API client. Its
 [source](../assets/meshy_toolset.py) and [checksum manifest](../assets/meshy-tools.json) ship with
 this skill. Copy/install the file; do not regenerate it from prose. Version 5 adds explicit
 transform placement, disambiguates PlayerStarts/actor labels, and reports unsaved results.
+Version 6 changes only tool descriptions: they name the files a Meshy CLI 1.x rig download
+saves (`walking.fbx`, not 0.8's `walking_fbx.fbx`).
 See [validation](validation.md) for the distinction between local tests and engine certification.
 
 ## Install, check, update and remove
@@ -62,7 +64,7 @@ A response explicitly saying the call did not run may be retried once the editor
 | Tool | Use and limits |
 |---|---|
 | `import_model` | Static meshes via Interchange. Reports all imported paths and `static_meshes`; when `selection_required` is true, choose the intended mesh instead of assuming the first one is the whole model. Inspect scale, materials, Nanite and collision; project pipeline defaults vary. |
-| `import_character` | Rigged FBX and its skeleton/materials. The tested Meshy rigged GLB had a 100× scale discrepancy; FBX is the characterized path, not a claim about every GLB. |
+| `import_character` | Rigged FBX and its skeleton/materials. The tested Meshy rigged GLB, from Meshy CLI 0.8, had a 100× scale discrepancy; FBX is the characterized path, not a claim about every GLB. |
 | `import_animation` | Clips on an existing skeleton. Inspect existing clips before retrying; it does not implement transactional reimport. |
 | `retarget_animations` | Advanced humanoid workflow; template paths and bones must exist. Inspect `root_motion.set` and each `travel_ok`; false or unknown requires investigation, not a success claim. |
 | `spot_near_player_start` | Optional convenience. If there are multiple starts pass `player_start_path`; if there is none use a selected actor, surface or explicit transform. |
@@ -86,9 +88,8 @@ returned paths, inspect the outcome, then checkpoint saves as in [validation](va
    Inspect actors and Blueprint/material references using the shared mesh. Replacing a shared
    mesh affects all its instances; duplicate into a new destination if only one should change.
 2. Download the new result to a **new revision folder** with the same basename, for example
-   `MeshyAssets/crate/REVISION/crate.glb`. A new task cannot use `wait -o` to overwrite a previous
-   task's output. Use a distinct path; if a user explicitly chooses a destructive replacement,
-   `meshy download` supports `--overwrite` but `wait -o` does not bypass this refusal.
+   `MeshyAssets/crate/REVISION/crate.glb`. Neither `-o` nor `meshy download` writes over a
+   previous task's output (exit 11), and neither has an overwrite flag: use a distinct path.
 3. Keep a stable import staging path, e.g. `MeshyAssets/import/crate/crate.glb`. Copy the verified
    revision's file there after preserving the previous revision. For glTF/OBJ/FBX with external
    resources, stage the complete resource bundle without breaking its relative paths.

@@ -10,7 +10,7 @@ metadata:
 # Meshy for Unreal
 
 Targets Unreal Engine 5.9 Preview (5.8 compatibility) through Unreal MCP. Paid Meshy operations
-need Node.js 22.12+, Meshy CLI 0.8.x from 0.8.5, and an eligible Meshy account. Local import and
+need Meshy CLI 1.x from 1.0.1 (installed with npm) and an eligible Meshy account. Local import and
 placement need no login. Bundled helpers use Python 3.11+ with its standard library, including
 Unreal's embedded Python.
 
@@ -49,8 +49,8 @@ paid stage:
 | Stage | Skill |
 |---|---|
 | Concept or reference image: text-to-image, image-to-image, multi-view, A-pose character | `meshy-image-prompt` |
-| Text-to-3D preview | `meshy-text-to-3d-prompt` |
-| Texture on refine or Image-to-3D, or `--text-style-prompt` on retexture | `meshy-texture-prompt` |
+| Text-to-3D model description (`--prompt`) | `meshy-text-to-3d-prompt` |
+| Texture prompt (`--texture-prompt`) on Text-to-3D, Image-to-3D or Retexture | `meshy-texture-prompt` |
 | One part of an existing Meshy model changed in the web app's Edit tool (no CLI command) | `meshy-edit-prompt` |
 
 They write prompts and settings and never call Meshy. Take the prompt text from them, and their
@@ -80,6 +80,38 @@ the confirmed `.uproject` directory; `JOB_DIR` is `WORKSPACE/MeshyAssets/<asset>
 Use the user's intended Content Browser destination. Keep durable sources, previews and the
 revision ledger under `MeshyAssets/`; never substitute `./meshy_output` for this project root.
 
+These rules also override the shared references:
+
+- In DeepSeek Harness, check the plugin's CLI version when [setup](references/setup.md) section 1
+  selects it, before any other Meshy command, in the shell's own form:
+  `"$DSH_MESHY_NODE" "$DSH_MESHY_CLI" --version` (PowerShell:
+  `& $env:DSH_MESHY_NODE $env:DSH_MESHY_CLI --version`). Only 1.0.1 or a later 1.x continues. Any
+  other version cannot be relied on to run the commands these references use, the free sign-in
+  check, task reads, waits and downloads included: say which version the plugin has and that
+  this skill needs 1.0.1 or a later 1.x, and run no Meshy command through it. Import and
+  placement of files already on disk still work.
+- Unless the user names another skeleton, every `rigging create` names
+  `--skeleton-template meshyrig`, including the recipes in [animation](references/animation.md)
+  and a rig from `--model-url`. Without the flag Rigging uses `mixamo`;
+  [game assets](references/game-assets.md) says why this skill defaults to `meshyrig`.
+- Record a create's task ID from `result.submission.task_id`, not `result.task.id`, which can be
+  missing.
+- A concept image or set of views made in this job (text-to-image or image-to-image) waits for
+  the user's approval before the 3D stage, even when that stage's cost is approved; skip the
+  review only when the user said not to stop for it. An unanswered review is not approval, so
+  pipelines' *Start from an image* does not go on to the 3D create here. The image and other
+  independent work are still delivered. An image the user supplied or already chose needs no
+  second review; once its cost is authorized it takes the route that fits it in
+  [pipelines](references/pipelines.md).
+- Retexture sends `--uv-mode preserve`, which keeps the source UVs as the CLI 0.8 recipe did.
+  Use `auto` or `regenerate` only when the user asks for new UVs or allows them. A `preserve`
+  task that fails with `model_insufficient_uv` is refunded: report it and offer `auto`.
+- Finishing for Unreal is local first. Pipelines' *Ready for where it goes* and delivery's *Cost*
+  count a Resize, Convert or Remesh for the destination as part of the request; here they are
+  not. Size, pivot and placement are Unreal edits ([game assets](references/game-assets.md),
+  *Scale, pivot and revisions*) and a static mesh imports as GLB, so add a paid finishing stage
+  only when the user asked for it or approved it in the quote.
+
 ## Execute, inspect, integrate
 
 1. **Plan only what is needed.** For a simple local material or transform edit, inspect the
@@ -91,6 +123,10 @@ revision ledger under `MeshyAssets/`; never substitute `./meshy_output` for this
 2. **Quote only paid work.** Use the planner or current price list as
    [delivery](references/delivery.md) describes. Existing authorization covers the agreed batch
    and stages. Ask again only for a new cost outside it; local edits don't require a paid quote.
+   An unanswered quote is not approval: delivery's defaults for *When nobody can answer* apply
+   only inside stages and a credit allowance the user already authorized. Without that, report
+   the quote and start no unauthorized paid stage; free reads, waits and downloads of existing
+   tasks and local import, placement and edits continue.
 3. **Generate or reuse.** Save task IDs immediately, then wait on those IDs. Observe account
    concurrency limits for batches. On uncertain submission reconcile before retrying; on a
    failed, blocked or canceled stage record that state and continue independent authorized work.

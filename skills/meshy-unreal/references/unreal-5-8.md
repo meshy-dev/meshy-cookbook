@@ -2,7 +2,7 @@
 
 The skill is written for Unreal Engine 5.9. A project whose `.uproject` says
 `"EngineAssociation": "5.8"` works the same way with the differences on this page. MeshyTools is
-shared across versions. Prior v4 workflows were tested on 5.8.2; v5 verification is pending
+shared across versions. Prior v4 workflows were tested on 5.8.2; verification of v5 and later is pending
 as tracked in the [compatibility matrix](quickstart.md). Discover actual tools before use.
 
 ## Setup

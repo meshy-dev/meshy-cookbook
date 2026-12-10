@@ -49,36 +49,36 @@ Do not assume enabling Nanite makes a dense asset suitable for every platform.
 
 For image-based game assets, T2.5 + N1 (characters) and T2 + N1 (many props) are useful choices.
 N1 supplies base color only; choose Meshy 7 texturing when PBR maps are needed. Don't pass
-`--enable-pbr true` with N1. Consult the [model guide](https://docs.meshy.ai/en/api/models) and
+`--enable-pbr` with N1. Consult the [model guide](https://docs.meshy.ai/en/api/v2/models) and
 [pipelines](pipelines.md) for supported combinations and current parameter limits.
 
 ## Generation examples
 
 These templates spend credits only after authorization. Resolve `WORKSPACE` to the project and
 `JOB_DIR` to its new revision directory. Operation placeholders come from the ledger; never
-substitute a reusable asset name. Each create/wait is a separate step; record IDs before waiting.
-Cost sources and previews: [delivery](delivery.md). Download all required textures/resources,
-not just a mesh file that references missing sidecars.
+substitute a reusable asset name. Each create/wait is a separate step: a create returns as soon
+as Meshy accepts the task, so record `result.submission.task_id` before waiting on it with
+`tasks wait`. Cost sources and previews: [delivery](delivery.md). Download all required
+textures/resources, not just a mesh file that references missing sidecars.
 
 ### Text to a prop
 
-For Smart Topology, price preview and refine from the current price list. A mesh-only draft
-stops after preview. Set `TRIANGLES` to the chosen target. `meshy-text-to-3d-prompt` writes
-`EXACT_PROMPT` and `meshy-texture-prompt` writes `TEXTURE_PROMPT` when installed; without a
-texture prompt, drop `--texture-prompt`:
+One create makes the textured Smart Topology model; price it from the current price list. A
+mesh-only draft sends `--should-texture=false` and no texture flags. Set `TRIANGLES` to the
+chosen target. `meshy-text-to-3d-prompt` writes `EXACT_PROMPT` and `meshy-texture-prompt` writes
+`TEXTURE_PROMPT` when installed; without a texture prompt, drop `--texture-prompt`:
 
 ```bash
-meshy text-to-3d create --mode preview --prompt "EXACT_PROMPT" --model-type smart-topology --target-polycount TRIANGLES --target-formats glb --operation-id "PREVIEW_OPERATION_ID" --async --format json --no-update-check
-meshy text-to-3d wait PREVIEW_ID --timeout 600 --format json --no-update-check
-meshy text-to-3d create --mode refine --preview-task-id PREVIEW_ID --texture-prompt "TEXTURE_PROMPT" --enable-pbr true --texture-resolution 2k --target-formats glb --operation-id "REFINE_OPERATION_ID" --async --format json --no-update-check
-meshy text-to-3d wait REFINE_ID --timeout 600 -o "JOB_DIR/refine/NAME.glb" --workspace "WORKSPACE" --format json --no-update-check
+meshy text-to-3d create --prompt "EXACT_PROMPT" --ai-model meshy-t2.5 --target-polycount TRIANGLES --texture-model meshy-7 --texture-prompt "TEXTURE_PROMPT" --enable-pbr --texture-resolution 2k --target-formats glb --operation-id "MODEL_OPERATION_ID" --format json
+meshy tasks wait MODEL_ID --timeout 600 -o "JOB_DIR/model/NAME.glb" --workspace "WORKSPACE" --format json
 ```
 
-For a justified dense hero asset, omit Smart Topology/target flags and select the required texture
-resolution. Quote that matching standard route with the planner before creating:
+For a justified dense hero asset, omit the Smart Topology flags (`--ai-model`,
+`--target-polycount`) and select the required texture resolution. Quote that matching standard
+route with the planner before creating:
 
 ```bash
-meshy make "EXACT_PROMPT" --dry-run --format json --no-update-check
+meshy make "EXACT_PROMPT" --dry-run --format json
 ```
 
 The planner estimate is for its matching route only; don't reuse it for a different model or
@@ -91,23 +91,26 @@ Use the supplied local image directly. For a riggable humanoid, inspect the pose
 preparation step. This example uses base-color texturing:
 
 ```bash
-meshy image-to-3d create --image-url "IMAGE_PATH" --model-type smart-topology --ai-model meshy-t2.5 --target-polycount TRIANGLES --texture-model meshy-n1 --target-formats glb --operation-id "MODEL_OPERATION_ID" --async --format json --no-update-check
-meshy image-to-3d wait MODEL_ID --timeout 600 -o "JOB_DIR/model/NAME.glb" --workspace "WORKSPACE" --format json --no-update-check
+meshy image-to-3d create --image-url "IMAGE_PATH" --ai-model meshy-t2.5 --target-polycount TRIANGLES --texture-model meshy-n1 --target-formats glb --operation-id "MODEL_OPERATION_ID" --format json
+meshy tasks wait MODEL_ID --timeout 600 -o "JOB_DIR/model/NAME.glb" --workspace "WORKSPACE" --format json
 ```
 
-For many props use T2 when its shape/detail tradeoff fits. For PBR, replace N1 with Meshy 7 and
-add supported PBR/resolution flags. Freeze the actual choice in the stage request.
+For many props use T2 when its shape/detail tradeoff fits, still with `--target-polycount`:
+without it API v2 makes 4,000 triangles, where the CLI 0.8 sent 10,000, and the T2 template in
+[pipelines](pipelines.md) leaves it out. With no budget chosen, send 10,000. For PBR, replace N1
+with Meshy 7 and add supported PBR/resolution flags. Freeze the actual choice in the stage request.
 
 Only if a new character concept is needed and authorized. With `meshy-image-prompt` installed,
 take the prompt and image settings from its rig-ready character section; otherwise use this
-template:
+template. `--background opaque` keeps the plain background the prompt describes; without it the
+image comes back as a transparent cutout:
 
 ```bash
-meshy text-to-image create --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 --prompt "CHARACTER_DESCRIPTION, full body, front view, centered with space around it, soft even lighting, plain background, single character, empty hands" --operation-id "IMAGE_OPERATION_ID" --async --format json --no-update-check
-meshy text-to-image wait IMAGE_ID --timeout 600 --format json --no-update-check
+meshy text-to-image create --ai-model gpt-image-2-5-flare --pose-mode a-pose --aspect-ratio 3:4 --background opaque --prompt "CHARACTER_DESCRIPTION, full body, front view, centered with space around it, soft even lighting, plain background, single character, empty hands" --operation-id "IMAGE_OPERATION_ID" --format json
+meshy tasks wait IMAGE_ID --timeout 600 -o "JOB_DIR/concept/" --workspace "WORKSPACE" --format json
 ```
 
-Download/show the image and check head-to-feet framing, separated arms and clear anatomy before
+Show the saved image and check head-to-feet framing, separated arms and clear anatomy before
 3D generation. Use its single-image task ID with `--input-task-id IMAGE_ID` instead of
 `--image-url`; don't pay for a second image when an accepted one exists.
 
@@ -116,22 +119,31 @@ Download/show the image and check head-to-feet framing, separated arms and clear
 A static character needs no rig. For a suitable humanoid that must move:
 
 ```bash
-meshy rigging create --input-task-id MODEL_ID --height-meters HEIGHT_M --operation-id "RIG_OPERATION_ID" --async --format json --no-update-check
-meshy rigging wait RIG_ID --timeout 600 -o "JOB_DIR/rig/" --all-assets --workspace "WORKSPACE" --format json --no-update-check
+meshy rigging create --input-task-id MODEL_ID --height-meters HEIGHT_M --skeleton-template meshyrig --operation-id "RIG_OPERATION_ID" --format json
+meshy tasks wait RIG_ID --timeout 600 --format json
+meshy download RIG_ID --all -o "JOB_DIR/rig/" --workspace "WORKSPACE" --format json
 ```
 
-Keep the `meshyrig` skeleton, the default for this command, which calls Rigging on API v1 (API
-v2's Rigging defaults to `skeleton_template: "mixamo"`, so name `meshyrig` on a v2 request).
-Rigging also offers an Unreal mannequin skeleton (`ue5_mannequin`), but on UE 5.9 its FBX imported
-with bones below the pelvis 100 times too short: the character looked right at rest and collapsed
-to a point once animated, and it cannot share the template's `SK_Mannequin` skeleton
+`meshyrig` is this skill's default: when the user names another skeleton, put that value in
+`--skeleton-template` instead. Rigging itself defaults to `skeleton_template: "mixamo"`, and this
+skill's Unreal runs ([validation](validation.md)) used `meshyrig`, Meshy's own skeleton. Those runs
+rigged through Meshy CLI 0.8 and API v1. A CLI 1.x `meshyrig` rig names its bones `Hips`, `Spine`,
+`LeftArm` and so on; its GLB had 28 joints, three in the spine, with end bones on the head, hands
+and toes, and was in metres at the requested height (2026-12-10). It has not been imported into
+Unreal here yet, so check its bone count and size after `import_character` before relying on
+retargeting. A `mixamo` rig has not been taken through `import_character` and `retarget_animations`
+here. Rigging also offers an Unreal mannequin skeleton (`ue5_mannequin`), but on UE 5.9 its FBX
+imported with bones below the pelvis 100 times too short: the character looked right at rest and
+collapsed to a point once animated, and it cannot share the template's `SK_Mannequin` skeleton
 ([validation](validation.md), 2026-11-11).
 
-Inspect the returned asset listing. Import `rigged_character.fbx` with `import_character`, then
-walking/running FBX clips with `import_animation` on its returned skeleton. FBX is the characterized
-Unreal path; do not assume any rigged GLB has correct scale without measuring. Use existing clips
-or template retargeting when suitable; additional library/generated motion is in [animation](animation.md).
-For the specific Third Person player swap read [character integration](character-player.md).
+`-o` without `--all` saves only the rigged GLB; `--all` also saves the FBX files. Inspect the
+download result's file list. Import `rigged_character.fbx` with `import_character`, then the
+`walking.fbx` and `running.fbx` clips with `import_animation` on its returned skeleton. FBX is the
+characterized Unreal path; do not assume any rigged GLB has correct scale without measuring. Use
+existing clips or template retargeting when suitable; additional library/generated motion is in
+[animation](animation.md). For the specific Third Person player swap read
+[character integration](character-player.md).
 
 ## Scale, pivot and revisions
 
@@ -141,8 +153,8 @@ when the placement needs it. Use Meshy Resize only when a baked source size/orig
 for example reusable exported assets or a requested source-file edit. Characters use rig height.
 
 ```bash
-meshy resize create --input-task-id SOURCE_ID --resize-height HEIGHT_M --origin-at bottom --operation-id "RESIZE_OPERATION_ID" --async --format json --no-update-check
-meshy resize wait RESIZE_ID --timeout 600 -o "JOB_DIR/resize/NAME.glb" --workspace "WORKSPACE" --format json --no-update-check
+meshy resize create --input-task-id SOURCE_ID --resize-height HEIGHT_M --origin-at bottom --operation-id "RESIZE_OPERATION_ID" --format json
+meshy tasks wait RESIZE_ID --timeout 600 -o "JOB_DIR/resize/NAME.glb" --workspace "WORKSPACE" --format json
 ```
 
 `bottom` is useful for floor-standing assets; choose a pivot suited to a wall, hinge, hand or
@@ -157,22 +169,23 @@ UV tiling adjustment. Avoid changing a shared material globally when only one ac
 change; use an instance/override appropriate to that actor. A generated image is not a complete
 PBR material, and a tileable prompt does not prove seamless borders.
 
-If a new surface image is requested:
+If a new surface image is requested, keep `--background opaque`: the default transparent
+background would cut the surface out instead of filling the tile:
 
 ```bash
-meshy text-to-image create --ai-model gpt-image-2-5-flare --aspect-ratio 1:1 --prompt "Seamless tileable top-down texture of SURFACE, flat even lighting, no shadows, no perspective, fills the whole frame" --operation-id "TILE_OPERATION_ID" --async --format json --no-update-check
-meshy text-to-image wait IMAGE_ID --timeout 600 --format json --no-update-check
+meshy text-to-image create --ai-model gpt-image-2-5-flare --aspect-ratio 1:1 --background opaque --prompt "Seamless tileable top-down texture of SURFACE, flat even lighting, no shadows, no perspective, fills the whole frame" --operation-id "TILE_OPERATION_ID" --format json
+meshy tasks wait IMAGE_ID --timeout 600 -o "JOB_DIR/tile/" --workspace "WORKSPACE" --format json
 ```
 
-Download into `JOB_DIR`, inspect a repeated 2×2 arrangement for seams, import using the discovered
+Inspect the saved image in a repeated 2×2 arrangement for seams, import using the discovered
 TextureToolset, and build/apply the requested material through the material tools. Verify its
 scale on the actual surface. Additional PBR maps are a separate need, not implied by this image.
 
 ## Cost examples
 
-Estimates checked against [Meshy pricing](https://docs.meshy.ai/en/api/pricing) on 2026-11-10:
-standard preview/refine 20+10; Smart Topology preview/refine 5+10; image-to-Smart-Topology with 2K
-texture 15; GPT image 9; rig 5; Resize 1; library animation 3 credits per action. Recheck before
-quoting; add only requested stages and report actual `consumed_credits` when returned. A supplied
-character image can omit the image fee, a static character can omit the rig, and local sizing
-can omit Resize. Reuse and duplication cost no Meshy credits but still have game runtime costs.
+Estimates checked against [Meshy pricing](https://docs.meshy.ai/en/api/pricing) on 2026-12-10:
+Text-to-3D with a 2K or 4K texture 30 on the default model and 15 on Smart Topology (mesh only 20
+and 5); image-to-Smart-Topology with 2K texture 15; GPT image 9; rig 5; Resize 1; library
+animation 3 credits per action. Recheck before quoting; add only requested stages and report
+actual `consumed_credits` when returned. A supplied character image can omit the image fee, a
+static character can omit the rig, and local sizing can omit Resize. Reuse and duplication cost no Meshy credits but still have game runtime costs.
