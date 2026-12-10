@@ -80,13 +80,21 @@ the confirmed `.uproject` directory; `JOB_DIR` is `WORKSPACE/MeshyAssets/<asset>
 Use the user's intended Content Browser destination. Keep durable sources, previews and the
 revision ledger under `MeshyAssets/`; never substitute `./meshy_output` for this project root.
 
-Two CLI rules also override the shared references:
+These rules also override the shared references:
 
+- In DeepSeek Harness, check the plugin's CLI with `"$DSH_MESHY_NODE" "$DSH_MESHY_CLI" --version`
+  before any paid step. A 0.x version cannot run these 1.x recipes: stop before the first paid
+  step and say the plugin's CLI is too old. Local import and placement still work.
 - Every `rigging create` names `--skeleton-template meshyrig`, including the recipes in
   [animation](references/animation.md) and a rig from `--model-url`. Without it Rigging uses
   `mixamo`; [game assets](references/game-assets.md) says why this skill keeps `meshyrig`.
 - Record a create's task ID from `result.submission.task_id`, not `result.task.id`, which can be
   missing.
+- Finishing for Unreal is local first. Pipelines' *Ready for where it goes* and delivery's *Cost*
+  count a Resize, Convert or Remesh for the destination as part of the request; here they are
+  not. Size, pivot and placement are Unreal edits ([game assets](references/game-assets.md),
+  *Scale, pivot and revisions*) and a static mesh imports as GLB, so add a paid finishing stage
+  only when the user asked for it or approved it in the quote.
 
 ## Execute, inspect, integrate
 

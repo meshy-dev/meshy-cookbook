@@ -123,8 +123,10 @@ meshy download RIG_ID --all -o "JOB_DIR/rig/" --workspace "WORKSPACE" --format j
 ```
 
 Name the `meshyrig` skeleton: Rigging defaults to `skeleton_template: "mixamo"`, and this skill's
-Unreal runs ([validation](validation.md)) used `meshyrig`, Meshy's own skeleton. A `mixamo` rig
-has not been taken through `import_character` and `retarget_animations` here. Rigging also offers
+Unreal runs ([validation](validation.md)) used `meshyrig`, Meshy's own skeleton. Those runs rigged
+through Meshy CLI 0.8 and API v1; a rig from CLI 1.x has not been imported into Unreal here yet,
+so check its bone count and size after `import_character` before relying on retargeting. A
+`mixamo` rig has not been taken through `import_character` and `retarget_animations` here. Rigging also offers
 an Unreal mannequin skeleton (`ue5_mannequin`), but on UE 5.9 its FBX imported with bones below
 the pelvis 100 times too short: the character looked right at rest and collapsed to a point once
 animated, and it cannot share the template's `SK_Mannequin` skeleton ([validation](validation.md),
