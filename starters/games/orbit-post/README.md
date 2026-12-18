@@ -2,6 +2,8 @@
 
 Deliver mail through five star systems. Use gravity to curve your rocket into the mint gate. Pick up the stamp along the way for a bonus.
 
+**[Play on MeshyLand](https://meshy.land/g/orbit-post-4cinznrxjujs)**
+
 ![A postal rocket traces an arc around a ringed planet.](docs/preview.jpg)
 
 ## Play

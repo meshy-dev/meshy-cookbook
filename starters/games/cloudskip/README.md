@@ -2,6 +2,8 @@
 
 Jump a bee across floating islands and ring all three bells. Each bell saves your place. Try to collect all 17 stars in one run.
 
+**[Play on MeshyLand](https://meshy.land/g/cloudskip-4g7f2dqs5itw)**
+
 ![A bee in flight goggles jumps between islands.](docs/preview.jpg)
 
 ## Play

@@ -8,12 +8,14 @@ Pick one of six Three.js games, play a round and change one thing. Each project 
 | --- | --- | --- |
 | [![Pip flies toward a rocket on a floating island](games/pips-fuel-run/docs/preview.jpg)](games/pips-fuel-run/) | [![A hover car races through a boost gate](games/sunset-slipstream/docs/preview.jpg)](games/sunset-slipstream/) | [![A gardener pushes a seed toward glowing soil](games/mosslight/docs/preview.jpg)](games/mosslight/) |
 | Free flight and a GLB picker | Chase camera and boost gates | Tile puzzles, hints and undo |
+| **[Play on MeshyLand](https://meshy.land/g/pip-s-fuel-run-dwcd2qmzr4fq)** | **[Play on MeshyLand](https://meshy.land/g/sunset-slipstream-wgk52ughpnsf)** | **[Play on MeshyLand](https://meshy.land/g/mosslight-x4dfm26v7ivm)** |
 | [Fly faster](games/pips-fuel-run/docs/build.md#what-to-reuse) | [Move a gate](games/sunset-slipstream/docs/build.md#try-a-first-edit) | [Design a garden](games/mosslight/docs/build.md#design-a-level) |
 
 | [Pulse Patrol](games/pulse-patrol/) | [Orbit Post](games/orbit-post/) | [Cloudskip](games/cloudskip/) |
 | --- | --- | --- |
 | [![A drone dodges a pink swarm over a city](games/pulse-patrol/docs/preview.jpg)](games/pulse-patrol/) | [![A rocket plots a flight around a ringed planet](games/orbit-post/docs/preview.jpg)](games/orbit-post/) | [![A bee jumps between islands above the clouds](games/cloudskip/docs/preview.jpg)](games/cloudskip/) |
 | Auto-aim and enemy waves | Gravity and a flight preview | Moving platforms and checkpoints |
+| **[Play on MeshyLand](https://meshy.land/g/pulse-patrol-xymk5bqxtkiu)** | **[Play on MeshyLand](https://meshy.land/g/orbit-post-4cinznrxjujs)** | **[Play on MeshyLand](https://meshy.land/g/cloudskip-4g7f2dqs5itw)** |
 | [Tune a wave](games/pulse-patrol/docs/build.md#make-it-yours) | [Move a stamp](games/orbit-post/docs/build.md#try-a-change) | [Lift an island](games/cloudskip/docs/build.md#try-a-change) |
 
 ## Play your first game
