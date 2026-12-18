@@ -1,6 +1,6 @@
 # Evidence: Text to 3D prompts
 
-Live runs from 2026-10-07 on `POST https://api.meshy.ai/openapi/v2/text-to-3d` with `ai_model: "latest"` (Meshy 7.1) unless noted. Each run made an untextured mesh first, as a mesh-only stage at the price `should_texture: false` costs today; the meshes that went on to texturing were textured in a second stage, as Retexture with `input_task_id` does now. Below, "mesh" means that untextured first task. Each comparison is one sample per arm unless a count is given, so the results show what a wording controls, not how often it succeeds.
+These are historical measurements from October and November 2026. During these runs `latest` selected Meshy 7.1. It changed to Meshy 7.5 on December 4. The first tests ran on 2026-10-07 using `POST /openapi/v2/text-to-3d`. Each test made an untextured mesh first, then textured it separately where indicated. Each comparison used one sample per variant unless a count is given. The API review below adds no generation runs.
 
 ## Formula versus bare prompt (helmet)
 
@@ -39,9 +39,9 @@ A standard A-pose means arms straight, angled about 45 degrees down, clear of th
 | `pose_mode: "a-pose"`, `meshy-6` | 1 | 1 | 0 | Arms spread lower, palms up |
 | Comparison: Text to Image with `pose_mode`, then Image to 3D | 3 | 3 | 3 | Standard A-pose |
 
-`pose_mode` is applied (the same pose came back in 11 of 11 runs with it), but on Text to 3D it gives an arms-out, palms-up pose. The A-pose words used: "standing in an A-pose with arms straight and angled down about 45 degrees away from the body, hands open and clear of the body, legs slightly apart".
+All 11 trials with `pose_mode: "a-pose"` on Meshy 7.1 produced arms out, palms up. The A-pose words used: "standing in an A-pose with arms straight and angled down about 45 degrees away from the body, hands open and clear of the body, legs slightly apart".
 
-One arms-out mesh was remeshed, retextured and rigged: 24 joints, clean weights, no forearm or hand vertex weighted to the torso. But the bind pose has the elbows bent 75° against 19 to 29° on image-route rigs, and in Meshy's walking animation the hands do not face naturally. So the Text to 3D pose rigs but is not usable for animated characters. Pose words alone are not usable either: hands on hips and arms at the sides fuse the arms to the torso in the mesh.
+One arms-out mesh was remeshed, retextured and rigged: 24 joints, clean weights, no forearm or hand vertex weighted to the torso. But the bind pose has the elbows bent 75° against 19 to 29° on image-route rigs, and in Meshy's walking animation the hands do not face naturally. This made the image route preferable for a walking character in these tests. With pose words alone, hands on hips and arms against the sides risked fusing to the torso.
 
 ## T-pose (2026-11-11)
 
@@ -52,7 +52,7 @@ The dwarf prompt above with `pose_mode: "t-pose"`, three meshes on `latest` with
 | `pose_mode: "t-pose"`, `latest` | 3 | 3 | Arms out and roughly level (one a little lower), palms down |
 | `pose_mode: "t-pose"`, `meshy-t2.5` | 3 | 3 | Arms level, palms down |
 
-Unlike `"a-pose"`, `"t-pose"` gives the pose it names on Text to 3D. The first mesh of each was textured with Meshy 7, `enable_pbr: true` and a texture prompt (10 credits) and rigged (5): 24 joints, no forearm or hand vertex weighted to the torso, walking and running clips that play. Bind pose: upper arms 24 to 34° below horizontal, elbows bent 22 to 31°. The `meshy-t2.5` model had small floating fragments at the wrists. The image skill's `references/rig-ready-characters.md` compares these rigs with the image-route rigs.
+All six T-pose trials followed the pose setting. The first mesh of each was textured with Meshy 7, `enable_pbr: true` and a texture prompt (10 credits) and rigged (5): 24 joints, no forearm or hand vertex weighted to the torso, walking and running clips that play. Bind pose: upper arms 24 to 34° below horizontal, elbows bent 22 to 31°. The `meshy-t2.5` model had small floating fragments at the wrists. The image skill's `references/rig-ready-characters.md` compares these rigs with the image-route rigs.
 
 ## Face counts of raw meshes
 
@@ -63,7 +63,7 @@ Unlike `"a-pose"`, `"t-pose"` gives the pose it names on Text to 3D. The first m
 | Helmet, two-word prompt | 1,255,344 |
 | Helmet, detailed prompt | 368,016 |
 
-All four exceed the 380,000-triangle limit the Rigging API sets. Counts were read from the GLB files; the task object does not report them.
+Three of the four meshes exceeded the 380,000-triangle rigging limit. Only the detailed helmet was below it. These measurements came from the GLBs before the API reported face counts.
 
 ## Remesh at generation
 
@@ -112,15 +112,10 @@ Findings:
 - Ground-level details on a building ("low raised foundation", "flower box") came with an added ring of terrain. Without those details, the walls ended on a flat base.
 - Raw face counts ran from 47,142 (sword) to 2,174,244 (cottage, a 52 MB GLB). Eight of the ten formula meshes and two of the three bare meshes were over 300,000.
 
+## API v2 review, 2026-12-17
 
-## What the task object reports
-
-Read Text to 3D tasks with `GET /openapi/v2/tasks/{id}`: the results are in `output` (`model_urls`, `thumbnail_url`, `texture_urls`), and `input` holds the parameters you sent, as you sent them. `input` leaves out the defaults Meshy filled in, so a model or pose you didn't send isn't recorded, and no field reports the face count: count it in the GLB. Log the request body on the client if you need to verify a run later.
-
-## Sources
-
-- [Text to 3D API](https://docs.meshy.ai/en/api/v2/text-to-3d): `prompt` and `texture_prompt` max 800 characters; `should_texture: false` makes the mesh only, and a textured request needs `texture_model`; `target_polycount` 100 to 300,000 with `should_remesh` (default 30,000), 100 to 30,000 on `meshy-t2.5` (default 15,000) and 100 to 15,000 on `meshy-t2` (default 4,000); Smart Topology models make triangles only; `pose_mode` values `a-pose` and `t-pose`.
-- [Tasks](https://docs.meshy.ai/en/api/v2/tasks): `GET /openapi/v2/tasks/{id}` reads every task; results in `output`, the request as sent in `input`.
-- [Prompting Best Practices](https://docs.meshy.ai/webapp/guides/prompting): "key information placed first carries the highest weight"; "stone and wood and metal and glass" listed as a bad prompt.
-- [Rigging API](https://docs.meshy.ai/en/api/v2/rigging): at most 380,000 triangles (a quad counts as two), remesh to 300,000 or less first.
-- [Pricing](https://docs.meshy.ai/en/api/pricing): the mesh 20 credits on Meshy 7.1 and Meshy 6, 5 on Meshy 6 Lite and Smart Topology; the texture 10 more (15 at 8K) in the same call or as Retexture.
+- [Text to 3D](https://docs.meshy.ai/en/api/v2/text-to-3d) defines independent 800-character limits for `prompt` and `texture_prompt`. Use `should_texture: false` for a mesh alone. For a textured task send `texture_model`. [Retexture](https://docs.meshy.ai/en/api/v2/retexture) accepts the finished mesh task's ID.
+- [Models](https://docs.meshy.ai/en/api/v2/models) covers the pinned IDs, ranges for each topology, project choices and the optional 7.5 low-poly model. [Deprecations](https://docs.meshy.ai/en/api/deprecations#model-status) schedules `meshy-6` retirement for 2027-01-28. `meshy-6-lite` is separate.
+- [Tasks](https://docs.meshy.ai/en/api/v2/tasks) returns the submitted `input` and the result in `output`. A successful generation reports `output.face_count`. A successful low-poly copy reports triangles in `output.low_poly.face_count`. The [December changelog](https://docs.meshy.ai/en/api/changelog#dec-2026) dates these fields to December 9 and confirms N1 support for native T3 quads.
+- [Rigging](https://docs.meshy.ai/en/api/v2/rigging) counts each quad as two triangles. For an oversized standard mesh, the recommended remesh targets are at most 300,000 triangles or 150,000 quads.
+- [Pricing](https://docs.meshy.ai/en/api/pricing) separates geometry, texture resolution and add-ons. [Prompting best practices](https://docs.meshy.ai/en/webapp/guides/prompting) explains leading with the subject and keeping printed forms sturdy. The shape and texture split here uses separate API fields.

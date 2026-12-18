@@ -1,49 +1,78 @@
 # Rig-ready characters
 
-A rig-ready character takes three API calls: an A-pose (or T-pose) image, one Image to 3D task that makes and textures the mesh, and Rigging. Rigging needs a humanoid model (or, with `animation_type: "quadruped"`, a four-legged animal) of at most 380,000 triangles (a quad counts as two); a model with more returns `400`. A standard Image to 3D mesh comes out at 600,000 to 1.4 million faces, so it has to be remeshed, at generation with `should_remesh` or afterwards with the Remesh API to 300,000 or less. A Smart Topology mesh is generated at the face count you set and needs no remesh, which is why it is the recommended route.
+## API v2 example for a walking humanoid
 
-## The recommended pipeline (29 credits, tested 2026-11-08)
+This 29-credit plan adapts [the earlier trials](evidence.md) to the API v2 contract checked on 2026-12-17. The examples are drafts. Each `input_task_id` stands for the preceding task's `id` after it succeeds. Use the user's existing image or model when available and omit earlier stages.
 
-| Step | Request | Credits | Tested result |
-|---|---|---|---|
-| 1. Text to Image | `{"ai_model":"gpt-image-2-5-flare","pose_mode":"a-pose","aspect_ratio":"3:4","prompt":"<formula prompt, no pose words>"}` | 9 | Clean A-pose at 3:4, hands clear of the body, 20 s |
-| 2. Image to 3D | `{"input_task_id":"<step 1 task>","ai_model":"meshy-t2.5","target_polycount":30000,"texture_model":"meshy-7","enable_pbr":true,"texture_resolution":"2k","pose_mode":"a-pose"}` | 15 | 31,472 triangles in 20 parts, no non-manifold edges; base color, metallic, roughness and normal maps at 2K; 8.3 MB GLB; 55 s |
-| 3. Rigging | `{"input_task_id":"<step 2 task>","height_meters":1.8}` | 5 | 24 bones; walking and running clips included and both play cleanly, hands and forearms follow the arms, no limb fused to the torso; 14 s |
+### 1. Text to Image, 9 credits
 
-`image_url` replaces `input_task_id` on step 2 when the image did not come from a Meshy task. The rigged character comes out at `height_meters`; without it the rig keeps the model's own size, about 1 m on the longest side for an Image to 3D model.
+`POST /openapi/v2/text-to-image`
 
-The rigs on this page were made before API v2, on Meshy's own skeleton, which then had 24 bones and an armature scaled 0.01. On API v2 Rigging defaults to `skeleton_template: "mixamo"`, the files are in meters, and they include tip bones at the head, hands and toes that carry no skin weight. `mixamo` rigged 8 of 8 in the template test below; send `skeleton_template: "meshyrig"` for Meshy's own bone names.
+```json
+{
+  "ai_model": "gpt-image-2-5-flare",
+  "prompt": "A stocky dwarf blacksmith, braided grey beard reaching the belt, short saddle-brown leather apron over a red tunic, heavy brown boots, full body, front view, centered with space around it, stylized proportions, soft even studio lighting, plain white background, single character, no props, no text",
+  "pose_mode": "a-pose",
+  "aspect_ratio": "3:4",
+  "background": "opaque"
+}
+```
 
-Choosing `target_polycount`: `meshy-t2.5` takes 100 to 30,000 (default 15,000). 5,000 suits crowds and mobile, 20,000 a side character, 30,000 a lead character. In testing every Smart Topology count landed within 2.5% of its target. `meshy-t2` (100 to 15,000, default 4,000) is faster and keeps parts separate; both make triangles only, and `should_remesh` is ignored.
+Check the head, fingertips and feet fit the frame, with visible gaps between hands and torso and between the legs. In the apron test, fabric spanning both legs stretched during the walk. If clothing spans the legs, suggest a shorter or split version. For a knight with a long cape and sword, describe the character with empty hands, then note how to attach the weapon and fit the cape after rigging. Give separate accessory requests only when asked. The cape and weapon are recommendations based on visibility. These trials did not test them.
 
-`nano-banana-pro` (Pro plan or above) also works for step 1 at the same 9 credits. On the nano-banana models `pose_mode` returns a 3:4 image whatever `aspect_ratio` says; the GPT Image models keep your `aspect_ratio`, so send `"3:4"`.
+For a T-pose use `"t-pose"` with `"1:1"` here and `"t-pose"` in step 2. A-pose suited walking and running in the tests below. T-pose reduced shoulder distortion in overhead motion. For finger rigging describe visible separated fingers. On Image to Image, put pose instructions in the prompt instead of sending `pose_mode`.
+
+### 2. Image to 3D, 15 credits
+
+`POST /openapi/v2/image-to-3d`
+
+```json
+{
+  "input_task_id": "<image-task-id>",
+  "ai_model": "meshy-t2.5",
+  "target_polycount": 30000,
+  "texture_model": "meshy-7",
+  "enable_pbr": true,
+  "texture_resolution": "2k",
+  "pose_mode": "a-pose"
+}
+```
+
+- For a supplied image, replace `input_task_id` with `image_url`. Match the pose actually visible in the image or omit `pose_mode`. A mismatched setting moved the arms in testing.
+- For an unlit character, `texture_model: "meshy-n1"` paints 2K base color from the image. Omit `enable_pbr` and `texture_prompt`. This costs the same. The T-pose comparison used Meshy 7.
+- Use the requested triangle budget. T2.5 targets 100–30,000 triangles. Example targets are 5,000 for crowds and 20,000 for side characters. The runs below used 30,000 and sometimes exceeded it. Read `output.face_count` and check a triangulated file against a hard cap.
+- For native quads, `meshy-t3-preview` with `topology: "quad"` targets 100–15,000 quads. Choose OBJ or FBX to keep them. A textured T3 task at 2K costs 20 credits, bringing this plan to 34. For finger bones, choose triangles from the start.
+
+### 3. Rigging, 5 credits
+
+`POST /openapi/v2/rigging`
+
+```json
+{
+  "input_task_id": "<model-task-id>"
+}
+```
+
+Use the 3D model task ID here. A separate Retexture task, if used, supplies its own ID. Walking and running are included. Set `height_meters` only for a known height. By default the rig keeps the source size. API v2 defaults to `skeleton_template: "mixamo"` for bipeds, in meters. Use a different template when the target workflow specifies one. Do not infer a fixed bone count from the earlier evidence.
+
+- The [Rigging limit](https://docs.meshy.ai/en/api/v2/rigging) is 380,000 triangles, counting each quad as two. For an oversized standard model, target at most 300,000 triangles or 150,000 quads with Remesh, then verify the result. Remesh does not accept T3 Preview models.
+- A direct T3 quad task keeps quads in the biped rig's FBX. A Convert or Resize of that model rigs as triangles. `include_fingers: true` conflicts with a quad task input. If both native quads and finger bones are required, explain this trade-off before choosing.
+- **Four-legged animals** need all four limbs visible in a natural stance. Omit humanoid pose settings. Send `animation_type: "quadruped"` on Rigging and omit `skeleton_template` and `include_fingers`. Inspect the returned clips because a missing clip can have a null URL. These trials covered bipeds only.
+- A pose can fail after the request is accepted with `task_error.code` of `model_not_riggable`. Check the silhouette and character type. [Rigging Check](https://docs.meshy.ai/en/api/v2/rigging-check) is an optional separate 1-credit assessment.
 
 ## The same image through three Image to 3D settings
 
-On 2026-11-08 one A-pose image (a stocky dwarf blacksmith from `gpt-image-2-5-flare`) went through three Image to 3D settings, and all three models were rigged with `height_meters: 1.8`. One sample per arm. Mesh statistics come from the GLB files; the rigs were judged from rendered frames of the walking and running clips.
+All experiments below ran before the API v2 migration. In the results, `latest` meant Meshy 7.1. On 2026-11-08 one A-pose image (a stocky dwarf blacksmith from `gpt-image-2-5-flare`) went through three Image to 3D settings, and all three models were rigged with `height_meters: 1.8`. One sample per arm. Mesh statistics come from the GLB files; the rigs were judged from rendered frames of the walking and running clips.
 
 | Arm | Image to 3D settings | Credits (image + model + rig) | Model time | Triangles | Non-manifold edges | Textures | GLB | Rig |
 |---|---|---|---|---|---|---|---|---|
-| Smart Topology + Meshy 7 PBR (recommended) | `meshy-t2.5`, 30,000, `texture_model: meshy-7`, `enable_pbr`, 2K, `pose_mode: a-pose` | 9 + 15 + 5 = 29 | 55 s | 31,472 | 0 | base, metallic, roughness, normal | 8.3 MB | 24 bones, clean walk and run |
+| Smart Topology + Meshy 7 PBR | `meshy-t2.5`, 30,000, `texture_model: meshy-7`, `enable_pbr`, 2K, `pose_mode: a-pose` | 9 + 15 + 5 = 29 | 55 s | 31,472 | 0 | base, metallic, roughness, normal | 8.3 MB | 24 bones, clean walk and run |
 | Smart Topology + Meshy N1 | Same with `texture_model: meshy-n1` | 29 | 96 s | 31,491 | 8 | base color only | 4.7 MB | 24 bones, clean walk and run |
 | Standard + remesh (the earlier route) | `ai_model: latest` (Meshy 7.1), `should_remesh`, 30,000, `enable_pbr`, 2K, `pose_mode: a-pose` | 9 + 30 + 5 = 44 | 127 s | 31,093 | 29 | base, metallic, roughness, normal | 12 MB | 24 bones, clean walk and run |
 
-All three rigged and animated cleanly, so the choice comes down to cost, time and mesh quality. Smart Topology with Meshy 7 is half the model price, less than half the time, has no non-manifold edges and gives the smaller file. Meshy N1 suits an unlit or toon-shaded look: it paints from the image only, takes no `texture_prompt`, makes no PBR maps, and `enable_pbr: true`, `4k` or `8k` with it return `400`. The standard route is still there for a character that needs Meshy 7.1's denser surface detail.
+All three rigged and animated cleanly in this comparison. Only the 30,000-face setting went through Rigging. Check the imported character's height and armature scale. The original pre-v2 Meshy rigs had a 0.01 armature scale and 24 joints.
 
-Only the 30,000-face setting was rigged. Lower counts (5,000 for crowds, 20,000 for a side character) follow the same calls, but their rigs were not tested.
-
-## What the rig files contain
-
-- The tested rigs, made before API v2, carried a 0.01 armature scale, with the mesh in centimetres under a metre-scale armature. API v2 rig files are in meters. Check the imported height against your engine's reference character.
-- Walking and running come as GLB and FBX with skin, plus armature-only GLBs.
-- The rigged mesh stands at `height_meters` when you send it and keeps the model's own size when you don't. Static Image to 3D models come back about 1 m on the longest side with the origin at the centre of the bounding box; Resize with `resize_height` (or `resize_longest_side`) and `origin_at: "bottom"` (1 credit, 2 s) sets the real size and a base pivot and keeps the PBR maps.
-
-## Other routes
-
-- **The standard route (44 credits):** Text to Image (9), Image to 3D on `latest` with `texture_model: "meshy-7"`, `should_remesh: true`, `target_polycount: 30000` and `enable_pbr: true` (30), Rigging (5). Tested on 2026-10-07 with `nano-banana-pro` (30,912 faces, standard A-pose, 24 joints, no forearm or hand weighted to the torso) and again on 2026-11-08 as the third arm above.
-- **The longer route (49 credits):** mesh-only Image to 3D (20), Remesh to 30,000 faces (5), Retexture with the source image as the style image (`texture_image_url`, with `texture_model: "meshy-7"`) (10), then Rigging (5), plus the image (9). This is how the first rig test was run; Rigging accepts a Retexture task id.
-- **Text to 3D** can also remesh at generation (`should_remesh: true` on the untextured mesh gave 31,105 faces, kept through texturing, rigged directly), but its `pose_mode: "a-pose"` result is an arms-out, palms-up pose whose hands face unnaturally in the walk animation, so it is not usable for animated characters. `pose_mode: "t-pose"` is different: it gave a real T-pose in 6 of 6 meshes (2026-11-11), and a textured model of each rigged and walked cleanly (see below). A T-pose character from text costs 20 credits on `meshy-t2.5` (mesh 5, texture 10, rig 5) or 35 on `latest`, but Text to 3D follows fewer of the prompt's details than the image route.
-- **Four-legged animals** rig with `animation_type: "quadruped"` on API v2, which these tests did not cover; `skeleton_template` and `include_fingers` do not apply to them. Plan other creatures and vehicles as static models or animate them by hand.
+On 2026-10-07 the standard route with `nano-banana-pro` produced 30,912 faces, a standard A-pose and 24 joints. The original longer route used a mesh-only Image to 3D task, Remesh at 30,000 faces and Retexture from the source image before Rigging. A direct Text to 3D A-pose example rigged, but its bent elbows and upturned hands looked unnatural in motion. The later direct T-pose results are below.
 
 ## Rig measurements (standard route, 2026-10-07)
 
@@ -61,7 +90,7 @@ No image-route rig has a forearm or hand fused to the body, which is the usual f
 
 ## A-pose or T-pose (tested 2026-11-11)
 
-Three characters (the dwarf blacksmith, a knight with large rounded pauldrons, a slim pilot) went through the recommended pipeline once in each pose: `gpt-image-2-5-flare` with `pose_mode` and `aspect_ratio: "3:4"`, Image to 3D on `meshy-t2.5` at 30,000 with `meshy-7` PBR and the matching `pose_mode`, and Rigging with `height_meters: 1.8`. The rigs were measured in Blender. "Shoulder stretch" is the 99th percentile of how much the edges around the shoulders stretch or squash against the bind pose, at the worst frame of the clip, as |log(length / bind length)|: higher means more distortion.
+Three characters (the dwarf blacksmith, a knight with large rounded pauldrons, a slim pilot) went through the following pre-v2 workflow once in each pose: `gpt-image-2-5-flare` with `pose_mode` and `aspect_ratio: "3:4"`, Image to 3D on `meshy-t2.5` at 30,000 with `meshy-7` PBR and the matching `pose_mode`, and Rigging with `height_meters: 1.8`. The rigs were measured in Blender. "Shoulder stretch" is the 99th percentile of how much the edges around the shoulders stretch or squash against the bind pose, at the worst frame of the clip, as the absolute value of log(length / bind length). A higher value means more distortion.
 
 | Rig | Upper arm below horizontal | Elbow bend | Vertices shared by arm and torso | Shoulder stretch, walk | Run | Jumping Jacks |
 |---|---|---|---|---|---|---|
@@ -80,4 +109,4 @@ All eight rigs had 24 bones, no forearm or hand vertex weighted to the torso, an
 
 ## Not yet tested
 
-Characters with capes or held props; Smart Topology below 30,000 faces through Rigging; `texture_prompt` on step 2 with Meshy 7 (the tests textured from the image alone).
+These runs did not cover capes or held props, Smart Topology below 30,000 faces through Rigging, or a `texture_prompt` in step 2. The image supplied the color in those tests.

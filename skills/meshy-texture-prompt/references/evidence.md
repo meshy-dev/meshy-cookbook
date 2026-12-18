@@ -1,6 +1,6 @@
 # Evidence: texture prompts
 
-Live runs from 2026-10-07. Texture stages textured an untextured Text to 3D mesh on `latest` with the prompt as `texture_prompt` and `enable_pbr: true`, as Retexture with `input_task_id` does now; Retexture runs sent the prompt as Retexture's text prompt, the field named `texture_prompt` on `POST /openapi/v2/retexture`, on a remeshed dwarf mesh. Results were judged from the 512-pixel thumbnails, so fine detail such as scratches could not be checked. One sample per arm unless a count is given.
+These tests ran on 2026-10-07, when `latest` for Text to 3D selected Meshy 7.1. The initial texture stages painted untextured meshes with `enable_pbr: true`. The Retexture tests used a remeshed dwarf. The 512-pixel thumbnails allowed comparison of color and placement but limited assessment of fine scratches. Each variant ran once unless a count is given. The December API review adds no generation runs.
 
 ## Formula versus bare prompt (helmet texture stage, 10 credits each)
 
@@ -9,7 +9,7 @@ Live runs from 2026-10-07. Texture stages textured an untextured Text to 3D mesh
 | Bare | "iron helmet" | Plain grey steel, light rust, rivets the same color as the shell |
 | Formula | "Realistic medieval style. Dome and visor: dark hammered iron with fine scratches. Rivets: brass. Top ridge: polished steel. Cheek guards: dark iron with an engraved vine pattern along the edges. Moderate wear, light rust in the dents and around the rivets. Satin finish on the metal." | Brass rivets, dark iron, rust patches, engraved vine pattern |
 
-The skill's example replaces "Top ridge" with "The raised strip running over the top", which has not been tested.
+Describing the strip by position is a suggested revision. The original test used “Top ridge”.
 
 ## What the detailed texture stages followed and missed
 
@@ -41,12 +41,10 @@ Only the apron slot changed between runs; the rest of the prompt was the dwarf p
 
 Generic color words drifted toward grey, and "small burn marks" pushed "dark brown" to charcoal. A specific hue held in 4 of 4 runs, including the run with burn marks. The apron came out charcoal whether grouped with the belt and boots or given its own slot, so the grouping was not the cause.
 
-## Sources
+## API v2 review, 2026-12-17
 
-- [Text to 3D API](https://docs.meshy.ai/en/api/v2/text-to-3d): `texture_prompt` max 800 characters; a textured request needs `texture_model`; `enable_pbr` default false; sending both `texture_prompt` and `texture_image_url` returns `400`.
-- [Image to 3D API](https://docs.meshy.ai/en/api/v2/image-to-3d): `texture_prompt` max 800 characters; sending both `texture_prompt` and `texture_image_url` returns `400`.
-- [Image to 3D API](https://docs.meshy.ai/en/api/v2/image-to-3d) and [Models](https://docs.meshy.ai/en/api/v2/models): `texture_model` (`meshy-7`, `meshy-n1`, `meshy-6-lite`) picks the texture model in the same task with any `ai_model` at no change in price, and has no default; `meshy-n1` paints a 2K base color from images only and returns `400` for `texture_prompt`, `enable_pbr: true`, `4k` and `8k`.
-- [Retexture API](https://docs.meshy.ai/en/api/v2/retexture): `texture_model` required; `texture_prompt` max 800 characters; send exactly one of `texture_prompt`, `texture_image_url` and `multiview_image_urls`; `multiview_image_urls` needs `meshy-7` or `meshy-n1`; `enable_pbr` default false; 8K costs 15 credits.
-- [Prompting Best Practices](https://docs.meshy.ai/webapp/guides/prompting): "stone and wood and metal and glass" listed as too many materials.
-- [AI Texturing guide](https://docs.meshy.ai/webapp/guides/3d-model/ai-texturing): troubleshooting advice to add material, era, wear and color descriptors.
-- [UV Unwrap API](https://docs.meshy.ai/en/api/v2/uv-unwrap): a mesh over its face limit returns `400` with the limit in the message; run Remesh first. 5 credits.
+- [Retexture](https://docs.meshy.ai/en/api/v2/retexture) specifies one model source, one texture source, UV behavior and file requirements. It documents the N1 triangle limit and FBX preservation. Use `texture_model` with `texture_prompt`, `texture_image_url` or `multiview_image_urls`. Old Retexture field names such as `text_style_prompt` and `image_style_url` are invalid in v2.
+- [Text to 3D](https://docs.meshy.ai/en/api/v2/text-to-3d) and [Image to 3D](https://docs.meshy.ai/en/api/v2/image-to-3d) allow up to 800 characters in `texture_prompt` and reject a simultaneous `texture_image_url`. [Multi-Image to 3D](https://docs.meshy.ai/en/api/v2/multi-image-to-3d) uses `texture_image_urls` for several texture views.
+- [Models](https://docs.meshy.ai/en/api/v2/models) compares Meshy 7, N1 and 6 Lite. The [December changelog](https://docs.meshy.ai/en/api/changelog#dec-2026) confirms N1 support for native T3 Preview quads and FBX files with usable UVs. It also describes how Retexture handles the low-poly task ID from Meshy 7.5.
+- [Pricing](https://docs.meshy.ai/en/api/pricing) lists 10 credits for 2K or 4K and 15 for 8K. [Deprecations](https://docs.meshy.ai/en/api/deprecations#model-status) covers the January 28, 2027 retirement of `meshy-6`. The v2 texture choices above do not include it.
+- [Prompting best practices](https://docs.meshy.ai/en/webapp/guides/prompting) recommends a focused material palette. [AI Texturing](https://docs.meshy.ai/en/webapp/guides/3d-model/ai-texturing) covers material descriptions, PBR and troubleshooting.
