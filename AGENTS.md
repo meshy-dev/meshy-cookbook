@@ -1,5 +1,9 @@
 # Using the Meshy cookbook
 
+For Image to 3D, Text to 3D, Rigging & Animation or Retexturing with a coding
+agent, start with the [quickstarts](starters/quickstarts/README.md). Check the
+selected guide and its sample files first. Ask before uploading or spending credits.
+
 For a playable browser game or a remix, start with [Game starters](starters/README.md)
 and [the game instructions](starters/AGENTS.md). These projects use bundled assets
 and require no Meshy credentials or live calls.

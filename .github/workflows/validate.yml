@@ -63,6 +63,17 @@ jobs:
           cache-dependency-path: starters/games/*/package-lock.json
       - name: Build and test the standalone games
         run: python starters/tools/package.py
+      - name: Build and verify the four quickstarts
+        run: |
+          npm ci --prefix starters/games/pips-fuel-run
+          node starters/tools/quickstarts.mjs --require-clean
+          node starters/tools/quickstarts.mjs --require-clean --check
+      - name: Save the quickstarts for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: quickstarts
+          path: starters/dist/quickstarts/
+          if-no-files-found: error
       - name: Save game downloads for review
         uses: actions/upload-artifact@v4
         with:

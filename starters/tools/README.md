@@ -1,6 +1,33 @@
-# Build the game downloads
+# Build the starter downloads
 
 To play or edit **one** project, follow the [game index](../README.md). The steps below are for maintainers packaging all the games.
+
+## Quickstart guides
+
+The [four Markdown guides](../quickstarts/) and [prompt labels](../quickstarts/guides.json)
+are the source for the GameJams reader and both versions of the offline pack.
+The labels follow the fenced prompts in order. `paid` lists zero-based indexes
+of prompts that spend credits. Keep the free checks separate.
+
+From the cookbook root, use Node.js 22 or newer. The preview shares Pip’s locked
+dependencies, Three.js license and model with the game.
+
+```sh
+npm ci --prefix starters/games/pips-fuel-run
+node starters/tools/quickstarts.mjs
+node starters/tools/quickstarts.mjs --check
+```
+
+In `starters/dist/quickstarts/`, open `README.md` and follow each guide to its
+files. Double-click `my-robot/bring-it-to-life.html`, try **Spin**, load
+`my-robot/pip.glb` and choose **Use sample**. The check rebuilds in memory and
+rejects missing, changed or extra files. Keep custom models and edits elsewhere.
+
+For releases add `--require-clean` to both Node commands. The **quickstarts**
+artifact in CI contains the four guides, sample folders, offline preview and a
+manifest with the source revision and SHA-256 hashes. Use that same export for
+the pack and the reviewed GameJams release. The separate API recipe publisher
+does not import the preview or games.
 
 ## Build and verify
 

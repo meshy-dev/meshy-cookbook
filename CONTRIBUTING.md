@@ -91,6 +91,15 @@ Open one pull request containing the tutorial, both implementations, metadata, a
 
 The website should build from a reviewed commit and retain the export's source provenance. Preview builds can use a dirty working tree, which is identified in the export. Keep tutorial content in this repository; the website owns navigation, presentation, language tabs, and viewers. An application recipe keeps its whole app in `app/`; an app too large for that can live in its own repository and be linked from a cookbook recipe.
 
+## Quickstart guides
+
+The [four agent guides](starters/quickstarts/) supply both GameJams and the offline
+starter pack. Edit the Markdown, sample files and [prompt labels](starters/quickstarts/guides.json)
+here. Use links to existing recipe or game assets when possible. Keep generated
+files in `starters/dist/`. [Build and check the quickstarts](starters/tools/README.md#quickstart-guides)
+and try the local preview before publishing. Quickstarts live outside the API
+recipe catalog and its automatic website export.
+
 ## Game starters
 
 A [game starter](starters/) is a standalone, editable browser game with a Meshy model.

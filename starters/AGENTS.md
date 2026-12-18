@@ -1,5 +1,11 @@
 # Working with game starters
 
+For the four creative quickstarts, read [the guide index](quickstarts/README.md)
+and the selected Markdown file. Start with its free check. Confirm the inputs
+and credit limit before each paid step. Recover an existing task by ID.
+Edit guide text, prompts and samples in `quickstarts/` or at the linked
+originals, then [rebuild the export](tools/README.md#quickstart-guides).
+
 For a remix, read [the game index](README.md). Follow the builder’s choice. If they need help choosing, match the controls or rules to their idea. Ask only for missing details about what they control, what they do and how they win.
 
 1. Open the chosen folder under `games/`. Read its `AGENTS.md`, `README.md` and `docs/build.md`. Use that folder as the working directory.

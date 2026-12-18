@@ -4,6 +4,8 @@ Pick one of six Three.js games, play a round and change one thing. Each project 
 
 [Play your first game](#play-your-first-game) · [Make it yours](#make-it-yours) · [Explore the Honeyshift remix](#how-two-games-became-honeyshift)
 
+**Want to make your own assets?** Try [Image to 3D](quickstarts/image-to-3d.md), [Text to 3D](quickstarts/text-to-3d.md), [Rigging & Animation](quickstarts/rigging-and-animation.md) or [Retexturing](quickstarts/retexturing.md). The [quickstart guides](quickstarts/) include sample files, setup instructions and the cost of each project.
+
 | [Pip’s Fuel Run](games/pips-fuel-run/) | [Sunset Slipstream](games/sunset-slipstream/) | [Mosslight](games/mosslight/) |
 | --- | --- | --- |
 | [![Pip flies toward a rocket on a floating island](games/pips-fuel-run/docs/preview.jpg)](games/pips-fuel-run/) | [![A hover car races through a boost gate](games/sunset-slipstream/docs/preview.jpg)](games/sunset-slipstream/) | [![A gardener pushes a seed toward glowing soil](games/mosslight/docs/preview.jpg)](games/mosslight/) |

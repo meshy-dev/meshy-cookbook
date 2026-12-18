@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Bring it to life · Hello, Meshy!</title>
+<link rel="icon" href="data:,">
+<script>
+  // Try changing these settings in your own copy. Save, then reload the page.
+  const ROBOT_NAME = "Pip";
+  const SPINS_PER_CLICK = 1;
+</script>
+<style>
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+:root {
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  color:#102945; background:#f5f8fb; font-size:16px;
+  font-synthesis:none;
+}
+body, h1, p { margin:0 }
+body { padding:clamp(18px,5svh,58px) clamp(16px,4vw,48px) 22px }
+main { max-width:1080px; margin:auto }
+header, .line, .instructions, .tools, .file, .hint, button, .label, #fileBar { display:flex;align-items:center }
+header, .line { justify-content:space-between; gap:16px; flex-wrap:wrap }
+header { margin-bottom:16px }
+.label { gap:10px; font-size:.73rem; letter-spacing:.13em; font-weight:700; color:#24667a; text-transform:uppercase }
+.label span { color:#98b0bd; font-weight:500 }
+h1 { font-size:clamp(2rem,4vw,3rem); line-height:1.12; margin-top:6px; font-weight:720; letter-spacing:-.05em; overflow-wrap:anywhere }
+button { appearance:none; border:none; cursor:pointer; font:inherit; padding:0; gap:9px; font-size:.92rem; line-height:1.2; font-weight:610; justify-content:center; flex-shrink:0; color:inherit; background:transparent }
+button:focus-visible, canvas:focus-visible { outline:3px solid #1fa598; outline-offset:4px }
+button:disabled { cursor:default; opacity:.55 }
+svg.icon { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; width:20px; height:20px; flex:none }
+#open { background:#143450;color:#fff;min-height:46px;border-radius:100px;padding:0 21px;transition:background .2s }
+#open:hover { background:#20516b }
+#fileBar {
+  justify-content:space-between; gap:10px 16px; margin-bottom:14px; min-height:48px;
+  padding:4px 16px; background:#eaf0f6; color:#334e6a; border:1px solid #d9e4ee; border-radius:14px
+}
+.file { min-width:0; gap:10px; font-size:.9rem; line-height:1.4; padding:5px 0 }
+#mark { width:9px; height:9px; flex:none; background:#d78c1a; border-radius:50% }
+#mark svg, #loaded, #previous { display:none }
+#source { overflow-wrap:anywhere; min-width:0; font-weight:600 }
+#fileBar[data-state="loaded"] { background:#dff7ed; border-color:#a0dcc7; color:#0b5548 }
+#fileBar[data-state="loaded"] #mark { display:grid; place-items:center; width:23px; height:23px; background:#09765f; color:white }
+#fileBar[data-state="loaded"] svg.icon { display:block; width:16px; height:16px; stroke-width:3 }
+#fileBar[data-state="loaded"] #loaded, #fileBar[data-state="error"] #previous { display:inline; flex:none; font-size:.94rem }
+#fileBar[data-state="loaded"] #source { font-weight:450 }
+#restore { text-decoration:underline; text-underline-offset:4px; color:inherit; font-size:.88rem; min-height:38px }
+#restore:not([hidden]) + .privacy { display:none }
+#sky {
+  position:relative; border-radius:24px; overflow:hidden; isolation:isolate;
+  height:clamp(354px,calc(100svh - 300px),620px); user-select:none;
+  background:radial-gradient(ellipse at 53% 103%,#307c9d80 0%,transparent 60%),
+    radial-gradient(ellipse at 10% 90%,#116f86b3,transparent 60%),
+    radial-gradient(ellipse at 95% 18%,#483f9550,transparent 55%),
+    linear-gradient(160deg,#0a1c38 0%,#112749 45%,#213a67 100%);
+  box-shadow:0 12px 34px #1d395315
+}
+#space, #model, #drop, #status { position:absolute;inset:0;width:100%;height:100% }
+#model { display:block; touch-action:none; outline-offset:-5px; border-radius:inherit; cursor:crosshair }
+#space { pointer-events:none }
+#planet { position:absolute; top:12%; right:8%; width:17%; max-width:184px; min-width:85px; opacity:.85; transform:rotate(-23deg) }
+#horizon {
+  position:absolute; height:48%; width:87%; border-radius:50%;
+  background:radial-gradient(ellipse farthest-side at 60% -8%,#77deee73,transparent 69%),
+    linear-gradient(182deg,#2f99b6 0%,#195378 19%,#153f60 41%,#182f51 66%);
+  box-shadow:0 -1px 1px #c3f9ffbd,0 -4px 14px #5cd5ff50,0 -13px 38px #4ccafa3b,inset 0 6px 11px #acf2f178;
+  transform:rotate(12deg); left:-25%; bottom:-36%
+}
+#halo { position:absolute;left:50%;top:50%; border-radius:50%; background:radial-gradient(closest-side,#44fff870 0%,#1ec7ff38 36%,transparent 100%); pointer-events:none }
+#drop, #status { display:grid; place-items:center; text-align:center; padding:24px; color:#f4fbff; font-size:1rem; background:#11294399; pointer-events:none }
+#drop { border:3px dashed #80e5e0; border-radius:inherit; background:#112840db; font-size:1.12rem; font-weight:600 }
+#problem { color:#9b3f22; font-size:.91rem; line-height:1.45; margin:0 0 12px }
+.instructions { gap:14px 25px; flex-wrap:wrap; font-size:.93rem; line-height:1.45; color:#243f59 }
+.hint { gap:9px }
+.hint svg { color:#336879 }
+.line { margin-top:18px }
+.tools { gap:14px }
+#pause { width:42px;height:42px; border-radius:50%; border:1px solid #cedae3; background:#fff }
+#pause:hover { background:#edf5f6 }
+#spin { min-height:42px; border-radius:100px; padding:0 17px; background:#ffdb84; color:#332814 }
+#spin:hover { background:#ffce62 }
+kbd { display:inline-block;  font-family:inherit; font-size:.8rem; border:1px solid #ccd8e2; border-radius:5px; padding:1px 6px; background:white }
+.privacy { font-size:.84rem; color:#526983; display:flex; align-items:center; gap:6px }
+.privacy .icon { width:15px; height:15px }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+@media(max-width:860px){
+  .instructions { display:grid;gap:7px;font-size:.9rem }
+  .line { gap:14px }
+  .file { display:block }
+  #mark { display:inline-block; margin-right:8px; vertical-align:middle }
+  #fileBar[data-state="loaded"] #mark { display:inline-grid }
+  #fileBar[data-state="loaded"] #source, #fileBar[data-state="error"] #source { display:block; margin-top:3px; font-size:.83rem }
+}
+@media(max-width:620px) {
+  body { padding-top:22px }
+  header { margin-bottom:16px; gap:15px }
+  .label { font-size:.66rem; gap:7px }
+  #open { padding:0 14px; font-size:.83rem; min-height:44px; gap:6px }
+  #sky { height:clamp(315px,51svh,500px);border-radius:17px }
+  #planet { right:3%; top:8% }
+  #horizon { width:135%; left:-69%; bottom:-38% }
+  .instructions { font-size:.86rem }
+  .line { margin-top:14px }
+  .tools { gap:12px; width:100% }
+  #spin { flex:1; min-height:44px }
+  #pause { width:44px;height:44px }
+  #fileBar { padding:4px 12px; gap:0 8px; flex-wrap:wrap; margin-bottom:12px }
+  #fileBar:not([data-state="sample"]) .file { flex:1 1 148px }
+  #restore { font-size:.8rem; align-self:flex-start }
+  .privacy {font-size:.78rem; padding:3px 0}
+}
+@media(max-width:375px) { h1{font-size:1.75rem} .label{font-size:.56rem;letter-spacing:.1em} #open{padding:0 12px} }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="label">Hello, Meshy! <span>/</span> Level 2</div>
+      <h1>Hello, <span id="name">Pip</span>!</h1>
+    </div>
+    <button type="button" id="open" disabled>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6c0-1 .7-2 2-2h5l2 2h7a2 2 0 0 1 2 2v1M3 18l3-7h16l-3 8a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2Z"/></svg>
+      Open my GLB
+    </button>
+    <input id="picker" type="file" accept=".glb,model/gltf-binary" hidden>
+  </header>
+  <div id="fileBar" data-state="sample">
+    <div class="file" role="status" aria-atomic="true">
+      <span id="mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></span>
+      <strong id="loaded">Your robot is loaded</strong><span id="previous">Still showing</span>
+      <bdi id="source">Sample robot</bdi>
+    </div>
+    <button type="button" id="restore" hidden>Use sample</button>
+    <p class="privacy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Your file stays on this device.</p>
+  </div>
+  <p id="problem" role="alert" hidden></p>
+  <div id="sky">
+    <canvas id="space" aria-hidden="true"></canvas>
+    <svg id="planet" viewBox="0 0 200 130" aria-hidden="true">
+      <defs>
+        <radialGradient id="dusk" cx=".27" cy=".15" r=".92"><stop stop-color="#b4b6ff"/><stop offset=".4" stop-color="#7a79bf"/><stop offset=".78" stop-color="#4b538d"/><stop offset="1" stop-color="#262e60"/></radialGradient>
+        <clipPath id="disc"><circle cx="100" cy="65" r="48"/></clipPath>
+      </defs>
+      <ellipse cx="100" cy="65" rx="92" ry="16" fill="none" stroke="#c0c3f8" stroke-width="6" opacity=".55"/>
+      <circle cx="100" cy="65" r="48" fill="url(#dusk)"/>
+      <g clip-path="url(#disc)" fill="none" stroke="#e8dbff" opacity=".16">
+        <path d="M45 32Q94 49 155 28" stroke-width="7"/><path d="M46 44Q99 58 161 37" stroke-width="2"/>
+        <path d="M44 87Q108 100 155 83" stroke-width="9"/>
+      </g>
+      <path d="M8 65a92 16 0 0 0 184 0" stroke="#d8cdff" fill="none" stroke-width="5" opacity=".8"/>
+      <path d="M3 65a97 21 0 0 0 194 0" stroke="#f5d9ff" fill="none" stroke-width="1" opacity=".65"/>
+    </svg>
+    <div id="horizon"></div><div id="halo" hidden></div>
+    <canvas id="model" tabindex="0" role="img" aria-label="Floating 3D robot. Use arrow keys to move, Home to center and Space to spin."></canvas>
+    <div id="drop" hidden>Drop your GLB here</div>
+    <div id="status" role="status">Opening the sample robot…</div>
+  </div>
+  <div class="line">
+    <div class="instructions">
+      <p class="hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 6 18 3.1-7.9L21 10 4 3Zm10 11 6 6"/></svg><span>Move or drag to guide <span id="guide">Pip</span>.</span></p>
+      <p class="hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11c0-3.2 4-5.5 9-5.5s9 2.3 9 5.5-4 5.5-9 5.5H5m4 4-4-4 4-4"/></svg><span>Click, tap or press <kbd>Space</kbd> to spin.</span></p>
+    </div>
+    <div class="tools">
+      <button type="button" id="pause" title="Pause motion" aria-label="Pause motion" disabled>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path id="pauseIcon" stroke-width="3" d="M8 5v14M16 5v14"/></svg>
+      </button>
+      <button type="button" id="spin" disabled>Spin <span id="friend">Pip</span></button>
+    </div>
+  </div>
+  <noscript>Open this file in a browser with JavaScript and WebGL 2 enabled.</noscript>
+</main>
+<script>
+"use strict";
+document.addEventListener("DOMContentLoaded", async () => {
+  const el = id => document.getElementById(id);
+  const sky = el("sky"), canvas = el("model"), status = el("status");
+  const picker = el("picker"), problem = el("problem"), halo = el("halo"), fileBar = el("fileBar");
+  const name = ROBOT_NAME.trim() || "Pip";
+  for (const id of ["name", "guide", "friend"]) el(id).textContent = name;
+  document.title = "Hello, " + name + "! · Bring it to life";
+  const turns = Math.max(1, Math.round(Number(SPINS_PER_CLICK) || 1));
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let paused = reducedMotion, gl, stage, camera, loader, sample, current, selecting = false;
+  let width, height, size, limitX, limitY, request = 0, last = 0, elapsed = 0;
+  let x=0, y=0, vx=0, vy=0, targetX=0, targetY=0, spin=1, drag=null;
+  const clamp = (v, limit=1) => Math.max(-limit, Math.min(limit, v));
+  const tau = 2*Math.PI;
+  const drawAgain = () => { if (!request) request=requestAnimationFrame(frame); };
+
+  // Draw the distant sky once per resize. Only the actual 3D model moves.
+  function drawStars(dpr) {
+    const bg = el("space");
+    const ctx = bg.getContext("2d");
+    bg.width=Math.round(width*dpr); bg.height=Math.round(height*dpr);
+    ctx.scale(dpr,dpr);
+    let seed=8293;
+    function rand(){ seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296; }
+    for(let i=0; i<width*height/2600; i++){
+      const a=rand()*width, b=rand()*height, r=rand();
+      ctx.fillStyle=i%5===0 ? "#80def3" : "#f5f4ff";
+      ctx.globalAlpha=.24+.62*rand();
+      ctx.beginPath();ctx.arc(a,b,.32+1.2*r*r,0,tau);ctx.fill();
+    }
+    for(const [u,v,r] of [[.16,.29,6],[.73,.67,5],[.34,.14,3],[.905,.77,4],[.21,.73,3.5],[.64,.28,3],[.085,.53,3]]){
+      ctx.save();ctx.translate(width*u,height*v);
+      ctx.globalAlpha=.95;ctx.fillStyle=r>4?"#ffe098":"#b8f2ff";
+      ctx.shadowBlur=9;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.moveTo(0,-r);
+      for(let i=0;i<4;i++){ctx.quadraticCurveTo(.13*r,-.13*r,r,0);ctx.rotate(Math.PI/2)}
+      ctx.fill();ctx.restore();
+    }
+  }
+  function resize() {
+    width = sky.clientWidth; height = sky.clientHeight;
+    const dpr = Math.min(2,window.devicePixelRatio || 1);
+    drawStars(dpr);
+    gl.setPixelRatio(dpr); gl.setSize(width,height,false);
+    Object.assign(camera, {left:-width/2,right:width/2,top:height/2,bottom:-height/2});
+    camera.updateProjectionMatrix();
+    size=Math.min(width*.56,height*.555);
+    limitX=width*.5-size*.55-9;
+    limitY=height*.5-size*.66-6;
+    halo.style.width=size*.63+"px";halo.style.height=size*.53+"px";
+    drawAgain();
+  }
+
+  // One spring steers the whole GLB. The bank depends on motion, not a skeleton.
+  function frame(now) {
+    request=0;
+    if(!current) return;
+    const dt=Math.min(.05,(now-last)*.001); last=now;
+    if(!paused){
+      elapsed+=dt;
+      for(let left=dt;left>0;left-=1/120){
+        const d=Math.min(1/120,left);
+        vx+=(118*(targetX-x)-18*vx)*d;
+        vy+=(118*(targetY-y)-18*vy)*d;
+        x+=d*vx; y+=d*vy;
+      }
+    }
+    // A deliberate spin still works with idle motion paused.
+    spin=Math.min(1,spin+dt/(1.12+.72*(turns-1)));
+    const ease=(1-Math.cos(Math.PI*spin))/2;
+    const lift=Math.sin(Math.PI*spin)**2;
+    const bob=reducedMotion ? 0 : Math.sin(elapsed*2.8)*.037;
+    const px=clamp(x)*limitX, py=clamp(y)*limitY+size*(bob+.085*lift);
+    current.position.set(px,py,0);current.scale.setScalar(size);
+    current.rotation.set(.065-.18*y, .48*x+tau*turns*ease, clamp(-vx*.031-x*.052,.22), "ZXY");
+    halo.style.transform="translate(-50%,-50%) translate("+px+"px,"+(-py+size*.49)+"px) scale("+(1+.28*lift+1.5*bob)+")";
+    gl.render(stage,camera);
+    if(!paused || spin<1)drawAgain();
+  }
+  function spinOnce(){
+    if(!current || spin<1) return;
+    spin=0;drawAgain();
+  }
+  function setPaused(value){
+    paused=value;
+    const label=paused?"Resume motion":"Pause motion";
+    el("pause").setAttribute("aria-label",label);
+    el("pause").title=label;
+    el("pauseIcon").setAttribute("d",paused?"M7 5 18 12 7 19Z":"M8 5v14M16 5v14");
+    drawAgain();
+  }
+  function aim(e){
+    const bounds=canvas.getBoundingClientRect();
+    targetX=clamp(2*(e.clientX-bounds.left)/bounds.width-1);
+    targetY=clamp(1-2*(e.clientY-bounds.top)/bounds.height);
+    if(paused && reducedMotion){
+      x=targetX;y=targetY;vx=vy=0;drawAgain();
+    }
+  }
+  canvas.addEventListener("pointerdown", e=>{
+    if(!e.isPrimary || e.button!==0)return;
+    canvas.setPointerCapture(e.pointerId);
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false}; aim(e);
+  });
+  canvas.addEventListener("pointermove", e=>{
+    if(!e.isPrimary)return;
+    if(drag && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;
+    if(e.pointerType==="mouse"||drag)aim(e);
+  });
+  canvas.addEventListener("pointerup", e=>{
+    if(drag?.id!==e.pointerId)return;
+    if(!drag.moved)spinOnce();
+    drag=null;
+  });
+  canvas.addEventListener("pointerleave",e=>{if(!drag && e.pointerType==="mouse")targetX=targetY=0});
+  canvas.addEventListener("pointercancel",()=>{drag=null;targetX=targetY=0});
+  document.addEventListener("keydown", e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey||!current)return;
+    if(e.code==="Space"){
+      if(e.target.closest("button,input"))return;
+      e.preventDefault();if(!e.repeat)spinOnce();return;
+    }
+    const d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+    if(d){targetX=clamp(targetX+.25*d[0]); targetY=clamp(targetY+.25*d[1]);}
+    else if(e.key==="Home")targetX=targetY=0;
+    else return;
+    if(paused){x=targetX;y=targetY;vx=vy=0;drawAgain()}
+    e.preventDefault();
+  });
+  el("spin").onclick=spinOnce;
+  el("pause").onclick=()=>setPaused(!paused);
+
+  // Accept embedded GLBs only. Nothing in this page contacts a remote server.
+  function bundledBytes(){
+    const binary=atob(el("sample").textContent.trim());
+    const bytes=new Uint8Array(binary.length);
+    for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+    return bytes.buffer;
+  }
+  function dispose(model){
+    const resources=new Set();
+    model.traverse(item=>{
+      if(!item.isMesh)return;
+      resources.add(item.geometry);
+      for(const material of [item.material].flat()){
+        for(const v of Object.values(material))if(v?.isTexture)resources.add(v);
+        resources.add(material);
+      }
+    });
+    for(const item of resources){item.dispose();if(item.isTexture)item.image?.close?.()}
+  }
+  async function readModel(bytes){
+    const head=new DataView(bytes);
+    if(bytes.byteLength<20 || head.getUint32(0,true)!==0x46546c67 ||
+       head.getUint32(4,true)!==2 || head.getUint32(8,true)!==bytes.byteLength)
+      throw Error("Expected binary glTF 2.0");
+    const {scene:root}=await loader.parseAsync(bytes,"");
+    const bounds=new Engine.Box3().setFromObject(root);
+    const dims=bounds.getSize(new Engine.Vector3());
+    const unit=Math.max(dims.x,dims.y,dims.z);
+    let visibleMeshes=0;
+    root.traverse(obj=>{if(obj.isMesh && obj.geometry.getAttribute("position")?.count>=3) visibleMeshes++});
+    if(!visibleMeshes || !(unit>0) || !Number.isFinite(unit)){
+      dispose(root);throw Error("No geometry");
+    }
+    const center=bounds.getCenter(new Engine.Vector3());
+    const normalized=new Engine.Group();
+    normalized.add(root);
+    normalized.position.copy(center).multiplyScalar(-1/unit);
+    normalized.scale.setScalar(1/unit);
+    const pivot=new Engine.Group();pivot.add(normalized);
+    return pivot;
+  }
+  function use(model, filename){
+    if(current && current!==model){
+      stage.remove(current);
+      if(current!==sample)dispose(current);
+    }
+    current=model;stage.add(current);
+    x=y=vx=vy=targetX=targetY=0;spin=1;elapsed=0;
+    el("source").textContent=filename || "Sample robot";
+    fileBar.dataset.state=filename ? "loaded" : "sample";
+    el("restore").hidden=!filename;
+    halo.hidden=false;problem.hidden=true;status.hidden=true;
+    drawAgain();
+  }
+  function busy(value){
+    selecting=value;
+    for(const id of ["open","restore","spin","pause"])el(id).disabled=value;
+  }
+  async function openFile(file){
+    if(!file||selecting||!sample)return;
+    busy(true);problem.hidden=true;fileBar.dataset.state="opening";
+    status.textContent="Opening your GLB…";status.hidden=false;
+    try{
+      if(!/\.glb$/i.test(file.name))throw Error("Wrong extension");
+      const candidate=await readModel(await file.arrayBuffer());
+      use(candidate,file.name);
+    }catch{
+      fileBar.dataset.state="error";
+      problem.textContent="That file couldn’t open. Choose the .glb from Meshy with its textures included.";
+      problem.hidden=false;
+    }finally{
+      status.hidden=true;busy(false);
+      canvas.focus({preventScroll:true});
+    }
+  }
+  el("open").onclick=()=>picker.click();
+  picker.onchange=()=>{const file=picker.files[0];picker.value="";openFile(file)};
+  el("restore").onclick=()=>{use(sample);canvas.focus({preventScroll:true})};
+  document.addEventListener("dragover", e=>{e.preventDefault();el("drop").hidden=!sample});
+  document.addEventListener("dragleave", e=>{if(!e.relatedTarget)el("drop").hidden=true});
+  document.addEventListener("drop", e=>{
+    e.preventDefault();el("drop").hidden=true;openFile(e.dataTransfer.files[0]);
+  });
+
+  try {
+    gl=new Engine.WebGLRenderer({canvas,antialias:true,alpha:true});
+    stage=new Engine.Scene();
+    camera=new Engine.OrthographicCamera(-1,1,1,-1,.1,4000);camera.position.z=2000;
+    stage.add(new Engine.HemisphereLight(0xf4fcff,0xffe4cc,2.08));
+    function light(x,y,z,color,intensity){
+      const lamp=new Engine.DirectionalLight(color,intensity);
+      lamp.position.set(x,y,z);stage.add(lamp);
+    }
+    light(-2,3,4,0xfff7ed,1.75);
+    light(3,1,1,0xdcefff,.6);
+    light(-1,2,-2,0xc6efff,2.5);
+    const manager=new Engine.LoadingManager();
+    manager.setURLModifier(url=>{
+      if(!url.startsWith("blob:")&&!url.startsWith("data:"))throw Error("Expected an embedded GLB");
+      return url;
+    });
+    loader=new Engine.GLTFLoader(manager);
+    sample=await readModel(bundledBytes());
+    resize(); use(sample); busy(false); setPaused(paused);
+    new ResizeObserver(resize).observe(sky);
+    canvas.addEventListener("webglcontextlost",e=>{
+      e.preventDefault();busy(true);status.textContent="The graphics connection paused. Reload this page if it doesn’t resume.";status.hidden=false;
+    });
+    canvas.addEventListener("webglcontextrestored",()=>{status.hidden=true;busy(false);resize()});
+  }catch(err){
+    console.error(err);
+    status.textContent="The 3D preview couldn’t start. Open the saved HTML file in a browser with WebGL 2, or try another browser.";
+    status.hidden=false;
+  }
+});
+
+
+</script>
+<!-- BUNDLE -->
+</body>
+</html>
