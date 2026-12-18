@@ -13,6 +13,12 @@ The models below were made with Meshy for these games. The game versions keep th
 
 [Model checksums](models.sha256) identify the exact GLBs in these projects. Verify them from the `starters` directory with `shasum -a 256 -c models.sha256` or `sha256sum -c models.sha256`.
 
+## Quickstart samples
+
+- [Pip’s illustration](quickstarts/assets/robot.png) was made with OpenAI’s image generator for Image to 3D. The [model render](quickstarts/assets/robot-3d.png) shows a Meshy result. The [spin preview](quickstarts/assets/robot-in-motion.gif) moves the whole model in a browser.
+- The [blue reference](quickstarts/assets/pip-blue.png) is an AI recoloring of Pip’s illustration made with OpenAI’s image generator. It is the input to Retexturing. The GLB for that exercise and the offline preview comes from [Pip’s Fuel Run](games/pips-fuel-run/assets/pip.glb).
+- [Recipe 09](../examples/09-image-to-animated-character/) supplies the [knight illustration](../examples/09-image-to-animated-character/input/concept-art.png), [model render](../examples/09-image-to-animated-character/assets/result.png) and [jump clip](../examples/09-image-to-animated-character/assets/jump.gif). See [the original run](../examples/09-image-to-animated-character/assets/SOURCES.md). It illustrates the motion. Each new generation can look different.
+
 ## Code and fonts
 
 The starter code uses the [cookbook MIT license](../LICENSE). Pip’s controls and loading code build on [recipe 13](../examples/13-image-to-threejs-character/). Each project includes a copy of the cookbook license and the applicable notices in `assets/`. Keep them with the source and any shared build.

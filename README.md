@@ -2,7 +2,11 @@
 
 > Browse [Meshy Cookbook](https://www.meshy.ai/developers/cookbook)
 
-Make a 3D asset with the [Meshy API](https://docs.meshy.ai/en/api/v2), [remix an offline game](starters/) or [give your coding agent a skill](skills/).
+Start with a [quickstart](starters/quickstarts/), make a 3D asset with the [Meshy API](https://docs.meshy.ai/en/api/v2), [remix an offline game](starters/) or [give your coding agent a skill](skills/).
+
+## Quickstart guides
+
+Use a coding agent to turn [an image](starters/quickstarts/image-to-3d.md) or [a description](starters/quickstarts/text-to-3d.md) into a robot, [rig and animate a knight](starters/quickstarts/rigging-and-animation.md) or [retexture a game model](starters/quickstarts/retexturing.md). Each guide includes a free check and shows the price before you generate anything. [Get the samples and connect your tools](starters/quickstarts/).
 
 ## API recipes
 
