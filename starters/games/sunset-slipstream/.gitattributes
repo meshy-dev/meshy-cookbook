@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.glb binary
+*.woff2 binary
+*.jpg binary
+Play.html text eol=lf -diff linguist-generated=true

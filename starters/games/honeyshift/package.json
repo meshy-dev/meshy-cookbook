@@ -1,0 +1,19 @@
+{
+  "name": "honeyshift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Solve a six-direction nectar puzzle in a midnight hive.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "cd test && node --test",
+    "check": "npm test && node scripts/build.mjs --check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7",
+    "three": "0.185.1"
+  }
+}

@@ -1,0 +1,20 @@
+[
+  ".gitattributes",
+  ".gitignore",
+  "scripts/build.mjs",
+  "assets/COOKBOOK-LICENSE.txt",
+  "assets/NUNITO-OFL.txt",
+  "assets/THREE-LICENSE.txt",
+  "assets/hero.glb",
+  "assets/nunito.woff2",
+  "src/arena.js",
+  "src/audio.js",
+  "src/main.js",
+  "src/models.js",
+  "src/settings.js",
+  "src/shell.html",
+  "src/stage.js",
+  "src/style.css",
+  "src/world.js",
+  "test/arena.test.mjs"
+]

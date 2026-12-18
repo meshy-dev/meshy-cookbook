@@ -33,6 +33,9 @@ class PublishingTests(unittest.TestCase):
                 target = self.root / path.relative_to(self.source)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, target)
+        # Recipe 13 links to the games index, which stays in the repository.
+        (self.root / "starters").mkdir()
+        shutil.copyfile(self.source / "starters/README.md", self.root / "starters/README.md")
         (self.root / "README.md").write_text("# Fixture\n")
         (self.root / ".gitignore").write_text(".env\noutput/\nnode_modules/\ndist/\n")
         self.directory = self.root / "examples/01-image-to-3d-character"
@@ -127,6 +130,18 @@ class PublishingTests(unittest.TestCase):
         self.change_metadata(lambda data: data["site"].update(slug="generate-3d-character", topics=["Image to 3d"]))
         with self.assertRaisesRegex(publish.ValidationError, "use one spelling per topic"):
             publish.load_recipes(self.root)
+
+    def test_game_index_link_points_to_github_and_keeps_games_out_of_site(self):
+        catalog = publish.build(self.root, self.output)
+        recipe = next(r for r in catalog["recipes"] if r["slug"] == "image-to-threejs-character")
+        index = "starters/README.md"
+        link = next(item for item in recipe["resolved_links"] if item["source_path"] == index)
+        self.assertEqual(link["repository_url"], f"{publish.REPOSITORY}/blob/main/{index}")
+        self.assertFalse((self.output / "starters").exists())
+        with zipfile.ZipFile(self.output / recipe["download"]) as bundle:
+            self.assertFalse(any(name.startswith("starters/") for name in bundle.namelist()))
+            article = bundle.read(f'{recipe["source_directory"]}/README.md').decode()
+            self.assertIn(link["repository_url"], article)
 
     def test_web_files_ship_in_the_zip_but_not_the_site_export(self):
         web = self.directory / "web"

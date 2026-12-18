@@ -1,0 +1,14 @@
+{
+  "name": "pips-fuel-run",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "An offline Three.js arcade game featuring the Meshy quickstart robot and rocket.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "cd test && node --test",
+    "check": "npm test && node scripts/build.mjs --check"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": { "esbuild": "0.27.7", "three": "0.185.1" }
+}

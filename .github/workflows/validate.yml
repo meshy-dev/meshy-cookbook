@@ -46,3 +46,26 @@ jobs:
           name: cookbook-content
           path: dist/
           if-no-files-found: error
+
+  game-starters:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: starters/games/*/package-lock.json
+      - name: Build and test the standalone games
+        run: python starters/tools/package.py
+      - name: Save game downloads for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-starters
+          path: starters/dist/games/
+          if-no-files-found: error

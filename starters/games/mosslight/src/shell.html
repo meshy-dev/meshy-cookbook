@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#b4e5cf">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src data: blob:; base-uri 'none';">
+  <link rel="icon" href="data:,">
+  <title>Mosslight · A garden puzzle</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="seedling" viewBox="0 0 54 57">
+      <path d="M25 35C12 31 8 29 5 17c12-1 19 3 20 18" fill="#65aa53"/>
+      <path d="M27 30Q24 19 38 11" stroke="#336743" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M26 21Q26 2 50 4Q48 24 26 21" fill="#7ab744"/>
+      <path d="M26 21Q29 12 49 5Q46 22 26 21" fill="#4ba762"/>
+      <path d="M25 24Q42 25 42 39A16 15 0 0 1 10 39Q10 29 25 24" fill="#e48324"/>
+      <path d="M25 24Q40 24 41 37A15 12 0 0 1 11 37Q11 28 25 24" fill="#ffb42c"/>
+      <path d="M16 37Q17 32 22 30" stroke="#fff6a8" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M46 19Q48 28 54 28Q48 29 46 37Q45 29 39 28Q45 27 46 19" fill="#fff5af"/>
+    </symbol>
+    <symbol id="audio-on" viewBox="0 0 24 24">
+      <path d="M11 4 5 9H2v6h3l6 5zM15 8q4 4 0 8M18 5q7 7 0 14"/>
+    </symbol>
+    <symbol id="audio-off" viewBox="0 0 24 24">
+      <path d="M11 4 5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6"/>
+    </symbol>
+    <symbol id="question" viewBox="0 0 24 24">
+      <path d="M7 8c0-7 11-7 10 0-.6 4-5 3-5 7m0 4v.4" stroke-width="3"/>
+    </symbol>
+    <symbol id="undo-symbol" viewBox="0 0 24 24">
+      <path d="M4 10h10a6 6 0 0 1 0 12h-3M9 4l-6 6 6 6"/>
+    </symbol>
+    <symbol id="reset-symbol" viewBox="0 0 24 24">
+      <path d="M4 5v6h6M4 11a8.5 8.5 0 1 1 2 7"/>
+    </symbol>
+    <symbol id="hint-symbol" viewBox="0 0 24 24">
+      <path d="M9 17C9 13 5 13 5 9A7 7 0 0 1 19 9c0 4-4 4-4 8zm1 4h4M12 17v-6l-2-2m2 2 2-2"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M12 20V4M4 12l8-8 8 8" stroke-width="3"/>
+    </symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke-width="3"/></symbol>
+    <symbol id="bloom" viewBox="0 0 24 24">
+      <path d="M12 6C7-3 0 6 6 10c-10 1-4 12 2 7-2 9 11 9 8 0 9 5 11-7 2-7 7-5-3-13-6-4Z"
+        fill="#ff9570" stroke="#c34228" stroke-width="1.3"/>
+      <circle cx="12" cy="12" r="4" fill="#ffdb4f" stroke="#e37b31" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="steps" viewBox="0 0 24 24">
+      <g fill="currentColor" stroke="none">
+        <path d="M14 11C10 1 20-4 21 7l-.4 4zm0 2h6l-1 2c-1 3-5 2-5 0zM4 17C0 7 10 2 11 13l-.4 4zm0 2h6l-1 2c-1 3-5 2-5 0z"/>
+      </g>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <main>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <canvas id="board" aria-label="Floating garden. Move with arrow keys or W A S D. Press H for a hint." tabindex="0"></canvas>
+    <div id="frame" aria-hidden="true"></div>
+
+    <header>
+      <h1><svg aria-hidden="true"><use href="#seedling"/></svg>Mosslight</h1>
+      <div class="utilities">
+        <button id="audio" aria-label="Mute sound" title="Mute sound (M)"><svg><use href="#audio-on"/></svg></button>
+        <button id="help" aria-label="How to play" title="How to play (?)"><svg><use href="#question"/></svg></button>
+      </div>
+    </header>
+    <section class="level" aria-label="Garden and score">
+      <button id="choose" aria-haspopup="dialog" title="Choose a garden">
+        <span id="number"></span>
+        <strong><span id="name"></span><svg><use href="#chevron"/></svg></strong>
+      </button>
+      <div class="scores">
+        <span><svg aria-hidden="true"><use href="#bloom"/></svg><span id="flowers"></span><span class="sr"> blooms</span></span>
+        <span><svg aria-hidden="true"><use href="#steps"/></svg><span id="moves"></span></span>
+      </div>
+    </section>
+
+    <div class="directions" role="group" aria-label="Move one tile">
+      <button data-move="up" aria-label="Move up, toward the upper right" title="Up (W)">
+        <svg><use href="#arrow"/></svg><span>W</span>
+      </button>
+      <button data-move="right" aria-label="Move right, toward the lower right" title="Right (D)">
+        <svg><use href="#arrow"/></svg><span>D</span>
+      </button>
+      <button data-move="down" aria-label="Move down, toward the lower left" title="Down (S)">
+        <svg><use href="#arrow"/></svg><span>S</span>
+      </button>
+      <button data-move="left" aria-label="Move left, toward the upper left" title="Left (A)">
+        <svg><use href="#arrow"/></svg><span>A</span>
+      </button>
+    </div>
+    <div class="tools" role="group" aria-label="Puzzle tools">
+      <button id="undo" title="Undo (Z)" disabled><svg><use href="#undo-symbol"/></svg>Undo</button>
+      <button id="reset" title="Reset this garden (R)"><svg><use href="#reset-symbol"/></svg>Reset</button>
+      <button id="hint" title="Hint (H)"><svg><use href="#hint-symbol"/></svg>Hint</button>
+    </div>
+    <div id="guide">
+      <div id="instruction" role="status">Growing the garden…</div>
+      <div id="controls">Tap a tile or use the arrow keys</div>
+      <button id="next" hidden>Next garden</button>
+    </div>
+    <p id="description" class="sr" aria-live="polite"></p>
+  </main>
+  <div id="error" role="alert" hidden>
+    The garden couldn’t load. Open Play.html in a browser with WebGL 2 and hardware acceleration.
+    If you changed the model, check assets/hero.glb and rebuild.
+  </div>
+
+  <dialog id="how" aria-labelledby="how-title">
+    <button class="close" aria-label="Close help"><svg><use href="#close"/></svg></button>
+    <h2 id="how-title">How to play</h2>
+    <p><b>Push every seed onto a glowing ring.</b> Each one grows into a flower that stays put.</p>
+    <p>Tap a clear tile to walk there. Stand beside a seed and tap it to push. You can also swipe, use the corner arrows or press <b>W A S D</b> or the arrow keys.</p>
+    <p>You can push one seed at a time. You can’t pull it. If you get stuck, use <b>Undo</b> or <b>Hint</b>.</p>
+    <p class="shortcuts"><b>Z</b> Undo &nbsp; <b>R</b> Reset &nbsp; <b>H</b> Hint &nbsp; <b>M</b> Sound</p>
+  </dialog>
+  <dialog id="picker" aria-labelledby="picker-title">
+    <button class="close" aria-label="Close garden list"><svg><use href="#close"/></svg></button>
+    <h2 id="picker-title">Choose a garden</h2>
+    <div id="levels"></div>
+    <p class="fine">Switching gardens resets the current puzzle.</p>
+  </dialog>
+  <script>/*GAME*/</script>
+  <!--LICENSES-->
+</body>
+</html>
