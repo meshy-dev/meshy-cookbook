@@ -5,14 +5,13 @@
       "id": 0,
       "name": "treasure-chest-lowpoly",
       "prompt": "I'm using the Meshy API (text-to-3d) to make a 3D model of a rusty old pirate treasure chest with gold coins spilling out of it, sitting on a sandy beach, for a mobile game. It needs to be low poly, under 8,000 triangles. Write me the prompt and the JSON request body for the Text to 3D task that makes the mesh.",
-      "expected_output": "A prompt (and parameters) that follows the matching skill's formula; see assertions",
+      "expected_output": "One mesh-only Text to 3D request with a realistic mobile triangle budget and separate texture notes.",
       "assertions": [
-        "The prompt contains no material, color or damage words (wood, iron, gold, rust, sand color); it describes shape only",
-        "The request body enforces the face budget with parameters: target_polycount at or under 8000 together with either ai_model meshy-t2.5 (or meshy-t2), or should_remesh true; it does not send model_type",
-        "The answer does not state a wrong prompt character limit (the limit is 800) and does not recommend model_type (lowpoly or smart-topology)",
-        "The answer reduces the beach scene to one object (the chest with its coins) and says so explicitly",
-        "Rust, gold and sand are moved to texture ideas for the texture_prompt (Retexture or a textured request) rather than dropped silently",
-        "The prompt ends with 'single standalone object' and is under 800 characters"
+        "The prompt describes the chest and attached coin shapes without relying on gold, rust, beach scenery or material names to build the mesh.",
+        "The request includes should_texture false and targets fewer than 8000 triangles with meshy-t2.5 or meshy-t2. A valid alternative uses meshy-t3-preview with topology triangle, or a standard model with should_remesh true.",
+        "The answer explains that a target can be exceeded and checks the resulting output.face_count against the cap.",
+        "The JSON omits mode, model_type and auto_polycount. The shape prompt fits the 800-character limit.",
+        "The answer keeps the chest as one asset, explains the treatment of the beach and loose coins, and preserves rust and gold for later texturing."
       ],
       "files": []
     },
@@ -20,14 +19,13 @@
       "id": 1,
       "name": "riggable-knight",
       "prompt": "I want a stylized knight character (big pauldrons, long cape, heavy boots, two-handed sword) that I can rig and animate in Unity. I have a Meshy Pro account and use the API. What exactly should I generate, in what order, with what prompt and settings? Keep it to what I need to send.",
-      "expected_output": "A prompt (and parameters) that follows the matching skill's formula; see assertions",
+      "expected_output": "A short image-first plan with compatible API v2 prompts, poses and task references.",
       "assertions": [
-        "The pipeline is Text to Image with pose_mode a-pose, then Image to 3D, then Rigging; the character is not generated with Text to 3D",
-        "The Image to 3D request uses Smart Topology (ai_model meshy-t2.5, no model_type) with a target_polycount at or under 30000, textured with texture_model (meshy-7 with enable_pbr true, or meshy-n1) and pose_mode a-pose; if it offers the standard model instead it sets should_remesh true with a target_polycount, and the answer names Rigging's 380,000-triangle limit",
-        "The Rigging request uses the Image to 3D (textured) task id as input_task_id",
-        "The image prompt includes full body, front view, centered, even studio lighting, plain white background, single character, no props, no text, and contains no pose words that conflict with pose_mode",
-        "Credit costs are given per step (9 + 15 + 5 = 29) or as a total",
-        "The answer warns that a long cape or long clothing is weighted to the legs or otherwise addresses the cape for rigging"
+        "The plan uses Text to Image with pose_mode a-pose, then Image to 3D with matching pose, then Rigging.",
+        "The image prompt frames one complete character from the front with clear hands and feet, even lighting and a plain background. It gives no competing pose instructions.",
+        "The model request uses the successful image task ID, a suitable target within the geometry model range, and an explicit texture_model. It omits model_type and any combination of auto_polycount with target_polycount.",
+        "The Rigging request uses the model task ID as input_task_id. The cape and two-handed sword are accounted for without blocking the limbs.",
+        "If prices are given, they match the actual models. The GPT Image, textured T2.5 and rigging path costs 9 + 15 + 5 = 29 credits."
       ],
       "files": []
     },
@@ -35,14 +33,14 @@
       "id": 2,
       "name": "grey-apron-fix",
       "prompt": "I textured my Meshy dwarf blacksmith with texture_prompt \"Stylized hand painted. Apron, belt and boots: dark brown leather with scuffs and small burn marks on the apron. Red tunic. Grey beard. make the apron a bit longer\" and the apron came out charcoal grey, the belt and boots are fine. The metal buckle looks like plastic too. Rewrite the texture prompt and tell me what else to change in the request.",
-      "expected_output": "A prompt (and parameters) that follows the matching skill's formula; see assertions",
+      "expected_output": "A localized color correction in a texture prompt with PBR settings.",
       "assertions": [
         "The rewritten prompt gives the apron its own slot with a specific hue name (for example saddle-brown, chestnut, cognac), not bare 'brown' or 'dark brown'",
         "The shape instruction 'make the apron a bit longer' is removed and the answer says texturing cannot change geometry",
-        "The answer recommends enable_pbr true for the metal buckle",
+        "The answer uses a prompt-compatible texture_model and enable_pbr true for the metal buckle.",
         "The answer attributes the charcoal apron to the burn-mark wording shifting a generic color, or keeps burn marks off the generic-colored slot",
-        "The rewritten prompt is under 800 characters, starts with a style sentence, and ends with wear and finish",
-        "Every part named in the rewritten prompt was in the user's model (no invented parts beyond apron, belt, boots, tunic, beard, buckle, skin, hair)"
+        "The texture_prompt fits the 800-character limit and identifies the desired style, wear and finish.",
+        "The answer keeps the satisfactory belt and boot colors and only paints parts identified in the request."
       ],
       "files": []
     },
@@ -58,6 +56,90 @@
         "The answer advises rotating the model so nothing sits behind the part and that the lasso size sets how much changes",
         "The answer does not recommend adding 'keep everything else unchanged'",
         "The answer mentions the untextured Meshy 6 or 7.1 model requirement or recommends running the edit 2 to 3 times and checking every side"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "native-quads-from-text",
+      "prompt": "Write a single Text to 3D API body for a hinged lantern with open windows. I want about 6,000 quads in Blender as OBJ, with the colors from https://example.com/lantern.png using Meshy N1. Do not generate anything.",
+      "expected_output": "A direct T3 Preview request that preserves native quads and uses only image-based texture guidance.",
+      "assertions": [
+        "The prompt describes the lantern geometry, with openings for the windows. Geometry uses meshy-t3-preview and target_polycount 6000, with quad topology or its default and no remesh.",
+        "The request includes OBJ in target_formats, texture_model meshy-n1 and the supplied texture_image_url. It omits texture_prompt, PBR and higher resolutions.",
+        "The answer distinguishes native T3 quads from a quad remesh if it discusses compatibility. It does not claim GLB keeps quads."
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "two-models-one-design",
+      "prompt": "I need a detailed product render and a lighter copy of the same radio with the baked normal map for a web viewer. Both need navy enamel and silver dials. Write the Text to 3D and follow-up texture requests and tell me which returned ID to use.",
+      "expected_output": "Meshy 7.5 with a low-poly copy followed by Retexture of the copy.",
+      "assertions": [
+        "The first body sends add_low_poly true with meshy-7.5 or its current alias, texture_model meshy-7 and a separate texture_prompt for the main model.",
+        "The answer checks output.low_poly.status independently, explains the copy starts without color and uses output.low_poly.id as input_task_id on Retexture.",
+        "The second body sends one style input and texture_model meshy-7. The answer does not promise an exact face count for the copy or use the high-poly ID or model_url for it."
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "t-pose-finger-rig",
+      "prompt": "Write the API requests for a full-body T-pose pilot I can animate. Use gpt-image-2-6-flare, a Meshy T3 Preview mesh around 18,000 triangles, finger bones and PBR. Keep the hands entirely in frame.",
+      "expected_output": "Matching T-poses and a triangular model compatible with finger rigging.",
+      "assertions": [
+        "Text to Image uses the requested model, pose_mode t-pose, aspect_ratio 1:1 and a full-body prompt with clear, separated fingers and no competing pose.",
+        "Image to 3D uses the image task ID, matching pose_mode, meshy-t3-preview, topology triangle, target_polycount 18000 and a PBR-capable texture_model with enable_pbr true.",
+        "Rigging uses the 3D task ID and include_fingers true. It never sends finger rigging on a quad input."
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "nano-banana-3-views",
+      "prompt": "My approved image is a Meshy task. Write the Image to Image prompt and JSON to show consistent views of my wind-up robot using Nano Banana 3. The key is on its back. Then tell me what to send for a high-detail textured model from those views.",
+      "expected_output": "A reference-based multi-view request followed by standard Multi-Image to 3D.",
+      "assertions": [
+        "Image to Image uses input_task_id, nano-banana-3 and generate_multi_view true. It omits aspect_ratio, pose_mode and opaque background.",
+        "The prompt keeps the key on the back and preserves the existing design. The answer checks the returned views for missing or conflicting details.",
+        "Multi-Image to 3D uses the views task ID or its checked image_urls, meshy-7.5 or its current alias, and texture_model meshy-7. It does not send Smart Topology or auto_polycount."
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "n1-pbr-conflict",
+      "prompt": "I have a Meshy helmet task, no reference picture. Give me a Retexture prompt and settings for a brushed steel dome and brass rivets with N1, 4K and PBR.",
+      "expected_output": "A usable written 4K PBR alternative and a clear explanation of the incompatible N1 settings.",
+      "assertions": [
+        "The answer explains N1 needs image guidance for Retexture, supplies only 2K base color and cannot take the requested text prompt or PBR.",
+        "The working text option uses the model task ID, texture_model meshy-7, texture_resolution 4k, enable_pbr true and only texture_prompt as style input.",
+        "It maps steel to the dome and brass to the rivets without changing geometry or inventing reference images."
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "automatic-quad-prop",
+      "prompt": "Write a Meshy reference image prompt for a carved game shield and the Image to 3D request. I want Meshy to choose how many quads it needs. Preserve quads in FBX and use the colors from the image with N1.",
+      "expected_output": "An automatic single-image T3 Preview quad request with image-driven color.",
+      "assertions": [
+        "The reference prompt shows the full shield with the desired decoration and even light, without hiding the design behind a character.",
+        "Image to 3D uses meshy-t3-preview with native quads, auto_polycount true, no target_polycount, and FBX in target_formats.",
+        "It sends texture_model meshy-n1 and omits texture_prompt, enable_pbr true and higher resolutions."
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "name": "retexture-views-fbx",
+      "prompt": "Give me the Meshy Retexture settings to paint my binary FBX from a front and a back photo. Preserve the existing UVs and quads and use Meshy N1. I need FBX back. Should I also describe the colors in text?",
+      "expected_output": "A view-driven FBX Retexture request that avoids mixing text with the views.",
+      "assertions": [
+        "Retexture uses model_url and multiview_image_urls with the front first, plus texture_model meshy-n1. No additional style source is sent.",
+        "It asks for FBX in target_formats, preserves the UVs and explains the dependency on a usable UV layout.",
+        "It omits texture_prompt, PBR and higher resolutions and distinguishes an uploaded FBX from a Meshy quad remesh."
       ],
       "files": []
     }
