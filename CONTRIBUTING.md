@@ -43,6 +43,7 @@ Contributions are released under this repository's [MIT License](LICENSE).
 - `agent/` holds the prompts and MCP client configurations of an agent recipe, one a coding agent carries out with the Meshy CLI and no code, such as [cookbook 15](examples/15-text-to-unreal-asset/). An agent recipe has no `python/` or `typescript/`; see the `agent` block in [scripts/README.md](scripts/README.md).
 - `app/` holds an application recipe's whole app, such as the Next.js web app of [cookbook 17](examples/17-character-studio/), with its own `package.json`, `.env.example`, tests and an `AGENTS.md` for coding agents. It appears under the site's **Applications** topic and has no `python/` or `typescript/`; see the `app` block in [scripts/README.md](scripts/README.md). Its `check` script runs in CI with `npm run check`, so keep its tests offline.
 - `shared/` contains the small HTTP, polling, and download clients. Keep workflow decisions in each example.
+- [`starters/games/`](starters/) holds independent offline games. See [Game starters](#game-starters) for their checks.
 - `skills/<name>/` holds self-contained agent skills, which are separate from the recipes; see [Agent skills](#agent-skills).
 
 Use an existing recipe as the starting point. Give a new recipe a unique slug and meaningful title; folder numbering only suggests a reading order. Fill in its `site` block too (page URL, description, topics, and a short search name): the cookbook site builds the recipe's page and catalog entry from it. Follow the metadata schema and export contract in [scripts/README.md](scripts/README.md).
@@ -89,6 +90,22 @@ Live smoke tests are separate: state the cost and obtain approval before running
 Open one pull request containing the tutorial, both implementations, metadata, and preview changes. Check the generated catalog and article assets together. Review relative links and the complete example ZIP, including its shared client and inputs.
 
 The website should build from a reviewed commit and retain the export's source provenance. Preview builds can use a dirty working tree, which is identified in the export. Keep tutorial content in this repository; the website owns navigation, presentation, language tabs, and viewers. An application recipe keeps its whole app in `app/`; an app too large for that can live in its own repository and be linked from a cookbook recipe.
+
+## Game starters
+
+A [game starter](starters/) is a standalone, editable browser game with a Meshy model.
+Keep each project in `starters/games/<slug>/` with its own npm lockfile. Include a
+screenshot, controls, a prompt, a first edit and tests for a complete round. Use
+only assets you can redistribute. Credit the sources in the build guide, retain
+the notices in `assets/` and record the models in [SOURCES.md](starters/SOURCES.md)
+and [models.sha256](starters/models.sha256).
+
+Update [games.json](starters/games.json), the [index](starters/README.md) and the
+project’s `scripts/starter.json` file list together. From the game folder, run
+`npm ci`, `npm run build` and `npm run check`. Open `Play.html` offline, play with
+keyboard and touch controls, try a restart and test the first edit in a fresh copy.
+Follow the [packaging guide](starters/tools/README.md) to check all projects and
+prepare downloads. Keep built games and ZIPs out of Git and the recipe export.
 
 ## Agent skills
 

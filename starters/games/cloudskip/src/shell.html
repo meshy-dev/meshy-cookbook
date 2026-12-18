@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src data: blob:;">
+  <title>Cloudskip</title>
+  <link rel="icon" href="data:,">
+  <style>/*STYLE*/</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="symbols">
+  <defs>
+    <symbol id="bell" viewBox="0 0 24 24">
+      <path d="M5 12c0-5 2-8 7-8s7 3 7 8c0 3 2.5 3.5 2.5 6h-19C2.5 15.5 5 15 5 12zM10 3q2-3 4 0M9.5 20a3 3 0 0 0 5 0"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 24 24">
+      <path d="m12 1 3.2 6.8 7.5 1-5.5 5.5 1.4 7.4-6.6-3.4-6.6 3.4 1.4-7.4-5.5-5.5 7.5-1Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  </defs>
+</svg>
+<main id="game" tabindex="-1" aria-label="Cloudskip, a side-scrolling platform game">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="world" aria-label="Jump to the right across the floating islands. Ring each bell to set a checkpoint."></canvas>
+  <header>
+    <h1>Cloud<span>skip</span></h1>
+    <div id="counters">
+      <div class="score"><svg aria-hidden="true"><use href="#bell"/></svg><span id="bells" aria-label="Bells"></span></div>
+      <div class="score"><svg aria-hidden="true"><use href="#star"/></svg><span id="stars" aria-label="Stars"></span></div>
+    </div>
+    <div class="actions">
+      <button id="audio" aria-label="Sound" aria-pressed="true" title="Toggle sound (M)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+          <path id="on" d="M16 9q3 3 0 6m3-10q6 7 0 14"/>
+          <path id="off" d="m16 9 6 6m0-6-6 6"/>
+        </svg>
+      </button>
+      <button id="pause" aria-label="Pause" title="Pause (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12m8-12v12" stroke-width="4.8"/></svg></button>
+    </div>
+  </header>
+  <p id="hint" role="status">Loading the sky…</p>
+  <div id="keys">
+    <div class="move">
+      <button id="left" class="pad" aria-label="Move left"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button id="right" class="pad" aria-label="Move right"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <span class="legend">Move</span>
+    <button id="jump" class="pad" aria-label="Jump">
+      <span class="legend">Space</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
+    <span class="legend">Jump</span>
+  </div>
+</main>
+<dialog id="menu" aria-labelledby="title">
+  <form method="dialog">
+    <h2 id="title">Paused</h2>
+    <p id="message"></p>
+    <button id="resume" value="resume">Keep playing</button>
+    <button id="restart" value="restart">Restart</button>
+  </form>
+</dialog>
+<div id="error" hidden role="alert"></div>
+<!--LICENSES-->
+<script>/*GAME*/</script>
+</body>
+</html>

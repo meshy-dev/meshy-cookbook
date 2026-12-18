@@ -32,6 +32,8 @@ To get there, you'll:
 
 These are recorded sample costs and timings, not guarantees. Your generated result will vary. [Check current API pricing](https://docs.meshy.ai/en/api/pricing) before you run it.
 
+Want to play first? [Pick a Three.js game starter](../../starters/README.md) and try it offline with a sample Meshy model. Playing requires no account, key or credits.
+
 ## Before you start
 
 You need three things. None of them involves writing code.

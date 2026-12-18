@@ -1,0 +1,22 @@
+[
+  ".gitattributes",
+  ".gitignore",
+  "scripts/build.mjs",
+  "assets/COOKBOOK-LICENSE.txt",
+  "assets/NUNITO-OFL.txt",
+  "assets/THREE-LICENSE.txt",
+  "assets/hero.glb",
+  "assets/nunito.woff2",
+  "src/audio.js",
+  "src/course.js",
+  "src/effects.js",
+  "src/highway.js",
+  "src/main.js",
+  "src/markers.js",
+  "src/race.js",
+  "src/shell.html",
+  "src/sky.js",
+  "src/style.css",
+  "src/world.js",
+  "test/race.test.mjs"
+]

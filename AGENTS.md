@@ -1,6 +1,10 @@
 # Using the Meshy cookbook
 
-Pick the recipe that matches the user's input and outcome, then read its README, the
+For a playable browser game or a remix, start with [Game starters](starters/README.md)
+and [the game instructions](starters/AGENTS.md). These projects use bundled assets
+and require no Meshy credentials or live calls.
+
+For an API workflow, pick the recipe that matches the user's input and outcome, then read its README, the
 selected language's `main` file, and the shared client it imports.
 
 | Input / outcome | Recipe |

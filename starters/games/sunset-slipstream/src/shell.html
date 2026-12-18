@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#321d52">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src data: blob:; base-uri 'none';">
+  <link rel="icon" href="data:,">
+  <title>Sunset Slipstream</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+  <main id="game" data-phase="ready">
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="volume" viewBox="0 0 24 24"><path d="M3 8h4l5-4v16l-5-4H3Z"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M3 8h4l5-4v16l-5-4H3ZM16 9l6 6m0-6-6 6"/></symbol>
+      <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-8-8 8 8-8 8"/></symbol>
+      <symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V3h15v12H4"/><path d="M4 5h5m5 0h5m-10 4h5m-10 4h5m5 0h5" stroke-width="4" stroke-linecap="butt"/></symbol>
+      <symbol id="gateIcon" viewBox="0 0 24 24"><path d="M2 21V9l5-5h10l5 5v12M9 17l3-3 3 3m-6-5 3-3 3 3"/></symbol>
+    </svg>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <canvas id="stage" tabindex="-1" aria-label="Hover car chase camera. Steer with the left and right arrow keys, A and D, or drag sideways. Press Escape to pause."></canvas>
+    <canvas id="effects" aria-hidden="true"></canvas>
+    <div id="rush" aria-hidden="true"></div>
+    <h1 id="title"><span>Sunset</span><strong>Slipstream</strong></h1>
+    <nav aria-label="Race controls">
+      <button id="sound" aria-label="Mute sound"><svg aria-hidden="true"><use href="#volume"/></svg></button>
+      <button id="pause" aria-label="Pause race" title="Pause (Esc)" hidden><svg aria-hidden="true"><use href="#pauseIcon"/></svg></button>
+    </nav>
+    <section id="hud" aria-label="Race status" hidden>
+      <div class="progress">
+        <div class="timer" id="time">0:00.00</div>
+        <div class="track"><i id="distance"></i></div>
+        <svg aria-hidden="true"><use href="#flag"/></svg>
+      </div>
+      <div class="speed">
+        <b id="speed">0</b> <small>km/h</small>
+        <div class="gauge"><i id="needle"></i></div>
+      </div>
+      <div class="gates"><svg aria-hidden="true"><use href="#gateIcon"/></svg><b id="count">0</b> <small id="goal"> / <span class="target">8</span> gates</small><div id="scoreboard"></div></div>
+      <div id="feedback" role="status" hidden></div>
+      <div id="steering" aria-label="Steer">
+        <button id="left" aria-label="Steer left"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button id="right" aria-label="Steer right"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section id="start">
+      <p>Hit <strong><span class="target">8</span> teal gates</strong> before the finish.</p>
+      <button class="action" id="go" disabled><span>Loading</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <div class="hint"><span class="keys"><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd></span><span class="drag">Drag left or right</span> to steer</div>
+    </section>
+    <section id="overlay" role="dialog" aria-modal="true" aria-labelledby="headline" hidden>
+      <div class="card">
+        <h2 id="headline"></h2>
+        <p id="summary"></p>
+        <p id="best" hidden></p>
+        <button class="action" id="resume"><span>Resume</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="secondary" id="again">Restart race</button>
+      </div>
+    </section>
+    <p id="error" role="alert" hidden></p>
+    <noscript>Enable JavaScript in a WebGL 2 browser to race.</noscript>
+  </main>
+  <script>/*GAME*/</script>
+  <!--LICENSES-->
+</body>
+</html>

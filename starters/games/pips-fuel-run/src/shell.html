@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Pip’s Fuel Run</title>
+<link rel="icon" href="data:,">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.7"/><rect x="14" y="4" width="5" height="16" rx="1.7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 5Q6 2 9 4L21 11Q23 12 21 13L9 20Q6 22 6 19Z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M2 9q0-1 1-1h4l5-4q1-1 1 1v14q0 2-1 1l-5-4H3q-1 0-1-1Z"/><path class="stroke" d="M16.5 8.5Q20 12 16.5 15.5M19 5Q26 12 19 19"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="M2 9q0-1 1-1h4l5-4q1-1 1 1v14q0 2-1 1l-5-4H3q-1 0-1-1Z"/><path class="stroke" d="m16.5 9 5 6m0-6-5 6"/></symbol>
+  <symbol id="i-robot" viewBox="0 0 24 24"><g class="stroke"><rect x="3.5" y="7" width="17" height="13" rx="5"/><path d="M12 7V4M1 12v3m22-3v3M9 12v2m6-2v2"/></g><circle cx="12" cy="3" r="2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g class="stroke"><circle cx="12" cy="13.5" r="8.2"/><path d="M10 2h4M12 2v2.8M19.5 5l1 1M12 9v4.5l3.5 2"/></g></symbol>
+  <symbol id="i-cell" viewBox="0 0 30 40"><path d="M11 1h8q2 0 2 2v2h3q3 0 3 3v26q0 4-4 4H7q-4 0-4-4V8q0-3 3-3h3V3q0-2 2-2Z" fill="currentColor"/><path d="M6 11h18v20H6z" fill="var(--cellcore)"/><path d="m16 12-7 11h5l-1 7 8-11h-5l2-7z" fill="var(--bolt)"/></symbol>
+  <symbol id="i-boost" viewBox="0 0 32 25"><path d="m4 3 6.8 9L2 22h8.6l8.6-10-7-9Zm13 0 6.5 9L15 22h8l8.9-10-7-9Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 32 32"><path d="M14.1 3.1q1.9-3.9 3.8 0l3.4 7 7.6 1.1q4.3.6 1.2 3.6L24.5 20l1.4 7.7q.7 4.1-3.1 2.1L16 26.1l-6.8 3.7q-3.8 2-3.1-2.1L7.5 20l-5.6-5.2q-3.1-3 1.2-3.6l7.6-1.1Z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0C14 10 14 10 24 12 14 14 14 14 12 24 10 14 10 14 0 12 10 10 10 10 12 0"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M3 2.8q-.5-1.3 1-.8l16.8 7.8q1.3.6-.1 1.1l-6.1 2.3 5.1 6.2q.5.8-.1 1.3l-1.7 1.2q-.8.6-1.4-.2l-4.8-6.4L8 21.4q-.8 1.1-1.1-.2Z"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path class="stroke" d="M4.5 10a8 8 0 1 1 .8 6M4 4v6h6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path class="stroke" d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path class="stroke" d="M2 18V6q0-2 2-2h5l3 3h7q2 0 2 2M2 18l4-7h16l-4 8H3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path class="stroke" d="m4 12 5 5L20 6"/></symbol>
+ </defs>
+</svg>
+<main id="game">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="world" tabindex="0" aria-label="Fly through the three glowing green fuel cells, then return to the red rocket. Use WASD, arrow keys, or click or drag to steer. Space boosts. Escape pauses."></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <header id="hud">
+    <h1 class="logo">
+      <span class="topWord" data-type=""></span>
+      <span class="bottomWord" data-type=""></span>
+      <svg class="spark1"><use href="#i-spark"/></svg><svg class="spark2"><use href="#i-spark"/></svg>
+    </h1>
+    <div class="score">
+      <div class="meter">
+        <div id="cells" aria-hidden="true">
+          <svg><use href="#i-cell"/></svg><svg><use href="#i-cell"/></svg><svg><use href="#i-cell"/></svg>
+        </div>
+        <div id="fuel" aria-label="0 of 3 fuel cells"><span id="count">0</span><span class="outof">/3</span></div>
+        <i></i>
+        <svg class="watch" aria-hidden="true"><use href="#i-clock"/></svg>
+        <time id="timer">00:00.00</time>
+      </div>
+      <div id="goal" role="status">Collect 3 fuel cells, then return to the rocket</div>
+    </div>
+    <div id="controls">
+      <button id="pilot" title="Change pilot" aria-label="Change pilot"><svg><use href="#i-robot"/></svg><span id="pilotLabel">Change pilot</span></button>
+      <button id="audio" aria-label="Mute sound" title="Mute sound"><svg><use href="#i-sound"/></svg></button>
+      <button id="pause" aria-label="Pause game" title="Pause game (Esc)"><svg><use href="#i-pause"/></svg></button>
+    </div>
+  </header>
+
+  <div id="guide" aria-hidden="true">YOU</div>
+  <div id="ping" hidden aria-hidden="true"></div>
+  <div id="message" hidden role="status"></div>
+  <div id="countdown" hidden aria-live="polite"></div>
+  <footer>
+    <div class="instructions">
+      <span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+      <span class="desktop">or arrow keys to move</span>
+      <span class="divider"></span><svg class="pointer"><use href="#i-cursor"/></svg>
+      <span class="desktop">Click or drag to fly</span><span class="mobile">Tap or drag to fly</span>
+    </div>
+    <button id="boost" class="action" aria-label="Boost (Space)" title="Boost now or on your next move (Space)">
+      <div class="charge"></div><svg aria-hidden="true"><use href="#i-boost"/></svg><span>Boost</span><kbd>SPACE</kbd>
+    </button>
+  </footer>
+
+  <div id="splash"><div class="spinner"></div><strong id="loadMessage">Warming up the thrusters…</strong><button id="retry" hidden>Try again</button></div>
+  <noscript>Open this file in a browser with JavaScript and WebGL 2 enabled.</noscript>
+</main>
+<dialog id="overlay" aria-labelledby="panelTitle">
+  <button id="close" class="round" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  <div id="podium" hidden aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+  <div class="kicker" id="caption"></div>
+  <h2 id="panelTitle">Flight paused</h2>
+  <section id="pausePanel" hidden>
+    <p id="pauseMission"></p>
+    <p class="subtle">Steer with WASD, arrow keys, or a tap. Press Space or choose Boost for a burst of speed. Each cell refills your boost.</p>
+    <button id="resume" class="action"><svg><use href="#i-play"/></svg>Resume</button>
+    <div class="pair">
+      <button id="again"><svg><use href="#i-replay"/></svg>Restart</button>
+      <button id="pilotPause"><svg><use href="#i-robot"/></svg>Change pilot</button>
+    </div>
+    <button id="photo" title="Save the current scene without controls as a PNG">Save snapshot</button>
+  </section>
+  <section id="pilotPanel" hidden>
+    <p>Fly with a robot you made in Meshy.</p>
+    <div id="fileInfo" role="status"><svg><use href="#i-robot"/></svg><div><strong id="fileState">Sample robot</strong><bdi id="filename">Pip</bdi></div></div>
+    <p id="fileError" role="alert" hidden></p>
+    <input id="file" type="file" accept=".glb,model/gltf-binary" hidden>
+    <button id="openFile" class="action"><svg><use href="#i-open"/></svg>Open my GLB</button>
+    <div class="pair"><button id="defaultPilot" hidden>Use Pip</button><button id="fly">Back to game</button></div>
+    <p class="fine">Your file stays on this device. Reopen the page to reset to the sample.</p>
+  </section>
+  <section id="winPanel" hidden>
+    <strong id="finish"></strong>
+    <p id="record"></p>
+    <p class="subtle" id="medal"></p>
+    <button class="action" id="replay"><svg><use href="#i-replay"/></svg>Play again</button>
+  </section>
+</dialog>
+<script>/*GAME*/</script>
+<!--LICENSES-->
+</body>
+</html>

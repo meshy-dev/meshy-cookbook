@@ -1,0 +1,81 @@
+[
+  {
+    "id":"sunset-slipstream",
+    "name":"Sunset Slipstream",
+    "genre":"Racing",
+    "goal":"Hit eight boost gates before the finish.",
+    "play":"Press Space to start. Steer with A and D, the arrow keys or a sideways drag. Red barriers break your streak.",
+    "reuse":"Chase camera, steering, speed boosts and a timed course.",
+    "edit":"src/course.js",
+    "idea":"I steer a submarine through bubble rings to reach a reef before I run out of air.",
+    "alt":"A turquoise hover car lines up with a boost gate on a palm-lined coastal road."
+  },
+  {
+    "id":"mosslight",
+    "name":"Mosslight",
+    "genre":"Grid puzzle",
+    "goal":"Push each seed into bloom in six gardens.",
+    "play":"Tap a tile or use the arrow keys. Once a seed flowers, it stays put. Undo a move with Z or choose Hint for help.",
+    "reuse":"Editable tile maps, turn history and a solver that finds the shortest route.",
+    "edit":"src/gardens.js",
+    "idea":"I play a beekeeper who must push nectar into every empty cell in a hive.",
+    "alt":"A sprout-topped gardener stands beside a seed and glowing soil on a floating garden."
+  },
+  {
+    "id":"pulse-patrol",
+    "name":"Pulse Patrol",
+    "genre":"Arena survival",
+    "goal":"Dodge the swarm and clear three waves.",
+    "play":"Drag or use WASD to move. Your drone fires automatically. Press Space to pulse, dodge orange circles and choose an upgrade between waves.",
+    "reuse":"Enemy waves, auto-aim, rechargeable abilities and upgrade choices.",
+    "edit":"src/settings.js",
+    "idea":"I steer a rescue boat and cast nets to save six swimmers before a storm.",
+    "alt":"A white drone with cyan jets faces a swarm of pink drones over a neon city."
+  },
+  {
+    "id":"orbit-post",
+    "name":"Orbit Post",
+    "genre":"Gravity physics",
+    "goal":"Deliver mail through five star systems.",
+    "play":"Drag to aim and adjust power. Launch with Space or the button. Reach the mint gate to deliver the mail. Pick up the stamp for a bonus.",
+    "reuse":"Gravity, a live flight preview, adjustable launch controls and five routes.",
+    "edit":"src/routes.js",
+    "idea":"I launch a comet past three moons to photograph them all in one pass.",
+    "alt":"A red and ivory postal rocket aims around a ringed planet at a glowing mail gate."
+  },
+  {
+    "id":"cloudskip",
+    "name":"Cloudskip",
+    "genre":"Platformer",
+    "goal":"Jump the gaps and ring three sky bells.",
+    "play":"Move with A and D or the arrow keys. Press Space or tap the up arrow to jump. Each bell saves your place if you fall.",
+    "reuse":"Side-scrolling camera, forgiving jumps, moving platforms and checkpoints.",
+    "edit":"src/course.js",
+    "idea":"I jump a frog across sinking lily pads to reach a waterfall.",
+    "alt":"A bee in flight goggles jumps between windmills and golden bells above the clouds."
+  },
+  {
+    "id":"pips-fuel-run",
+    "name":"Pip’s Fuel Run",
+    "genre":"Collectathon",
+    "goal":"Find three fuel cells and launch.",
+    "play":"Tap or drag to fly, or steer with WASD. Pick up all three cells and head to the rocket. Change pilot lets you fly a local GLB.",
+    "reuse":"Free flight, click-to-move controls, pickups and a built-in GLB picker.",
+    "edit":"src/settings.js",
+    "idea":"I fly a firefly home after lighting three lanterns in a dark forest.",
+    "alt":"Pip flies between three glowing fuel cells and a red rocket on floating islands."
+  },
+  {
+    "id":"honeyshift",
+    "name":"Honeyshift",
+    "genre":"Hex puzzle",
+    "remixOf":"mosslight",
+    "assetFrom":"cloudskip",
+    "goal":"Push three drops of nectar into a glowing honeycomb.",
+    "play":"Tap a cell, swipe or fly with Q W E and A S D. Push the drops into the mint cells. Your bee can fly over a full cell, but a second drop can’t enter it.",
+    "reuse":"Six directions, pushable pieces, undo and a solver for hexagonal boards.",
+    "edit":"src/gardens.js",
+    "idea":"I pilot a moon rover and push three solar panels onto charging pads.",
+    "alt":"A bee hovers over three golden nectar drops on a hexagonal honeycomb at night."
+  }
+]
