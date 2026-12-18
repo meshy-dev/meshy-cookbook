@@ -2,6 +2,8 @@
 
 Push every seed onto glowing soil across six floating gardens. Each flower locks in place, so plan your pushes.
 
+**[Play on MeshyLand](https://meshy.land/g/mosslight-x4dfm26v7ivm)**
+
 ![A gardener in orange boots nudges a golden seed through a floating garden.](docs/preview.jpg)
 
 ## Play

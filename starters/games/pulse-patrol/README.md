@@ -2,6 +2,8 @@
 
 Survive three waves of drones. Your pilot fires at the nearest drone while you dodge, trigger shockwaves and choose upgrades.
 
+**[Play on MeshyLand](https://meshy.land/g/pulse-patrol-xymk5bqxtkiu)**
+
 ![A white patrol drone faces a pink swarm above the city.](docs/preview.jpg)
 
 ## Play

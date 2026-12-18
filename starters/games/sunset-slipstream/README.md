@@ -2,6 +2,8 @@
 
 Race a hover car along a 1.6 km coastal highway. Hit **8 of 15 gates** to win. Each gate gives you a boost. Red barriers slow you down and break your streak.
 
+**[Play on MeshyLand](https://meshy.land/g/sunset-slipstream-wgk52ughpnsf)**
+
 ![A turquoise hover car lines up with a boost gate on a coastal road.](docs/preview.jpg)
 
 ## Play

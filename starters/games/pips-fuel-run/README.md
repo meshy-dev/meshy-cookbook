@@ -2,9 +2,9 @@
 
 Fly between floating islands, collect three fuel cells and return to the rocket.
 
-![Pip hovers among three glowing fuel cells and a red rocket.](docs/preview.jpg)
+**[Play on MeshyLand](https://meshy.land/g/pip-s-fuel-run-dwcd2qmzr4fq)** · [Play offline](#play) · [Build your own game](#build-your-own-game) · [Source and setup](docs/build.md)
 
-[Play the game](#play) · [Build your own game](#build-your-own-game) · [Source and setup](docs/build.md)
+![Pip hovers among three glowing fuel cells and a red rocket.](docs/preview.jpg)
 
 ## Play
 
