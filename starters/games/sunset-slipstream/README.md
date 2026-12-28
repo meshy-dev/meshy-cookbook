@@ -18,7 +18,7 @@ Open `Play.html` in a WebGL 2 browser. The game runs offline.
 
 ## Build your own game
 
-Open `sunset-slipstream` in Claude Code or Codex and paste this prompt.
+Open `sunset-slipstream` in a coding agent that can edit files and run terminal commands. Paste this prompt.
 
 ```text
 Make a racer from Sunset Slipstream. If I haven't given you an idea,

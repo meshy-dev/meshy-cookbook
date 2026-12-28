@@ -6,7 +6,7 @@ Start with a [quickstart](starters/quickstarts/), make a 3D asset with the [Mesh
 
 ## Quickstart guides
 
-Use a coding agent to turn [an image](starters/quickstarts/image-to-3d.md) or [a description](starters/quickstarts/text-to-3d.md) into a robot, [rig and animate a knight](starters/quickstarts/rigging-and-animation.md) or [retexture a game model](starters/quickstarts/retexturing.md). Each guide includes a free check and shows the price before you generate anything. [Get the samples and connect your tools](starters/quickstarts/).
+Use a coding agent that supports remote MCP to turn [an image](starters/quickstarts/image-to-3d.md) or [a description](starters/quickstarts/text-to-3d.md) into a robot, [rig and animate a knight](starters/quickstarts/rigging-and-animation.md) or [retexture a game model](starters/quickstarts/retexturing.md). Each guide includes a free check and shows the price before you generate anything. [Get the samples and connect your tools](starters/quickstarts/).
 
 ## API recipes
 
@@ -22,7 +22,7 @@ Most recipes include Python and TypeScript implementations. A few are carried ou
 
 [`skills/`](skills/) holds self-contained skills for writing Meshy prompts and working with assets in Unreal Engine. The four prompt-writing skills cover Text to 3D, Text to Image for Image to 3D, texture and retexture, and Meshy Edit, with advice built from live A/B tests. [`meshy-unreal`](skills/meshy-unreal/SKILL.md) creates, adapts, imports and places assets in Unreal 5.9 Preview, with a 5.8 compatibility reference.
 
-Copy any `skills/<name>` directory into your project's `.claude/skills/` (Claude Code), `.cursor/skills/` (Cursor) or `.agents/skills/` (Codex). See the [skills README](skills/README.md) for examples and installation instructions.
+If your agent supports project skills, [follow the installation guide](skills/README.md#install) to find its skills folder. You can also [browse the examples](skills/README.md#things-to-ask).
 
 To contribute an example or improve an existing one, see [CONTRIBUTING.md](CONTRIBUTING.md).
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -60,6 +61,16 @@ class PublishingTests(unittest.TestCase):
     def test_validation_needs_no_runtime_output(self):
         self.assertFalse(list(self.root.glob("examples/*/*/output")))
         self.assertEqual(len(publish.load_recipes(self.root)), 17)
+
+    def test_shared_recipe_prompts_are_agent_agnostic(self):
+        # Client-specific commands belong in setup or troubleshooting prose.
+        clients = r"\b(?:Claude Code|ChatGPT|Codex|Cursor|Copilot|Windsurf|Gemini CLI)\b|mcp__meshy__"
+        for recipe in self.recipes:
+            readme = (recipe.directory / "README.md").read_text()
+            prompts = re.findall(r"^```text(?: open-in-agent)?\n(.*?)\n```$", readme, re.M | re.S)
+            for index, prompt in enumerate(prompts, 1):
+                with self.subTest(recipe=recipe.directory.name, prompt=index):
+                    self.assertNotRegex(prompt, clients)
 
     def test_metadata_requires_valid_types_and_dates(self):
         self.change_metadata(lambda data: data.update(last_verified="not-a-date"))

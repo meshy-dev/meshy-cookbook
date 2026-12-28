@@ -39,7 +39,7 @@ Want to play first? [Pick a Three.js game starter](../../starters/README.md) and
 You need three things. None of them involves writing code.
 
 1. **A Meshy account with API access.** Create an API key in the [Meshy Developer Platform](https://www.meshy.ai/developers/) and [check your credit balance](https://www.meshy.ai/settings/subscription). The default run spends about 44 credits.
-2. **A coding agent.** That is an AI assistant such as Claude Code, Codex or Cursor that can open a folder on your computer and run commands for you. It handles installation, runs the recipe, and reports back in plain language.
+2. **A coding agent.** Choose one that can open your project folder, edit files and run terminal commands. It installs the dependencies, runs the recipe and explains the results.
 3. **The example files.** [Download the cookbook files](https://github.com/meshy-dev/meshy-cookbook/archive/refs/heads/main.zip), unzip them, and open the extracted folder in your agent. Or skip the download and ask your agent to clone the [cookbook repository](https://github.com/meshy-dev/meshy-cookbook) for you. Either way, open the folder containing `AGENTS.md`, `examples`, and `shared`, so the agent can see everything it needs.
 
 The page runs in any current desktop browser. It is built with Node.js 22.12 or newer, even when the rest of the recipe runs in Python, and your agent installs or updates it if needed.

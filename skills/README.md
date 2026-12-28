@@ -1,6 +1,6 @@
 # Meshy agent skills
 
-Use these skills with Claude Code, Cursor or Codex to write Meshy prompts or create and work with 3D assets in Unreal Engine.
+Use a coding agent that supports project skills to write Meshy prompts or work with 3D assets in Unreal Engine.
 
 ## Choose a skill
 
@@ -14,15 +14,16 @@ Use these skills with Claude Code, Cursor or Codex to write Meshy prompts or cre
 
 ## Install
 
-From a clone of the cookbook, copy the skills you want into your project's agent skills directory:
+Copy each skill folder from the cookbook into the project skills directory your agent uses. The table lists common locations.
 
 | Agent | Project directory |
 |---|---|
 | Claude Code | `.claude/skills/` |
 | Cursor | `.cursor/skills/` |
 | Codex | `.agents/skills/` |
+| Other agents | Check your agent’s documentation for its project skills directory. |
 
-For example, from the cookbook root, install the Unreal skill for Codex:
+For example, to install the Unreal skill for Codex, run these commands from the cookbook root.
 
 ```bash
 mkdir -p /path/to/your-project/.agents/skills

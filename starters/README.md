@@ -39,7 +39,7 @@ To play another game, use its folder in the first command. Each project installs
 
 ## Make it yours
 
-**With a coding agent**, open one game folder in Claude Code or Codex. Copy the **Build your own game** prompt from its README. Add a sentence about what you control, what you do and how you win.
+**With a coding agent**, open one game folder. Your agent needs to edit files and run terminal commands. Copy the **Build your own game** prompt from its README. Add a sentence about what you control, what you do and how you win.
 
 > I fly a firefly home after lighting three lanterns in a dark forest.
 

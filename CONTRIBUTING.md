@@ -91,6 +91,10 @@ Open one pull request containing the tutorial, both implementations, metadata, a
 
 The website should build from a reviewed commit and retain the export's source provenance. Preview builds can use a dirty working tree, which is identified in the export. Keep tutorial content in this repository; the website owns navigation, presentation, language tabs, and viewers. An application recipe keeps its whole app in `app/`; an app too large for that can live in its own repository and be linked from a cookbook recipe.
 
+## Writing for coding agents
+
+Describe the capabilities each task needs, such as editing local files, running terminal commands or connecting to a remote MCP server. Keep shared instructions and copyable prompts independent of the app. Use agent names for setup examples and troubleshooting, and include a path for other compatible tools. Record the exact client and version in the verification notes for live tests.
+
 ## Quickstart guides
 
 The [four agent guides](starters/quickstarts/) supply both GameJams and the offline

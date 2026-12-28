@@ -19,7 +19,7 @@ Swipe, tap a clear cell to fly there or tap a neighboring drop to push it. Press
 
 ## Build your own game
 
-Open `honeyshift` in Claude Code or Codex and paste this prompt.
+Open `honeyshift` in a coding agent that can edit files and run terminal commands. Paste this prompt.
 
 ```text
 Make a hex puzzle from Honeyshift. If I haven't given you an idea,

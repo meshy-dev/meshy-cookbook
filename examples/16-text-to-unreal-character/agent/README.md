@@ -6,7 +6,7 @@ These are the setup commands and prompts that [cookbook 16](../README.md) uses t
 |---|---|
 | [prompts.md](prompts.md) | Every prompt in the recipe, in the order you paste them |
 
-Unreal MCP is optional: one prompt uses it to place the character in your level. To set it up, follow [cookbook 15's agent files](../../15-text-to-unreal-asset/agent/README.md), which hold the editor steps and the MCP client configurations for Claude Code, Cursor and Codex.
+Unreal MCP is optional: one prompt uses it to place the character in your level. To set it up, follow [cookbook 15's agent files](../../15-text-to-unreal-asset/agent/README.md), which include the editor steps and instructions for connecting your MCP client.
 
 ## Install the Meshy CLI and the skills
 

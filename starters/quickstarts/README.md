@@ -15,7 +15,7 @@ Pick a project and open its guide in a new tab. Each one starts with a free chec
 
 ## Connect your tools
 
-- **[Meshy MCP](image-to-3d.md#1-connect-one-coding-agent)** lets your coding agent run the prompts. Choose Claude Code or Codex, use your project folder in place of `my-robot` and sign in with your Meshy account. Return to your chosen guide for its free check.
+- **[Meshy MCP](image-to-3d.md#1-connect-one-coding-agent)** lets your agent run the prompts. Choose [Claude Code](image-to-3d.md#claude-code-on-desktop), [Codex](image-to-3d.md#codex-on-desktop) or [another MCP agent](image-to-3d.md#other-mcp-agents). Use your project folder in place of `my-robot`, sign in to Meshy and return to your guide for its free check.
 - **[Meshy CLI](https://docs.meshy.ai/en/api/cli)** lets you work in a terminal. It’s optional for these guides.
 
 ## Try the preview

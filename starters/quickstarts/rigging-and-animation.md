@@ -19,7 +19,7 @@ This clip and the model above come from [Meshy Cookbook 09](https://github.com/m
 
 ## 1. Choose a character
 
-[Connect to your agents](image-to-3d.md#1-connect-one-coding-agent) using Meshy’s remote MCP server. Use the same chat for every step.
+[Connect your agent to Meshy’s remote MCP server](image-to-3d.md#1-connect-one-coding-agent). Use the same chat for every step.
 
 - **Have a character?** Give your agent the task ID of a finished model in your Meshy account. Choose one upright, forward-facing humanoid with separate arms and legs and no more than 300,000 faces. Pip has a thruster instead of legs, so use the knight for this exercise.
 - **Starting from scratch?** Open the `my-character` folder in your agent. If you’re starting with an empty folder, save [the knight image](../../examples/09-image-to-animated-character/input/concept-art.png) there as `knight.png`.
