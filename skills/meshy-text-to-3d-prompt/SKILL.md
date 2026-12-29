@@ -41,7 +41,7 @@ Lead with one specific subject, then its silhouette, proportions, major parts an
 
 ## Choose geometry for API v2
 
-Send `ai_model` directly. Pin a model for a reproducible selection. As of 2026-12-17, `latest` and `meshy-standard-latest` select `meshy-7.5`, and `meshy-smart-topology-latest` selects `meshy-t2.5`. Omit the legacy `model_type` and `mode` fields. Only Image to 3D supports `auto_polycount`.
+Send `ai_model` directly. Pin a model for a reproducible selection. As of 2026-12-20, `latest` and `meshy-standard-latest` select `meshy-7.5`, and `meshy-smart-topology-latest` selects `meshy-t3-preview`, which makes quads by default and costs 10 credits a mesh. Before that date it selected `meshy-t2.5`. Omit the legacy `model_type` and `mode` fields. Only Image to 3D supports `auto_polycount`.
 
 | Goal | `ai_model` | Face settings | Mesh credits |
 |---|---|---|---|

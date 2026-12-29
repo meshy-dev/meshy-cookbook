@@ -90,7 +90,7 @@ For either image endpoint, `generate_multi_view: true` excludes `aspect_ratio` a
 
 ## Match the 3D settings to the asset
 
-For `POST /openapi/v2/image-to-3d` choose a geometry model below. For Multi-Image to 3D use standard models only. As of 2026-12-17, `latest` and `meshy-standard-latest` select 7.5 and `meshy-smart-topology-latest` selects T2.5. In the earlier measurements `latest` meant 7.1. Meshy plans to retire `meshy-6` on 2027-01-28.
+For `POST /openapi/v2/image-to-3d` choose a geometry model below. For Multi-Image to 3D use standard models only. As of 2026-12-20, `latest` and `meshy-standard-latest` select 7.5 and `meshy-smart-topology-latest` selects T3 Preview, which makes quads by default and costs 10 credits a mesh. Before that date it selected T2.5. In the earlier measurements `latest` meant 7.1. Meshy plans to retire `meshy-6` on 2027-01-28.
 
 | Goal | Geometry and settings | Mesh credits |
 |---|---|---:|
