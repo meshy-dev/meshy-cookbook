@@ -41,7 +41,7 @@ The server listens on `http://127.0.0.1:8000/mcp`. To use another port, change *
 
 ## 3. Write your agent's configuration
 
-In the editor console, run the line for your agent:
+If your agent supports a custom HTTP MCP server, add `unreal-mcp` at `http://127.0.0.1:8000/mcp` using the port from Step 2. To have Unreal write a configuration file instead, run the line for your agent in the editor console.
 
 ```Unreal
 ModelContextProtocol.GenerateClientConfig ClaudeCode

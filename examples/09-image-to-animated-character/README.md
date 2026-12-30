@@ -35,7 +35,7 @@ These are recorded sample costs and timings, not guarantees. Your generated resu
 You need three things. None of them involves writing code.
 
 1. **A Meshy account with API access.** Create an API key in the [Meshy Developer Platform](https://www.meshy.ai/developers/) and [check your credit balance](https://www.meshy.ai/settings/subscription). The default run spends about 44 credits.
-2. **A coding agent.** That is an AI assistant such as Claude Code, Codex or Cursor that can open a folder on your computer and run commands for you. It handles installation, runs the recipe, and reports back in plain language.
+2. **A coding agent.** Choose one that can open your project folder, edit files and run terminal commands. It installs the dependencies, runs the recipe and explains the results.
 3. **The example files.** [Download the cookbook files](https://github.com/meshy-dev/meshy-cookbook/archive/refs/heads/main.zip), unzip them, and open the extracted folder in your agent. Or skip the download and ask your agent to clone the [cookbook repository](https://github.com/meshy-dev/meshy-cookbook) for you. Either way, open the folder containing `AGENTS.md`, `examples`, and `shared`, so the agent can see everything it needs.
 
 Optional: install [Blender](https://www.blender.org/download/), which is free, to play each clip on your own computer. Without it, you can still inspect every result in your Meshy account, as Step 6 explains.

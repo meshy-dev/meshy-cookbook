@@ -2,7 +2,7 @@
 
 Describe a character, and your coding agent makes it with the Meshy CLI: a concept image in an A-pose, a textured model at a triangle budget you set, and a skeleton with walk and run clips. You bring the FBX files into Unreal Engine 5.8, the agent can place the character walking in your level through Unreal MCP, and you retarget the mannequin's animations onto it. You write no code.
 
-**Last tested:** November 8, 2026, with Claude Code, the Meshy CLI 0.8.3 and Unreal Engine 5.8.2 on macOS. Windows hasn't been tested yet.
+**Last tested:** November 8, 2026, with Meshy CLI 0.8.3 and Unreal Engine 5.8.2 on macOS. Windows hasn't been tested yet.
 
 | The concept image | The model Meshy built from it | The rigged character walking |
 |---|---|---|
@@ -44,7 +44,7 @@ These are recorded sample costs and timings, not guarantees. Your generated resu
 You need four things. None of them involves writing code.
 
 1. **A paid Meshy plan, Pro or above.** A Free account can sign in to the CLI, but Meshy refuses every task it creates with HTTP 402 `plan_upgrade_required`, and the CLI stops with exit code 9. [Check your plan and credit balance](https://www.meshy.ai/settings/subscription). The default run spends about 29 credits.
-2. **A coding agent with terminal access**, such as Claude Code, Cursor or Codex.
+2. **A coding agent with terminal access.** It needs to run Meshy CLI in your project folder. Only the optional placement step needs an agent that can also connect to Unreal MCP.
 3. **Node.js 22.20 or newer.** The agent installs the Meshy CLI with npm and the skills with npx, both of which come with Node.js, and the skills installer needs 22.20 or newer. From 1.0 the CLI itself is a native program. If `node --version` prints an older version or nothing, install the current LTS release from [nodejs.org](https://nodejs.org) first. The agent installs everything else.
 4. **Unreal Engine 5.8 with a project open.** The steps use a new project from the [Third Person template](https://dev.epicgames.com/documentation/en-us/unreal-engine/third-person-template-in-unreal-engine), which ships with the engine and includes the mannequin used in Step 7. Any project with the mannequin works the same way.
 
@@ -56,7 +56,7 @@ Already comfortable on the command line? Jump to [Run it](#run-it) for the comma
 
 Already set up for [cookbook 15](../15-text-to-unreal-asset/) with the Meshy CLI 1.0 or later (`meshy --version` prints 1.x)? Skip to Step 2. If it prints 0.x, paste the Step 1 prompt: it upgrades the CLI and the skills.
 
-Open your agent in your Unreal project's folder, the one that holds the `.uproject` file, and paste this prompt. It points the agent at the install guide in the [meshy-3d-agent repository](https://github.com/meshy-dev/meshy-3d-agent), and spends no credits.
+Open the folder containing your `.uproject` file in your coding agent. We tested this setup with Claude Code. Paste the prompt below to follow the install guide in the [meshy-3d-agent repository](https://github.com/meshy-dev/meshy-3d-agent). This step spends no credits.
 
 ```text open-in-agent
 Help me install Meshy CLI and the meshy-3d-agent skills: https://raw.githubusercontent.com/meshy-dev/meshy-3d-agent/main/INSTALL.md. Then run meshy balance get and tell me my credit balance. Do not generate anything yet.
@@ -258,11 +258,11 @@ These are measurements of the sample run pictured at the top of the page. That r
 
 The image task took 20 seconds, the model task 55 seconds and the rigging task 14 seconds, and they cost 9, 15 and 5 credits, read from each task's `consumed_credits`. The unrigged model had 31,472 triangles for the 30,000 target, in 20 separate parts, with no non-manifold edges, and four 2,048 px texture maps: base color, metallic, roughness and normal.
 
-A second run sent the Step 3 and Step 4 prompts, as written then for the CLI 0.8, to Claude Code. The agent quoted 9 and then 20 credits and waited for each approval, created each task once, and was charged 9, 15 and 5 credits. Its image passed the Step 3 checks on the first try. Meshy took 17, 65 and 15 seconds; the image was on disk 34 seconds after the first approval and the rigged files 108 seconds after the second. Its `rigged_character.glb` had 30,315 triangles, the same 24-joint skeleton and the same three textures.
+In a second run, the coding agent used the Step 3 and Step 4 prompts written for CLI 0.8. It quoted 9 and then 20 credits, waited for each approval and created each task once. Meshy charged 9, 15 and 5 credits. The image passed the Step 3 checks on the first try. Meshy took 17, 65 and 15 seconds. The image was on disk 34 seconds after the first approval and the rigged files 108 seconds after the second. The file `rigged_character.glb` had 30,315 triangles, the same 24-joint skeleton and the same three textures.
 
 Both runs' FBX files were imported into Unreal Engine 5.8.2 on macOS with the default options. Each `rigged_character.fbx` became one skeletal mesh, 180 cm tall, with a 25-bone skeleton, a physics asset, one material and four textures. The walk and run imported onto its skeleton as animations of 1.03 and 0.63 seconds. An automatically generated IK Retargeter matched 11 chains to the mannequin's and retargeted `MF_Unarmed_Jog_Fwd` as a 1.77-second animation.
 
-The Step 6 placement prompt, sent as written then (it named the CLI 0.8 clip, `walking_fbx`) to Claude Code with Unreal MCP in the same project, placed the character at (200, 0, 210) cm, 2 m in front of the PlayerStart with its feet on the floor at 210 cm, turned 90 degrees to face it, and looping `walking_fbx`. It changed no assets and saved nothing.
+Using the Step 6 prompt for CLI 0.8 and Unreal MCP in the same project, the agent placed the character at (200, 0, 210) cm, 2 m in front of the PlayerStart with its feet on the floor at 210 cm, turned 90 degrees to face it, and looping `walking_fbx`. It changed no assets and saved nothing.
 
 ## Parameters worth changing
 

@@ -18,7 +18,7 @@ Open `Play.html` in a WebGL 2 browser. The game runs offline.
 
 ## Build your own game
 
-Open `cloudskip` in Claude Code or Codex and paste this prompt.
+Open `cloudskip` in a coding agent that can edit files and run terminal commands. Paste this prompt.
 
 ```text
 Make a platformer from Cloudskip. If I haven't given you an idea,

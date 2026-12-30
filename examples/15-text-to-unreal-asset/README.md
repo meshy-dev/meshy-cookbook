@@ -2,7 +2,7 @@
 
 Describe a game asset, and your coding agent turns it into a concept image and then a 3D model with the Meshy CLI, and places it in your Unreal Engine level through Unreal MCP. You write no code: you paste prompts, approve each cost, check the image, drag one file into the editor, and walk up to the asset in Play In Editor.
 
-**Last tested:** November 9, 2026, with Unreal Engine 5.8.2 on macOS, the Meshy CLI 0.8.5 and Claude Code. Windows hasn't been tested yet.
+**Last tested:** November 9, 2026, with Unreal Engine 5.8.2 on macOS and Meshy CLI 0.8.5. Windows hasn't been tested yet.
 
 | The concept image Meshy drew from the prompt | The 3D model Meshy built from that image |
 |---|---|
@@ -16,7 +16,7 @@ The asset is a charging dock for a robot game, the kind of object a level uses a
 
 Three tools do the work:
 
-- **Your coding agent**, an AI assistant such as Claude Code, Cursor or Codex that runs commands on your computer. It runs the other two for you and reports back in plain language.
+- **Your coding agent** runs terminal commands in your project folder, connects to the editor and explains the results.
 - **The Meshy CLI**, a command-line program that makes images and 3D models with Meshy. The agent learns how to use it from the meshy-3d-agent skills, a set of instructions you install once.
 - **Unreal MCP**, a plugin in Unreal Engine 5.8 that lets an agent work in the open editor. MCP, the Model Context Protocol, is the standard way an agent talks to another program's tools.
 
@@ -39,14 +39,14 @@ To get there, you'll:
 
 These are recorded sample costs and timings, not guarantees. Your generated result will vary. [Check current API pricing](https://docs.meshy.ai/en/api/pricing) before you run it.
 
-> **Why the Meshy CLI and not the Meshy MCP server?** Meshy offers both, and you can make the same kind of asset either way. We use the CLI here for two reasons: you sign in with your browser instead of creating an API key, and `-o` saves the file straight into your Unreal project. It also keeps your agent's setup simple: one MCP server for Unreal, and Meshy as a command the agent runs. The trade-off is that your agent needs terminal access, which Claude Code, Cursor and Codex all have. Already running the Meshy MCP server? See [Already using the Meshy MCP server?](#already-using-the-meshy-mcp-server).
+> **Why use Meshy CLI?** You sign in through your browser and use `-o` to save files straight into your Unreal project. Your agent runs Meshy commands in a terminal and connects to the editor through Unreal MCP. [Already using the Meshy MCP server?](#already-using-the-meshy-mcp-server)
 
 ## Before you start
 
 You need four things. None of them involves writing code.
 
 1. **A paid Meshy plan, Pro or above.** A Free account can sign in to the CLI, but Meshy refuses every task it creates with HTTP 402 `plan_upgrade_required`, and the CLI stops with exit code 9. [Check your plan and credit balance](https://www.meshy.ai/settings/subscription). The default run spends about 39 credits.
-2. **A coding agent with terminal access**, such as Claude Code, Cursor or Codex.
+2. **A coding agent with terminal access.** It needs to work in your project folder and connect to Unreal’s local MCP server over HTTP.
 3. **Node.js 22.20 or newer.** The agent installs the Meshy CLI with npm and the skills with npx, both of which come with Node.js, and the skills installer needs 22.20 or newer. From 1.0 the CLI itself is a native program. If `node --version` prints an older version or nothing, install the current LTS release from [nodejs.org](https://nodejs.org) first. The agent installs everything else.
 4. **Unreal Engine 5.8 with a project open.** The steps use a new project from the [Third Person template](https://dev.epicgames.com/documentation/en-us/unreal-engine/third-person-template-in-unreal-engine), which ships with the engine. The same steps work in any existing project.
 
@@ -81,14 +81,14 @@ Unreal MCP runs inside the editor and listens on your computer only, at `http://
 
 1. In the editor, open **Edit > Plugins**, search for **Unreal MCP** and enable it. Search for **All Toolsets** and enable it too. Both turn on **Toolset Registry**, which they need. Restart the editor when it asks.
 2. Open **Edit > Editor Preferences > General > Model Context Protocol** and turn on **Auto Start Server**, so the server starts with the editor. To start it once instead, open the console with the `` ` `` key and run `ModelContextProtocol.StartServer`.
-3. In the console, write your agent's configuration. For Claude Code:
+3. Add a custom HTTP MCP server in your agent. Name it `unreal-mcp` and enter `http://127.0.0.1:8000/mcp` (or your chosen port). If you prefer to have Unreal write the configuration, run the command for your agent in the editor console. For Claude Code, use this command.
 
    ```Unreal
    ModelContextProtocol.GenerateClientConfig ClaudeCode
    ```
 
    Use `Cursor` or `Codex` in place of `ClaudeCode` for those agents. For Claude Code the editor writes `.mcp.json` into your project folder: that file tells the agent where the server is. If the command is not available, save [the same configuration](agent/README.md) by hand.
-4. Restart your agent from the project folder so it reads the new file. Claude Code asks you to approve the project's `unreal-mcp` server; approve it. In Cursor or Codex, open the project folder again; Codex reads `.codex/config.toml` only in a project you've marked as trusted. Our runs used Claude Code.
+4. Reopen the project folder in your agent. If prompted, confirm the address before approving the project’s `unreal-mcp` server. Codex reads `.codex/config.toml` only in trusted projects. We tested this setup with Claude Code.
 
 Then check the connection. This prompt changes nothing:
 

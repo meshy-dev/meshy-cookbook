@@ -1,6 +1,6 @@
 # Image to 3D · Make a floating robot
 
-**After setup, Level 1 takes 2 prompts and 20 Meshy credits. No terminal or API key needed.**
+**After setup, Level 1 takes 2 prompts and 20 Meshy credits. No Meshy API key needed.**
 
 [Make a 3D robot](#level-1-make-a-floating-robot), [bring it to life](#level-2-bring-it-to-life), then [play Pip’s Fuel Run](#play-pips-fuel-run). Want to make your own game? Give your agent the [starter repo](#starter-repo).
 
@@ -8,13 +8,13 @@ You can jump straight to Level 2 or the game and use Pip, the sample robot, for 
 
 ## Level 1. Make a floating robot
 
-Use **Image to 3D** in Claude Code or Codex on desktop. **T3 Preview** builds the shape for 10 credits. **N1** uses the same picture to add color and detail for 10 more.
+Use **Image to 3D** with a coding agent that can read your picture and connect to Meshy’s remote MCP server. **T3 Preview** builds the shape for 10 credits. **N1** uses the same picture to add color and detail for 10 more.
 
 | Starting illustration | Example 3D result |
 | :---: | :---: |
 | <img src="assets/robot.png" width="220" alt="A yellow floating robot with one turquoise eye, two mittens and a red-tipped antenna."> | <img src="assets/robot-3d.png" width="220" alt="The textured 3D robot from Meshy, turned to show its round shell, smile and hover thruster."> |
 
-**Prefer the terminal?** [Set up Meshy CLI](https://docs.meshy.ai/en/api/cli) and try it with Claude Code or run the commands yourself.
+**Prefer the terminal?** [Set up Meshy CLI](https://docs.meshy.ai/en/api/cli) and run the commands yourself or ask your agent to run them.
 
 ### Get the illustration
 
@@ -25,14 +25,15 @@ Use **Image to 3D** in Claude Code or Codex on desktop. **T3 Preview** builds th
 
 ### 1. Connect one coding agent
 
-Choose one app and paste its setup prompt into chat. If the app can't add Meshy or asks you to run a terminal command, use the manual steps below the prompt.
+Already connected to Meshy’s remote MCP server? Open `my-robot` in your agent and [skip to the free check](#2-check-your-connection-for-free).
 
-- **Have a paid Claude plan with the Code tab?** We recommend [Claude Code on desktop](#claude-code-on-desktop).
-- **No paid Claude plan?** Use [Codex on desktop](#codex-on-desktop). It works with [ChatGPT Free](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan).
+Choose the setup guide for your agent. You only need one connection.
+
+- [Claude Code setup](#claude-code-on-desktop)
+- [Codex setup](#codex-on-desktop)
+- [Other MCP agents](#other-mcp-agents)
 
 You can connect and check your [Meshy account](https://www.meshy.ai/) for free. Making the robot requires generation access and 20 credits.
-
-Already connected to [Meshy's remote server](https://docs.meshy.ai/en/api/remote-mcp)? Open `my-robot` in Claude's **Code** tab on **Local** or as a **Codex** local project. Start a new chat there and [skip to the free check](#2-check-your-connection-for-free).
 
 #### Claude Code on desktop
 
@@ -82,11 +83,23 @@ Follow Codex’s instructions to sign in to Meshy in your browser. Check the acc
 
 Continue with the [free check](#2-check-your-connection-for-free).
 
+#### Other MCP agents
+
+Use an agent that supports remote MCP over **Streamable HTTP** and browser sign-in (**OAuth**). For the picture example, it also needs to read and upload a local file.
+
+1. Open `my-robot` in your agent. In its MCP settings, add a remote server named `meshy`.
+2. Enter `https://mcp.meshy.ai/mcp` and choose **Streamable HTTP** if asked. Leave the API key and token fields empty.
+3. Connect and sign in to Meshy in your browser. Check the account before authorizing the agent to spend credits.
+
+See [Meshy’s connection guide](https://docs.meshy.ai/en/api/remote-mcp#connect-your-app) for app-specific steps. If your agent can only run terminal commands, try [Meshy CLI](https://docs.meshy.ai/en/api/cli).
+
+Continue with the [free check](#2-check-your-connection-for-free).
+
 ### 2. Check your connection for free
 
 Start a new chat in the same project. Check that the open folder contains `robot.png`. Starting with an empty folder? [Use the text prompts instead](text-to-3d.md#free-check).
 
-Paste this into your agent's chat. If asked, allow the two account checks. In Codex, check that the calls use the server named `meshy`.
+Paste this into your agent's chat. If asked, allow only the two account checks on Meshy’s remote server.
 
 ```text
 Use only the remote Meshy MCP connector. Call get_account and get_balance.
@@ -160,7 +173,7 @@ Guide your robot to one side and click. When it spins once and faces you again, 
 
 ### Optional challenge · Make it yours
 
-Paste this in the same Claude Code or Codex project. You can swap Nova for a name you like.
+Open the folder containing `bring-it-to-life.html` in a coding agent that can edit files. Paste this prompt. You can swap Nova for a name you like.
 
 ```text
 Copy bring-it-to-life.html to nova.html in this folder.
@@ -197,7 +210,7 @@ Choose a game from the [six game starters](../README.md) or continue with Pip be
 
 **Use Pip’s Fuel Run as a reference for your own game.** The starter repo is the full working project. It includes the controls, 3D models and code that runs the game in your browser.
 
-1. Open the `pips-fuel-run` folder in Claude Code or Codex. Look for `Play.html`, `src` and `assets`.
+1. Open the `pips-fuel-run` folder in a coding agent that can edit files and run terminal commands. Look for `Play.html`, `src` and `assets`.
 2. Paste the [game creation prompt](../games/pips-fuel-run/README.md#build-your-own-game). Tell your agent what you control, what you do and how you win.
 3. Open the new `Play.html` your agent points you to. Play a round and restart it. Your original Pip’s Fuel Run stays in its own folder.
 
@@ -210,7 +223,8 @@ Choose a game from the [six game starters](../README.md) or continue with Pip be
 **Can't find Meshy?** Never paste keys or sign-in links into chat. After fixing the connection, open a new chat and repeat **only the free check**.
 
 - **Claude Code** — If **Add custom connector** is disabled, search **Connectors** for **Meshy MCP**. If it's missing, [your workspace owner may need to add it](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). If the [browser shows Connected](https://claude.ai/customize/connectors) but Code sees only local tools, check that the accounts match, quit Claude Desktop completely and start a fresh **Code** session after reopening it.
-- **Codex** — Check that `meshy` is enabled and authenticated in **Settings → MCP servers**. Restart the app. If you see only the Meshy 3D plugin or a local server, return to [Codex setup](#codex-on-desktop).
+- **Codex** — Check that `meshy` is enabled and authenticated in **Settings → MCP servers**. Restart the app. For the free check, look for `mcp__meshy__get_account` and `mcp__meshy__get_balance`. If you see only the Meshy 3D plugin or a local server, return to [Codex setup](#codex-on-desktop).
+- **Other MCP agents** — Check the server address and browser sign-in in [MCP setup](#other-mcp-agents). If your agent lists several Meshy connections, choose the remote server you just added.
 
 **Price or access doesn't match?** Check that you're signed in to the right Meshy account. If your organization provides access, confirm the details with them before spending credits.
 
@@ -225,5 +239,3 @@ no task ID, say so. Don't create, retry, upload or download anything.
 ```
 
 If there's no task ID, check [Meshy Workspace](https://www.meshy.ai/workspace) for a pending or finished robot before starting another generation.
-
-**Using another coding agent?** [Connect it to Meshy's remote server](https://docs.meshy.ai/en/api/remote-mcp#connect-your-app) and open `my-robot` before the [free check](#2-check-your-connection-for-free). For shell commands, follow the [Meshy CLI terminal guide](https://docs.meshy.ai/en/api/cli).

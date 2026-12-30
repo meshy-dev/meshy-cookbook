@@ -4,16 +4,15 @@
 
 Start with a description. You can skip the illustration. T3 Preview creates the shape, then Meshy 7 adds color and surface details. Each step costs 10 credits. If you already started the image route, [check your existing task](image-to-3d.md#help) before spending more.
 
-Create an empty folder called `my-robot` or use the one in the starter pack. [Connect to your agents](image-to-3d.md#1-connect-one-coding-agent) using Meshy MCP, then open that folder. Return here for both prompts.
+Create an empty folder called `my-robot` or use the one in the starter pack. [Connect your agent to Meshy MCP](image-to-3d.md#1-connect-one-coding-agent), then open that folder. Return here for both prompts.
 
 ## Free check
 
 Paste this into your agent's chat. If asked, allow the two account checks.
 
 ```text
-Use only the remote Meshy connector. Call get_account and get_balance.
-In Codex use mcp__meshy__get_account and mcp__meshy__get_balance.
-No plugins, local servers or CLI. Don't generate or download anything.
+Use only the remote Meshy MCP connector. Call get_account and get_balance.
+No plugins, local servers or Meshy CLI. Don't upload, generate or download anything.
 
 Show the connection, plan, balance, cost of each step and total. Say READY
 only if both checks worked, I have at least 20 credits and I can make

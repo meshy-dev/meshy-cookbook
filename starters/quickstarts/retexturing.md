@@ -12,7 +12,7 @@ Keep the same 3D shape and change the paint. [Meshy N1](https://docs.meshy.ai/en
 
 Put [pip.glb](../games/pips-fuel-run/assets/pip.glb) and [pip-blue.png](assets/pip-blue.png) in the same folder. <span data-pack-only>In the offline pack, both are already in <code>my-robot</code>. </span>The GLB supplies the shape. The PNG shows Meshy where to put the blue paint and orange mittens.
 
-[Connect to your agents](image-to-3d.md#1-connect-one-coding-agent) using Meshy’s remote MCP server, then open that folder. Keep both prompts in the same chat.
+[Connect your agent to Meshy’s remote MCP server](image-to-3d.md#1-connect-one-coding-agent), then open that folder. Keep both prompts in the same chat.
 
 **Using your own model?** Start with a copy of your GLB and a front view of the same object in the new colors. Change the two filenames in both prompts. A close match in pose and silhouette helps details line up.
 

@@ -18,7 +18,7 @@ Press **Space** or tap **Boost** for a burst of speed. Each cell recharges it. *
 
 ## Build your own game
 
-Open the folder containing `Play.html`, `src` and `assets` in Claude Code or Codex. Paste this prompt.
+Open the folder containing `Play.html`, `src` and `assets` in a coding agent that can edit files and run terminal commands. Paste this prompt.
 
 ```text
 Use Pip’s Fuel Run as a reference for a new 3D browser game.
