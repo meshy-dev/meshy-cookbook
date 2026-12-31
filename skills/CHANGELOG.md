@@ -5,9 +5,9 @@
 ### Changed
 
 - Reviewed `meshy-text-to-3d-prompt`, `meshy-image-prompt` and `meshy-texture-prompt` against API v2 on 2026-12-17. The October and November trials keep their original dates and models. No new paid generations were used.
-- The 3D settings distinguish Meshy 7.5 and its optional low-poly copy from a single Smart Topology model. T3 Preview supports native quads or triangles. The skills show when to use `auto_polycount` and how to check `output.face_count`.
+- The 3D settings distinguish Meshy 7.5 and its optional low-poly copy from a single Smart Topology model. T3 supports native quads or triangles. The skills show when to use `auto_polycount` and how to check `output.face_count`.
 - Image prompts include Nano Banana 3, GPT Image 2.6, multi-view inputs and separate A-pose and T-pose settings. Texture prompts cover N1 on native T3 quads and uploaded FBX, mutually exclusive style inputs, UVs and low-poly Retexture.
-- `meshy-text-to-3d-prompt` and `meshy-image-prompt` say that `meshy-smart-topology-latest` selects `meshy-t3-preview` since 2026-12-20, as the [API changelog](https://docs.meshy.ai/en/api/changelog) lists. Their own settings name `meshy-t2.5` and are unchanged.
+- `meshy-text-to-3d-prompt` and `meshy-image-prompt` say that `meshy-smart-topology-latest` selects `meshy-t3` since 2026-12-30, as the [API changelog](https://docs.meshy.ai/en/api/changelog) lists. Their quad settings, templates and evals name `meshy-t3` in place of `meshy-t3-preview`, with its higher limits of 25,000 quads or 50,000 triangles. The price and the `meshy-t2.5` settings are unchanged.
 - Updated the six application and plain-text templates and the prompt evals. `scripts/skills/validate_prompt_examples.py` checks model coverage and JSON examples against a local API v2 schema.
 
 - **`meshy-unreal`**: the skill now drives Meshy CLI 1.x (from 1.0.1), which calls API v2, in place of CLI 0.8. `setup.md`, `pipelines.md`, `delivery.md`, `troubleshooting.md` and `animation.md` are resynced from `meshy-3d-agent`'s `meshy-3d-generation` references as of 2026-12-10, and `visual-hosts.md`, which `delivery.md` now links to, is copied with them; `CONTRIBUTING.md` lists the six copies. `SKILL.md` and the quickstart name CLI 1.x installed with npm (`npm install -g meshy-cli@1`) instead of Node.js 22.12 and CLI 0.8.

@@ -8,7 +8,7 @@ You can jump straight to Level 2 or the game and use Pip, the sample robot, for 
 
 ## Level 1. Make a floating robot
 
-Use **Image to 3D** in Claude Code or Codex on desktop. **T3 Preview** builds the shape for 10 credits. **N1** uses the same picture to add color and detail for 10 more.
+Use **Image to 3D** in Claude Code or Codex on desktop. **T3** builds the shape for 10 credits. **N1** uses the same picture to add color and detail for 10 more.
 
 | Starting illustration | Example 3D result |
 | :---: | :---: |
@@ -94,7 +94,7 @@ No plugins, local servers or Meshy CLI. Don't upload, generate or download anyth
 
 Show the connection, plan, balance, cost of geometry and texture, and total.
 Say READY only if both checks worked, I have at least 20 credits and I can use
-image_to_3d for a meshy-t3-preview shape with triangles and a meshy-n1
+image_to_3d for a meshy-t3 shape with triangles and a meshy-n1
 2K base color texture from the input image for 20 credits total.
 Otherwise say STOP and explain why. Report remaining downloads separately.
 ```
@@ -113,7 +113,7 @@ robot.png in this folder. Use the same image as the texture reference.
 You may upload just this PNG directly to Meshy using create_upload and its
 file transfer instructions. No public file hosts. Keep signed URLs private.
 
-Call image_to_3d once with ai_model meshy-t3-preview, topology triangle,
+Call image_to_3d once with ai_model meshy-t3, topology triangle,
 target_polycount 4000, should_texture true and texture_model meshy-n1
 (2K base color only). Omit enable_pbr and texture_prompt.
 Stop if unavailable or the price changes. Maximum 20 credits. No paid retries.
