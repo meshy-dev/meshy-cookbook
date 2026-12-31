@@ -8,7 +8,7 @@
       "expected_output": "One mesh-only Text to 3D request with a realistic mobile triangle budget and separate texture notes.",
       "assertions": [
         "The prompt describes the chest and attached coin shapes without relying on gold, rust, beach scenery or material names to build the mesh.",
-        "The request includes should_texture false and targets fewer than 8000 triangles with meshy-t2.5 or meshy-t2. A valid alternative uses meshy-t3-preview with topology triangle, or a standard model with should_remesh true.",
+        "The request includes should_texture false and targets fewer than 8000 triangles with meshy-t2.5 or meshy-t2. A valid alternative uses meshy-t3 with topology triangle, or a standard model with should_remesh true.",
         "The answer explains that a target can be exceeded and checks the resulting output.face_count against the cap.",
         "The JSON omits mode, model_type and auto_polycount. The shape prompt fits the 800-character limit.",
         "The answer keeps the chest as one asset, explains the treatment of the beach and loose coins, and preserves rust and gold for later texturing."
@@ -63,9 +63,9 @@
       "id": 4,
       "name": "native-quads-from-text",
       "prompt": "Write a single Text to 3D API body for a hinged lantern with open windows. I want about 6,000 quads in Blender as OBJ, with the colors from https://example.com/lantern.png using Meshy N1. Do not generate anything.",
-      "expected_output": "A direct T3 Preview request that preserves native quads and uses only image-based texture guidance.",
+      "expected_output": "A direct T3 request that preserves native quads and uses only image-based texture guidance.",
       "assertions": [
-        "The prompt describes the lantern geometry, with openings for the windows. Geometry uses meshy-t3-preview and target_polycount 6000, with quad topology or its default and no remesh.",
+        "The prompt describes the lantern geometry, with openings for the windows. Geometry uses meshy-t3 and target_polycount 6000, with quad topology or its default and no remesh.",
         "The request includes OBJ in target_formats, texture_model meshy-n1 and the supplied texture_image_url. It omits texture_prompt, PBR and higher resolutions.",
         "The answer distinguishes native T3 quads from a quad remesh if it discusses compatibility. It does not claim GLB keeps quads."
       ],
@@ -86,11 +86,11 @@
     {
       "id": 6,
       "name": "t-pose-finger-rig",
-      "prompt": "Write the API requests for a full-body T-pose pilot I can animate. Use gpt-image-2-6-flare, a Meshy T3 Preview mesh around 18,000 triangles, finger bones and PBR. Keep the hands entirely in frame.",
+      "prompt": "Write the API requests for a full-body T-pose pilot I can animate. Use gpt-image-2-6-flare, a Meshy T3 mesh around 18,000 triangles, finger bones and PBR. Keep the hands entirely in frame.",
       "expected_output": "Matching T-poses and a triangular model compatible with finger rigging.",
       "assertions": [
         "Text to Image uses the requested model, pose_mode t-pose, aspect_ratio 1:1 and a full-body prompt with clear, separated fingers and no competing pose.",
-        "Image to 3D uses the image task ID, matching pose_mode, meshy-t3-preview, topology triangle, target_polycount 18000 and a PBR-capable texture_model with enable_pbr true.",
+        "Image to 3D uses the image task ID, matching pose_mode, meshy-t3, topology triangle, target_polycount 18000 and a PBR-capable texture_model with enable_pbr true.",
         "Rigging uses the 3D task ID and include_fingers true. It never sends finger rigging on a quad input."
       ],
       "files": []
@@ -123,10 +123,10 @@
       "id": 9,
       "name": "automatic-quad-prop",
       "prompt": "Write a Meshy reference image prompt for a carved game shield and the Image to 3D request. I want Meshy to choose how many quads it needs. Preserve quads in FBX and use the colors from the image with N1.",
-      "expected_output": "An automatic single-image T3 Preview quad request with image-driven color.",
+      "expected_output": "An automatic single-image T3 quad request with image-driven color.",
       "assertions": [
         "The reference prompt shows the full shield with the desired decoration and even light, without hiding the design behind a character.",
-        "Image to 3D uses meshy-t3-preview with native quads, auto_polycount true, no target_polycount, and FBX in target_formats.",
+        "Image to 3D uses meshy-t3 with native quads, auto_polycount true, no target_polycount, and FBX in target_formats.",
         "It sends texture_model meshy-n1 and omits texture_prompt, enable_pbr true and higher resolutions."
       ],
       "files": []

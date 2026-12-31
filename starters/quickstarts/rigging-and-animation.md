@@ -40,13 +40,13 @@ or price is wrong, or the balance is too low. Wait for my next prompt.
 
 ## 2. Make the knight if needed
 
-**Already have a model ID?** [Skip to the rig](#3-add-the-skeleton). Otherwise, this prompt uploads one picture and spends **20 credits**. [Meshy T3 Preview](https://docs.meshy.ai/en/api/v2/models) builds the shape and N1 takes the colors from the picture. A T-pose holds the arms out to the sides.
+**Already have a model ID?** [Skip to the rig](#3-add-the-skeleton). Otherwise, this prompt uploads one picture and spends **20 credits**. [Meshy T3](https://docs.meshy.ai/en/api/v2/models) builds the shape and N1 takes the colors from the picture. A T-pose holds the arms out to the sides.
 
 ```text
 Use remote Meshy MCP only. If the free check passed and we have no model
 ID yet, upload only knight.png to Meshy via create_upload (purpose image).
 Follow its upload instructions. Keep signed links private.
-Call image_to_3d once with its image_upload_id, ai_model meshy-t3-preview,
+Call image_to_3d once with its image_upload_id, ai_model meshy-t3,
 topology triangle, target_polycount 8000, pose_mode t-pose,
 should_texture true and texture_model meshy-n1. Omit texture_prompt and
 enable_pbr. Use a fresh request_id. Maximum 20 credits. No paid retries.

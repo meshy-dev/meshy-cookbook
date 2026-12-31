@@ -79,7 +79,7 @@ For a new textured model, leave `should_texture` at its default of `true`. On Te
 ## Preserve the right asset
 
 - **7.5 low-poly copy.** Check `output.low_poly.status` is `SUCCEEDED`. Pass `output.low_poly.id` as `input_task_id` to Retexture to keep the UVs and baked normal map. A file URL loses that association. This route generates PBR regardless of `enable_pbr` except with N1, which contributes only base color.
-- **Meshy task IDs.** N1 accepts native T3 Preview quads. For the result of a Meshy quad remesh, choose Meshy 7 because N1 rejects that input. For T3 quads request OBJ or FBX explicitly. The default GLB triangulates them. N1 Retexture accepts up to 7,999,999 triangles, counting each quad twice.
+- **Meshy task IDs.** N1 accepts native T3 quads. For the result of a Meshy quad remesh, choose Meshy 7 because N1 rejects that input. For T3 quads request OBJ or FBX explicitly. The default GLB triangulates them. N1 Retexture accepts up to 7,999,999 triangles, counting each quad twice.
 - **Uploaded files.** Retexture returns a centered model without the uploaded rig or clips. An uploaded binary FBX (7.1 or newer) with its own quads follows a separate rule. Pass it via `model_url`. When N1 keeps the file's UVs under `uv_mode` of `"auto"` or `"preserve"`, the FBX output retains its original faces. The N1 triangle limit still applies.
 - **Seams or smears.** First check the UV layout. `uv_mode: "auto"` keeps usable UVs and creates missing ones. Use `"regenerate"` if a poor layout needs replacing. With `"preserve"` a tiny UV layout can cause `model_insufficient_uv`. Avoid a separate unwrap task by default.
 

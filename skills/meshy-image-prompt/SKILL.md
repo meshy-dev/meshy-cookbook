@@ -90,7 +90,7 @@ For either image endpoint, `generate_multi_view: true` excludes `aspect_ratio` a
 
 ## Match the 3D settings to the asset
 
-For `POST /openapi/v2/image-to-3d` choose a geometry model below. For Multi-Image to 3D use standard models only. As of 2026-12-20, `latest` and `meshy-standard-latest` select 7.5 and `meshy-smart-topology-latest` selects T3 Preview, which makes quads by default and costs 10 credits a mesh. Before that date it selected T2.5. In the earlier measurements `latest` meant 7.1. Meshy plans to retire `meshy-6` on 2027-01-28.
+For `POST /openapi/v2/image-to-3d` choose a geometry model below. For Multi-Image to 3D use standard models only. As of 2026-12-30, `latest` and `meshy-standard-latest` select 7.5 and `meshy-smart-topology-latest` selects T3, which makes quads by default and costs 10 credits a mesh. From 2026-12-20 it selected T3 Preview (`meshy-t3-preview`), and T2.5 before that. `meshy-t3-preview` still works. Send `meshy-t3` in new requests. In the earlier measurements `latest` meant 7.1. Meshy plans to retire `meshy-6` on 2027-01-28.
 
 | Goal | Geometry and settings | Mesh credits |
 |---|---|---:|
@@ -98,10 +98,10 @@ For `POST /openapi/v2/image-to-3d` choose a geometry model below. For Multi-Imag
 | A repeatable 7.1 setup or print | `meshy-7.1`. For a single-color print use `should_texture: false`. | 20 |
 | Inexpensive standard draft | `meshy-6-lite`, remeshed by default | 5 |
 | Single-image game character or prop | `meshy-t2.5` for detail (100–30,000 triangles, default 15,000) or `meshy-t2` for speed and separate parts (100–15,000, default 4,000) | 5 |
-| Single-image quad asset | `meshy-t3-preview` targets 100–15,000 quads, default 7,500. Request OBJ or FBX to keep them. With `topology: "triangle"` target 100–30,000 triangles, default 15,000. | 10 |
+| Single-image quad asset | `meshy-t3` targets 100–25,000 quads, default 7,500. Request OBJ or FBX to keep them. With `topology: "triangle"` target 100–50,000 triangles, default 15,000. | 10 |
 
 - For extra geometry detail on 7.5 or 7.1, set `geometry_resolution` to `"2k"` or `"4k"` (+5 credits). Multi-Image to 3D requires 7.5 for `"4k"` geometry. Choose `texture_resolution` separately.
-- For Smart Topology, omit `should_remesh`. Use `target_polycount` for a target or, only on single-image T2.5 and T3 Preview, `auto_polycount: true` without a target. Compare `output.target_polycount` with `output.face_count`. Allow headroom below a strict cap and verify triangles after export.
+- For Smart Topology, omit `should_remesh`. Use `target_polycount` for a target or, only on single-image T2.5 and T3, `auto_polycount: true` without a target. Compare `output.target_polycount` with `output.face_count`. Allow headroom below a strict cap and verify triangles after export.
 - For a detailed mesh **plus** a lighter copy, 7.5 offers `add_low_poly: true` (+10). For a textured main mesh this requires `meshy-7`. The copy has a normal map, no color and no exact target. Check `output.low_poly.status` independently. When it succeeds, read `output.low_poly.face_count` for triangles and use `output.low_poly.id` for Retexture.
 - For mesh only, set `should_texture: false`. Otherwise send `texture_model`. Choose `meshy-7` for a `texture_prompt`, fine markings or PBR (`enable_pbr: true`), or `meshy-n1` for image-driven 2K base color without text or PBR. N1 supports native T3 quads and rejects remeshed quads. Single-image requests also support `meshy-6-lite` for 2K texture. Texturing costs 10 credits at 2K or 4K, 15 at 8K. Only Meshy 7 supports 4K and 8K.
 
@@ -110,7 +110,7 @@ For `POST /openapi/v2/image-to-3d` choose a geometry model below. For Multi-Imag
 ```json
 {
   "image_url": "https://example.com/shield.png",
-  "ai_model": "meshy-t3-preview",
+  "ai_model": "meshy-t3",
   "topology": "quad",
   "auto_polycount": true,
   "target_formats": ["fbx"],

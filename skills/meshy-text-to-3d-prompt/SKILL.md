@@ -22,7 +22,7 @@ Write the prompt and settings only. Do not submit tasks. Respect the user's chos
 
 - **Direct from text** works well for a recognizable object with a few defining shapes, a quick mesh to inspect or a T-pose character. If the user asks specifically for Text to 3D, supply it even when you suggest an alternative.
 - **Start with an image** when the user needs to check a particular silhouette, style, part count or rigging pose before reconstruction. In the [earlier trials](references/evidence.md), five chair spindles became four slats, and three cartoon van prompts produced realistic vans. Inspect the design in the image too.
-- **For walking or running humanoids**, prefer an A-pose reference. Use `meshy-image-prompt` if available. In earlier trials none of 18 text meshes had a standard A-pose. For a direct T-pose, set `pose_mode` to `"t-pose"`. Six of six meshes on Meshy 7.1 and T2.5 held it. These trials predate 7.5 and T3 Preview.
+- **For walking or running humanoids**, prefer an A-pose reference. Use `meshy-image-prompt` if available. In earlier trials none of 18 text meshes had a standard A-pose. For a direct T-pose, set `pose_mode` to `"t-pose"`. Six of six meshes on Meshy 7.1 and T2.5 held it. These trials predate 7.5 and T3.
 
 If this skill is installed alone, suggest Text to Image with `gpt-image-2-5-flare`, `pose_mode: "a-pose"` and `aspect_ratio: "3:4"`. Show the full body from the front with clear hands, even light and a plain background. Use that image task's ID for Image to 3D with the same pose, `meshy-t2.5` and `texture_model: "meshy-7"`, then the model task's ID for Rigging.
 
@@ -41,7 +41,7 @@ Lead with one specific subject, then its silhouette, proportions, major parts an
 
 ## Choose geometry for API v2
 
-Send `ai_model` directly. Pin a model for a reproducible selection. As of 2026-12-20, `latest` and `meshy-standard-latest` select `meshy-7.5`, and `meshy-smart-topology-latest` selects `meshy-t3-preview`, which makes quads by default and costs 10 credits a mesh. Before that date it selected `meshy-t2.5`. Omit the legacy `model_type` and `mode` fields. Only Image to 3D supports `auto_polycount`.
+Send `ai_model` directly. Pin a model for a reproducible selection. As of 2026-12-30, `latest` and `meshy-standard-latest` select `meshy-7.5`, and `meshy-smart-topology-latest` selects `meshy-t3`, which makes quads by default and costs 10 credits a mesh. From 2026-12-20 it selected `meshy-t3-preview`, and `meshy-t2.5` before that. `meshy-t3-preview` still works. Send `meshy-t3` in new requests. Omit the legacy `model_type` and `mode` fields. Only Image to 3D supports `auto_polycount`.
 
 | Goal | `ai_model` | Face settings | Mesh credits |
 |---|---|---|---|
@@ -50,12 +50,12 @@ Send `ai_model` directly. Pin a model for a reproducible selection. As of 2026-1
 | Low-cost standard draft | `meshy-6-lite` | Remeshes by default. The separate `meshy-6` model retires on 2027-01-28. | 5 |
 | Real-time prop or character | `meshy-t2.5` | 100–30,000 triangles, default 15,000 | 5 |
 | Many simple props with separate parts | `meshy-t2` | 100–15,000 triangles, default 4,000 | 5 |
-| Quads for subdivision or rigging | `meshy-t3-preview` | Default `"quad"`, 100–15,000 quads, default 7,500. With `topology: "triangle"`, 100–30,000 triangles, default 15,000. | 10 |
+| Quads for subdivision or rigging | `meshy-t3` | Default `"quad"`, 100–25,000 quads, default 7,500. With `topology: "triangle"`, 100–50,000 triangles, default 15,000. | 10 |
 
 `target_polycount` sets an approximate count. With a strict cap, aim below it and check `output.face_count` after success. It counts the delivered face type. For a triangle budget, check the triangulated export when the mesh has quads. A target of 30,000 yielded 31,105 in one remesh. Avoid promising exact counts or silently changing an out-of-range request.
 
-- T2, T2.5 and T3 Preview generate the topology directly. Omit `should_remesh`. T2 and T2.5 reject quads. For T3 quads, request OBJ or FBX in `target_formats`. GLB and the other formats triangulate them.
-- If a standard model needs a target or quads, set `should_remesh: true`, `target_polycount` (100–300,000, default 30,000) and the desired `topology`. Omit `decimation_mode` because it overrides the target. For Rigging, stay within 380,000 triangles, counting a quad as two. A dense existing standard model can go through Remesh. Remesh rejects T3 Preview inputs.
+- T2, T2.5 and T3 generate the topology directly. Omit `should_remesh`. T2 and T2.5 reject quads. For T3 quads, request OBJ or FBX in `target_formats`. GLB and the other formats triangulate them.
+- If a standard model needs a target or quads, set `should_remesh: true`, `target_polycount` (100–300,000, default 30,000) and the desired `topology`. Omit `decimation_mode` because it overrides the target. For Rigging, stay within 380,000 triangles, counting a quad as two. A dense existing standard model can go through Remesh. Remesh rejects T3 and T3 Preview tasks.
 - For **a detailed mesh plus a lighter copy** on 7.5, `add_low_poly: true` adds 10 credits. Set `low_poly_detail` to `"low"` (default) or `"high"` for more faces. GLB is included. Use `low_poly_target_formats` to add `"fbx"` or `"usdz"`. The target, `target_formats` and texture settings apply only to the main mesh.
 - The **lighter copy** can fail even when the main task succeeds. Check `output.low_poly.status` independently. A successful copy has UVs, a normal map and a triangle count in `output.low_poly.face_count`. To color it, pass `output.low_poly.id` to Retexture as `input_task_id`.
 
@@ -81,7 +81,7 @@ Keep weathered oak, rusty iron and brass for the texture. After the mesh succeed
 ```json
 {
   "prompt": "A medieval knight's helmet, tall rounded dome with a narrow horizontal eye slit and a pointed hinged visor, riveted cheek guards, raised ridge along the top from front to back, small breathing holes on the visor, realistic proportions, single standalone object",
-  "ai_model": "meshy-t3-preview",
+  "ai_model": "meshy-t3",
   "topology": "quad",
   "target_polycount": 6000,
   "target_formats": ["obj", "fbx"],

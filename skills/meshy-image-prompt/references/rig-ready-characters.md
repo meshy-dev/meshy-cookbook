@@ -41,7 +41,7 @@ For a T-pose use `"t-pose"` with `"1:1"` here and `"t-pose"` in step 2. A-pose s
 - For a supplied image, replace `input_task_id` with `image_url`. Match the pose actually visible in the image or omit `pose_mode`. A mismatched setting moved the arms in testing.
 - For an unlit character, `texture_model: "meshy-n1"` paints 2K base color from the image. Omit `enable_pbr` and `texture_prompt`. This costs the same. The T-pose comparison used Meshy 7.
 - Use the requested triangle budget. T2.5 targets 100–30,000 triangles. Example targets are 5,000 for crowds and 20,000 for side characters. The runs below used 30,000 and sometimes exceeded it. Read `output.face_count` and check a triangulated file against a hard cap.
-- For native quads, `meshy-t3-preview` with `topology: "quad"` targets 100–15,000 quads. Choose OBJ or FBX to keep them. A textured T3 task at 2K costs 20 credits, bringing this plan to 34. For finger bones, choose triangles from the start.
+- For native quads, `meshy-t3` with `topology: "quad"` targets 100–25,000 quads. Choose OBJ or FBX to keep them. A textured T3 task at 2K costs 20 credits, bringing this plan to 34. For finger bones, choose triangles from the start.
 
 ### 3. Rigging, 5 credits
 
@@ -55,7 +55,7 @@ For a T-pose use `"t-pose"` with `"1:1"` here and `"t-pose"` in step 2. A-pose s
 
 Use the 3D model task ID here. A separate Retexture task, if used, supplies its own ID. Walking and running are included. Set `height_meters` only for a known height. By default the rig keeps the source size. API v2 defaults to `skeleton_template: "mixamo"` for bipeds, in meters. Use a different template when the target workflow specifies one. Do not infer a fixed bone count from the earlier evidence.
 
-- The [Rigging limit](https://docs.meshy.ai/en/api/v2/rigging) is 380,000 triangles, counting each quad as two. For an oversized standard model, target at most 300,000 triangles or 150,000 quads with Remesh, then verify the result. Remesh does not accept T3 Preview models.
+- The [Rigging limit](https://docs.meshy.ai/en/api/v2/rigging) is 380,000 triangles, counting each quad as two. For an oversized standard model, target at most 300,000 triangles or 150,000 quads with Remesh, then verify the result. Remesh does not accept T3 or T3 Preview tasks.
 - A direct T3 quad task keeps quads in the biped rig's FBX. A Convert or Resize of that model rigs as triangles. `include_fingers: true` conflicts with a quad task input. If both native quads and finger bones are required, explain this trade-off before choosing.
 - **Four-legged animals** need all four limbs visible in a natural stance. Omit humanoid pose settings. Send `animation_type: "quadruped"` on Rigging and omit `skeleton_template` and `include_fingers`. Inspect the returned clips because a missing clip can have a null URL. These trials covered bipeds only.
 - A pose can fail after the request is accepted with `task_error.code` of `model_not_riggable`. Check the silhouette and character type. [Rigging Check](https://docs.meshy.ai/en/api/v2/rigging-check) is an optional separate 1-credit assessment.

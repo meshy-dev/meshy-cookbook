@@ -2,7 +2,7 @@
 
 **Alternative to [image to 3D](image-to-3d.md) · 2 prompts · 20 Meshy credits**
 
-Start with a description. You can skip the illustration. T3 Preview creates the shape, then Meshy 7 adds color and surface details. Each step costs 10 credits. If you already started the image route, [check your existing task](image-to-3d.md#help) before spending more.
+Start with a description. You can skip the illustration. T3 creates the shape, then Meshy 7 adds color and surface details. Each step costs 10 credits. If you already started the image route, [check your existing task](image-to-3d.md#help) before spending more.
 
 Create an empty folder called `my-robot` or use the one in the starter pack. [Connect to your agents](image-to-3d.md#1-connect-one-coding-agent) using Meshy MCP, then open that folder. Return here for both prompts.
 
@@ -17,7 +17,7 @@ No plugins, local servers or CLI. Don't generate or download anything.
 
 Show the connection, plan, balance, cost of each step and total. Say READY
 only if both checks worked, I have at least 20 credits and I can make
-a meshy-t3-preview shape and a meshy-7 texture at 2K for 10 credits each.
+a meshy-t3 shape and a meshy-7 texture at 2K for 10 credits each.
 Otherwise say STOP and explain why. Report remaining downloads separately.
 ```
 
@@ -38,7 +38,7 @@ with yellow mittens and one small blue hover thruster instead of legs.
 Stylized, hand-painted game character. No base, scenery or other objects.
 
 Use that description for both steps. Run text_to_3d_preview once with
-meshy-t3-preview, triangle topology and a target of 4,000 triangles.
+meshy-t3, triangle topology and a target of 4,000 triangles.
 After it succeeds, run text_to_3d_refine once on that preview with
 meshy-7, 2K textures and PBR enabled.
 
